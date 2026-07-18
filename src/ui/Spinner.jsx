@@ -19,6 +19,11 @@ const Spinner = styled.div`
   -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 10px), #000 0);
   mask: radial-gradient(farthest-side, #0000 calc(100% - 10px), #000 0);
   animation: ${rotate} 1.5s infinite linear;
+
+  @media (max-width: 576px) {
+    width: 4.8rem;
+    margin: 2.4rem auto;
+  }
 `;
 
 export default Spinner;

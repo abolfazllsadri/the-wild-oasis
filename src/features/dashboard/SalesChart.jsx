@@ -22,6 +22,12 @@ const StyledSalesChart = styled(DashboardBox)`
   & .recharts-cartesian-grid-vertical line {
     stroke: var(--color-grey-300);
   }
+
+  @media (max-width: 576px) {
+    & .recharts-wrapper {
+      height: 200px !important;
+    }
+  }
 `;
 
 function SalesChart({ bookings, numDays }) {

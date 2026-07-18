@@ -13,6 +13,11 @@ const NavList = styled.ul`
   display: flex;
   flex-direction: column;
   gap: 0.8rem;
+
+  @media (max-width: 768px) {
+    flex-direction: row;
+    gap: 0.4rem;
+  }
 `;
 
 const StyledNavLink = styled(NavLink)`
@@ -51,6 +56,34 @@ const StyledNavLink = styled(NavLink)`
   &.active:link svg,
   &.active:visited svg {
     color: var(--color-brand-600);
+  }
+
+  @media (max-width: 1000px) {
+    &:link,
+    &:visited {
+      padding: 0.8rem 1.6rem;
+      font-size: 1.4rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    &:link,
+    &:visited {
+      padding: 0.6rem 0.8rem;
+      gap: 0.4rem;
+      font-size: 1.2rem;
+      flex-direction: column;
+    }
+
+    & span {
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    & svg {
+      width: 2rem;
+      height: 2rem;
+    }
   }
 `;
 

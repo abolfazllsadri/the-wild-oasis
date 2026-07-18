@@ -10,6 +10,7 @@ const StyledCheckbox = styled.div`
     outline-offset: 2px;
     transform-origin: 0;
     accent-color: var(--color-brand-600);
+    flex-shrink: 0;
   }
 
   & input[type='checkbox']:disabled {
@@ -22,6 +23,10 @@ const StyledCheckbox = styled.div`
     display: flex;
     align-items: center;
     gap: 0.8rem;
+  }
+
+  @media (max-width: 576px) {
+    gap: 1.2rem;
   }
 `;
 

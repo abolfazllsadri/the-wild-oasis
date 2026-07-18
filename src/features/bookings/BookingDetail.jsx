@@ -22,6 +22,11 @@ const HeadingGroup = styled.div`
   display: flex;
   gap: 2.4rem;
   align-items: center;
+
+  @media (max-width: 576px) {
+    flex-wrap: wrap;
+    gap: 1.2rem;
+  }
 `;
 
 function BookingDetail() {

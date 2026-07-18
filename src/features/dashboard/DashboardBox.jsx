@@ -11,6 +11,15 @@ const DashboardBox = styled.div`
   display: flex;
   flex-direction: column;
   gap: 2.4rem;
+
+  @media (max-width: 1000px) {
+    padding: 2.4rem;
+  }
+
+  @media (max-width: 576px) {
+    padding: 1.6rem;
+    gap: 1.6rem;
+  }
 `;
 
 export default DashboardBox;

@@ -16,6 +16,15 @@ const Row = styled.div`
       flex-direction: column;
       gap: 1.6rem;
     `}
+
+  @media (max-width: 768px) {
+    ${(props) =>
+      props.$type === 'horizontal' &&
+      css`
+        flex-wrap: wrap;
+        gap: 1.2rem;
+      `}
+  }
 `;
 
 Row.defaultProps = {

@@ -4,7 +4,7 @@ A modern hotel management application built with React and Supabase. The applica
 
 ## 🔗 Live Demo
 
-👉 **[View Live Site](https://wild-oasis-as.netlify.app/)**
+👉 **[View Live Site](https://wild-oasis-asadri.netlify.app/)**
 
 ## ✨ Features
 

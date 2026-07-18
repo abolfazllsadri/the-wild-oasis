@@ -3,6 +3,7 @@ import styled from "styled-components";
 const FileInput = styled.input.attrs({ type: "file" })`
   font-size: 1.4rem;
   border-radius: var(--border-radius-sm);
+  width: 100%;
 
   &::file-selector-button {
     font: inherit;
@@ -18,6 +19,14 @@ const FileInput = styled.input.attrs({ type: "file" })`
 
     &:hover {
       background-color: var(--color-brand-700);
+    }
+  }
+
+  @media (max-width: 576px) {
+    font-size: 1.2rem;
+
+    &::file-selector-button {
+      padding: 0.6rem 1rem;
     }
   }
 `;

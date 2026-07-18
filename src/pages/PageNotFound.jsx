@@ -11,6 +11,10 @@ const StyledPageNotFound = styled.main`
   align-items: center;
   justify-content: center;
   padding: 4.8rem;
+
+  @media (max-width: 576px) {
+    padding: 1.6rem;
+  }
 `;
 
 const Box = styled.div`
@@ -25,6 +29,10 @@ const Box = styled.div`
 
   & h1 {
     margin-bottom: 3.2rem;
+  }
+
+  @media (max-width: 576px) {
+    padding: 2.4rem;
   }
 `;
 

@@ -11,6 +11,11 @@ const Tag = styled.span`
   /* Make these dynamic, based on the received prop */
   color: var(--color-${(props) => props.$type}-700);
   background-color: var(--color-${(props) => props.$type}-100);
+
+  @media (max-width: 576px) {
+    font-size: 1rem;
+    padding: 0.3rem 0.8rem;
+  }
 `;
 
 export default Tag;

@@ -11,6 +11,12 @@ const LoginLayout = styled.main`
   justify-content: center;
   gap: 3.2rem;
   background-color: var(--color-grey-50);
+
+  @media (max-width: 576px) {
+    grid-template-columns: 1fr;
+    padding: 2.4rem;
+    gap: 2.4rem;
+  }
 `;
 
 function Login() {

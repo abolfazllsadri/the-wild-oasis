@@ -13,6 +13,12 @@ const ButtonText = styled.button`
   &:active {
     color: var(--color-brand-700);
   }
+
+  @media (max-width: 576px) {
+    padding: 0.8rem;
+    min-height: 3.6rem;
+    font-size: 1.4rem;
+  }
 `;
 
 export default ButtonText;

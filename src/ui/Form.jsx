@@ -20,6 +20,22 @@ const Form = styled.form`
     
   overflow: hidden;
   font-size: 1.4rem;
+
+  @media (max-width: 768px) {
+    ${(props) =>
+      props.$type === 'regular' &&
+      css`
+        padding: 1.6rem;
+      `}
+  }
+
+  @media (max-width: 576px) {
+    ${(props) =>
+      props.$type === 'modal' &&
+      css`
+        width: 100%;
+      `}
+  }
 `;
 
 Form.defaultProps = {

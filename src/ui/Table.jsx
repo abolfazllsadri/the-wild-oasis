@@ -10,6 +10,11 @@ const StyledTable = styled.div`
   overflow: hidden;
 `;
 
+const TableWrapper = styled.div`
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+`;
+
 const CommonRow = styled.div`
   display: grid;
   grid-template-columns: ${(props) => props.$columns};
@@ -27,6 +32,11 @@ const StyledHeader = styled(CommonRow)`
   letter-spacing: 0.4px;
   font-weight: 600;
   color: var(--color-grey-600);
+
+  @media (max-width: 576px) {
+    padding: 1.2rem 1.6rem;
+    font-size: 1.2rem;
+  }
 `;
 
 const StyledRow = styled(CommonRow)`
@@ -34,6 +44,11 @@ const StyledRow = styled(CommonRow)`
 
   &:not(:last-child) {
     border-bottom: 1px solid var(--color-grey-100);
+  }
+
+  @media (max-width: 576px) {
+    padding: 1rem 1.6rem;
+    column-gap: 1.2rem;
   }
 `;
 
@@ -65,7 +80,9 @@ const TableContext = createContext();
 function Table({ columns, children }) {
   return (
     <TableContext.Provider value={{ columns }}>
-      <StyledTable role="table">{children}</StyledTable>
+      <TableWrapper>
+        <StyledTable role="table">{children}</StyledTable>
+      </TableWrapper>
     </TableContext.Provider>
   );
 }

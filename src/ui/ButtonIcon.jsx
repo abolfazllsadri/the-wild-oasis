@@ -16,6 +16,12 @@ const ButtonIcon = styled.button`
     height: 2.2rem;
     color: var(--color-brand-600);
   }
+
+  @media (max-width: 576px) {
+    padding: 0.8rem;
+    min-height: 3.6rem;
+    min-width: 3.6rem;
+  }
 `;
 
 export default ButtonIcon;

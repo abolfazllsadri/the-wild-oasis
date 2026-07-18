@@ -14,6 +14,19 @@ const StyledModal = styled.div`
   box-shadow: var(--shadow-lg);
   padding: 3.2rem 4rem;
   transition: all 0.5s;
+  max-height: 90vh;
+  overflow-y: auto;
+
+  @media (max-width: 768px) {
+    padding: 2.4rem;
+    width: calc(100% - 3.2rem);
+  }
+
+  @media (max-width: 576px) {
+    padding: 1.6rem;
+    width: calc(100% - 1.6rem);
+    max-height: 85vh;
+  }
 `;
 
 const Overlay = styled.div`

@@ -11,6 +11,23 @@ const StyledSidebar = styled.aside`
   display: flex;
   flex-direction: column;
   gap: 3.2rem;
+
+  @media (max-width: 1000px) {
+    padding: 2.4rem 1.6rem;
+    gap: 2.4rem;
+  }
+
+  @media (max-width: 768px) {
+    grid-row: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--color-grey-100);
+    padding: 1.2rem 2rem;
+    flex-direction: row;
+    align-items: center;
+    gap: 2rem;
+    margin: 0 auto;
+    align-self: start;
+  }
 `;
 
 function Sidebar() {

@@ -13,6 +13,11 @@ const StyledSelect = styled.select`
   background-color: var(--color-grey-0);
   font-weight: 500;
   box-shadow: var(--shadow-sm);
+
+  @media (max-width: 576px) {
+    width: 100%;
+    min-height: 4rem;
+  }
 `;
 
 const Select = forwardRef(function Select(

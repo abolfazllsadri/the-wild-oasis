@@ -63,6 +63,12 @@ const StyledButton = styled.button`
     color: var(--color-grey-400);
     transition: all 0.3s;
   }
+
+  @media (max-width: 576px) {
+    padding: 1rem 1.6rem;
+    font-size: 1.3rem;
+    min-height: 4.4rem;
+  }
 `;
 
 const MenusContext = createContext();

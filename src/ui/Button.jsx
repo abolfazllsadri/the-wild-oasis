@@ -7,16 +7,31 @@ const sizes = {
     text-transform: uppercase;
     font-weight: 600;
     text-align: center;
+
+    @media (max-width: 576px) {
+      padding: 0.8rem 1.2rem;
+      min-height: 3.6rem;
+    }
   `,
   medium: css`
     font-size: 1.4rem;
     padding: 1.2rem 1.6rem;
     font-weight: 500;
+
+    @media (max-width: 576px) {
+      padding: 1rem 1.4rem;
+      min-height: 4rem;
+    }
   `,
   large: css`
     font-size: 1.6rem;
     padding: 1.2rem 2.4rem;
     font-weight: 500;
+
+    @media (max-width: 576px) {
+      padding: 1rem 2rem;
+      min-height: 4.4rem;
+    }
   `,
 };
 

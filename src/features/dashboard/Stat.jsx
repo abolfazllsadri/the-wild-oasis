@@ -12,6 +12,12 @@ const StyledStat = styled.div`
   grid-template-rows: auto auto;
   column-gap: 1.6rem;
   row-gap: 0.4rem;
+
+  @media (max-width: 576px) {
+    padding: 1.2rem;
+    grid-template-columns: 4.8rem 1fr;
+    column-gap: 1.2rem;
+  }
 `;
 
 const Icon = styled.div`
@@ -30,6 +36,13 @@ const Icon = styled.div`
     height: 3.2rem;
     color: var(--color-${(props) => props.color}-700);
   }
+
+  @media (max-width: 576px) {
+    & svg {
+      width: 2.4rem;
+      height: 2.4rem;
+    }
+  }
 `;
 
 const Title = styled.h5`
@@ -45,6 +58,10 @@ const Value = styled.p`
   font-size: 2.4rem;
   line-height: 1;
   font-weight: 500;
+
+  @media (max-width: 576px) {
+    font-size: 1.8rem;
+  }
 `;
 
 function Stat({ icon, title, value, color }) {

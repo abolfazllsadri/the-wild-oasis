@@ -27,6 +27,19 @@ const ChartBox = styled.div`
   & .recharts-pie-label-text {
     font-weight: 600;
   }
+
+  @media (max-width: 1000px) {
+    grid-column: 1 / -1;
+    padding: 1.6rem;
+  }
+
+  @media (max-width: 768px) {
+    & .recharts-legend-wrapper {
+      position: relative !important;
+      width: 100% !important;
+      text-align: center;
+    }
+  }
 `;
 
 const startDataLight = [
