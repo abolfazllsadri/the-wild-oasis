@@ -1,4 +1,4 @@
-import { useQueryParams } from '../hooks/useQueryParams';
+import { useQueryParams } from '@/hooks/useQueryParams';
 import Select from './Select';
 
 function SortBy({ options }) {

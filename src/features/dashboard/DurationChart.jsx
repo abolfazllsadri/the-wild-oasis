@@ -8,8 +8,8 @@ import {
 } from 'recharts';
 import styled from 'styled-components';
 
-import { useDarkMode } from '../../context/DarkModeContext';
-import Heading from '../../ui/Heading';
+import { useDarkMode } from '@/context/DarkModeContext';
+import Heading from '@/ui/Heading';
 
 const ChartBox = styled.div`
   /* Box */

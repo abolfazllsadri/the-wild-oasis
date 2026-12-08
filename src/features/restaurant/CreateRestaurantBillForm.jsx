@@ -2,12 +2,12 @@ import { useForm, Controller } from 'react-hook-form';
 
 import { useRestaurantGuests } from './useRestaurantGuests';
 import { useCreateRestaurantBill } from './useCreateRestaurantBill';
-import Form from '../../ui/Form';
-import FormRow from '../../ui/FormRow';
-import Select from '../../ui/Select';
-import Input from '../../ui/Input';
-import Spinner from '../../ui/Spinner';
-import Button from '../../ui/Button';
+import Form from '@/ui/Form';
+import FormRow from '@/ui/FormRow';
+import Select from '@/ui/Select';
+import Input from '@/ui/Input';
+import Spinner from '@/ui/Spinner';
+import Button from '@/ui/Button';
 
 function CreateRestaurantBillForm() {
   const { guests, isLoading } = useRestaurantGuests();

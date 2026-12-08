@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { getBooking, updateBooking } from '../../services/apiBookings';
-import { getRestaurantBills } from '../../services/apiRestaurant';
-import { createInvoicePdf } from '../../utils/createInvoicePdf';
+import { getBooking, updateBooking } from '@/services/apiBookings';
+import { getRestaurantBills } from '@/services/apiRestaurant';
+import { createInvoicePdf } from '@/utils/createInvoicePdf';
 import toast from 'react-hot-toast';
 
 export function useCheckout() {

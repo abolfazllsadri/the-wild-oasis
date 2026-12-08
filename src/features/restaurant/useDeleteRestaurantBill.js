@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { deleteRestaurantBill } from '../../services/apiRestaurant';
+import { deleteRestaurantBill } from '@/services/apiRestaurant';
 import toast from 'react-hot-toast';
 
 export function useDeleteRestaurantBill() {

@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { subDays } from 'date-fns';
-import { useQueryParams } from '../../hooks/useQueryParams';
-import { getStaysAfterDate } from '../../services/apiBookings';
+import { useQueryParams } from '@/hooks/useQueryParams';
+import { getStaysAfterDate } from '@/services/apiBookings';
 
 export function useRecentStays() {
   const { getParam } = useQueryParams();

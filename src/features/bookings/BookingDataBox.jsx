@@ -12,9 +12,9 @@ import {
   formatDistanceFromNow,
   formatCurrency,
   calcRestaurantTotal,
-} from '../../utils/helpers';
-import DataItem from '../../ui/DataItem';
-import Flag from '../../ui/Flag';
+} from '@/utils/helpers';
+import DataItem from '@/ui/DataItem';
+import Flag from '@/ui/Flag';
 
 const StyledBookingDataBox = styled.section`
   /* Box */

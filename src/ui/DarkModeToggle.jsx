@@ -2,7 +2,7 @@ import {
   HiOutlineSun as SunIcon,
   HiOutlineMoon as MoonIcon,
 } from 'react-icons/hi';
-import { useDarkMode } from '../context/DarkModeContext';
+import { useDarkMode } from '@/context/DarkModeContext';
 import ButtonIcon from './ButtonIcon';
 
 function DarkModeToggle() {

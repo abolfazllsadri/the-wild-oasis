@@ -9,16 +9,16 @@ import {
   HiTrash as DeleteIcon,
 } from 'react-icons/hi2';
 
-import { useCheckout } from '../check-in-out/useCheckout';
+import { useCheckout } from '@/features/check-in-out/useCheckout';
 import { useDeleteBooking } from './useDeleteBooking';
-import { formatCurrency } from '../../utils/helpers';
-import { formatDistanceFromNow } from '../../utils/helpers';
+import { formatCurrency } from '@/utils/helpers';
+import { formatDistanceFromNow } from '@/utils/helpers';
 import CreateBookingForm from './CreateBookingForm';
-import ConfirmDelete from '../../ui/ConfirmDelete';
-import Tag from '../../ui/Tag';
-import Table from '../../ui/Table';
-import Modal from '../../ui/Modal';
-import Menus from '../../ui/Menus';
+import ConfirmDelete from '@/ui/ConfirmDelete';
+import Tag from '@/ui/Tag';
+import Table from '@/ui/Table';
+import Modal from '@/ui/Modal';
+import Menus from '@/ui/Menus';
 
 const Cabin = styled.div`
   font-size: 1.6rem;

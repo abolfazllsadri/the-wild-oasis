@@ -1,22 +1,22 @@
 import styled from 'styled-components';
 
-import { useMoveBack } from '../../hooks/useMoveBack';
+import { useMoveBack } from '@/hooks/useMoveBack';
 import { useBooking } from './useBooking';
 import { useNavigate } from 'react-router-dom';
-import { useCheckout } from '../check-in-out/useCheckout';
+import { useCheckout } from '@/features/check-in-out/useCheckout';
 import { useDeleteBooking } from './useDeleteBooking';
-import { useRestaurantBills } from '../restaurant/useRestaurantBills';
-import Modal from '../../ui/Modal';
-import ConfirmDelete from '../../ui/ConfirmDelete';
-import Spinner from '../../ui/Spinner';
-import Empty from '../../ui/Empty';
+import { useRestaurantBills } from '@/features/restaurant/useRestaurantBills';
+import Modal from '@/ui/Modal';
+import ConfirmDelete from '@/ui/ConfirmDelete';
+import Spinner from '@/ui/Spinner';
+import Empty from '@/ui/Empty';
 import BookingDataBox from './BookingDataBox';
-import Row from '../../ui/Row';
-import Heading from '../../ui/Heading';
-import Tag from '../../ui/Tag';
-import ButtonGroup from '../../ui/ButtonGroup';
-import Button from '../../ui/Button';
-import ButtonText from '../../ui/ButtonText';
+import Row from '@/ui/Row';
+import Heading from '@/ui/Heading';
+import Tag from '@/ui/Tag';
+import ButtonGroup from '@/ui/ButtonGroup';
+import Button from '@/ui/Button';
+import ButtonText from '@/ui/ButtonText';
 
 const HeadingGroup = styled.div`
   display: flex;

@@ -8,15 +8,15 @@ import { useCreateBooking } from './useCreateBooking';
 import { useEditBooking } from './useEditBooking';
 import { useBookingCabins } from './useBookingCabins';
 import { useBookingGuests } from './useBookingGuests';
-import { formatCurrency } from '../../utils/helpers';
-import Button from '../../ui/Button';
-import Checkbox from '../../ui/Checkbox';
-import Form from '../../ui/Form';
-import FormRow from '../../ui/FormRow';
-import Select from '../../ui/Select';
-import Input from '../../ui/Input';
-import Textarea from '../../ui/Textarea';
-import SpinnerMini from '../../ui/SpinnerMini';
+import { formatCurrency } from '@/utils/helpers';
+import Button from '@/ui/Button';
+import Checkbox from '@/ui/Checkbox';
+import Form from '@/ui/Form';
+import FormRow from '@/ui/FormRow';
+import Select from '@/ui/Select';
+import Input from '@/ui/Input';
+import Textarea from '@/ui/Textarea';
+import SpinnerMini from '@/ui/SpinnerMini';
 
 const BookingForm = styled(Form)`
   & .react-datepicker {

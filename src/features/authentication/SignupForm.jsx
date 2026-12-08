@@ -1,11 +1,11 @@
 import { useForm } from 'react-hook-form';
 import { useSignup } from './useSignup';
 
-import Button from '../../ui/Button';
-import Form from '../../ui/Form';
-import FormRow from '../../ui/FormRow';
-import Input from '../../ui/Input';
-import SpinnerMini from '../../ui/SpinnerMini';
+import Button from '@/ui/Button';
+import Form from '@/ui/Form';
+import FormRow from '@/ui/FormRow';
+import Input from '@/ui/Input';
+import SpinnerMini from '@/ui/SpinnerMini';
 
 // Email regex: /\S+@\S+\.\S+/
 

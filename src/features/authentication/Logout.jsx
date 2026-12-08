@@ -1,7 +1,7 @@
 import { HiArrowRightOnRectangle as LogoutIcon } from 'react-icons/hi2';
-import ButtonIcon from '../../ui/ButtonIcon';
+import ButtonIcon from '@/ui/ButtonIcon';
 import { useLogout } from './useLogout';
-import SpinnerMini from '../../ui/SpinnerMini';
+import SpinnerMini from '@/ui/SpinnerMini';
 
 function Logout() {
   const { logout, isLoading } = useLogout();

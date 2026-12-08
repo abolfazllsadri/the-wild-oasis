@@ -1,13 +1,13 @@
 import styled from 'styled-components';
 
-import { useCabins } from '../cabins/useCabins';
+import { useCabins } from '@/features/cabins/useCabins';
 import { useRecentStays } from './useRecentStays';
 import { useRecentBookings } from './useRecentBookings';
-import Spinner from '../../ui/Spinner';
+import Spinner from '@/ui/Spinner';
 import Stats from './Stats';
 import SalesChart from './SalesChart';
 import DurationChart from './DurationChart';
-import TodayActivity from '../check-in-out/TodayActivity';
+import TodayActivity from '@/features/check-in-out/TodayActivity';
 
 const StyledDashboardLayout = styled.div`
   display: grid;

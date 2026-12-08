@@ -1,7 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { useQueryParams } from '../../hooks/useQueryParams';
-import { getBookings } from '../../services/apiBookings';
-import { PAGE_SIZE } from '../../utils/constants';
+import { useQueryParams } from '@/hooks/useQueryParams';
+import { getBookings } from '@/services/apiBookings';
+import { PAGE_SIZE } from '@/utils/constants';
 
 export function useBookings() {
   const queryClient = useQueryClient();

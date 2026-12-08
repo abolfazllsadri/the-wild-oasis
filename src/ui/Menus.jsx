@@ -2,7 +2,7 @@ import { createContext, useContext, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { HiEllipsisVertical as MenuDotsIcon } from 'react-icons/hi2';
 import styled from 'styled-components';
-import { useClose } from '../hooks/useClose';
+import { useClose } from '@/hooks/useClose';
 
 const Menu = styled.div`
   display: flex;

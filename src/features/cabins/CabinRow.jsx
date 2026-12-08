@@ -7,11 +7,11 @@ import {
 
 import { useDeleteCabin } from './useDeleteCabin';
 import { useCreateCabin } from './useCreateCabin';
-import { formatCurrency } from '../../utils/helpers';
-import Modal from '../../ui/Modal';
-import Table from '../../ui/Table';
-import Menus from '../../ui/Menus';
-import ConfirmDelete from '../../ui/ConfirmDelete';
+import { formatCurrency } from '@/utils/helpers';
+import Modal from '@/ui/Modal';
+import Table from '@/ui/Table';
+import Menus from '@/ui/Menus';
+import ConfirmDelete from '@/ui/ConfirmDelete';
 import CreateCabinForm from './CreateCabinForm';
 
 const Img = styled.img`

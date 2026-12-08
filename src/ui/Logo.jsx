@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { useDarkMode } from '../context/DarkModeContext';
+import { useDarkMode } from '@/context/DarkModeContext';
 import { Link } from 'react-router-dom';
 
 const StyledLogo = styled.div`

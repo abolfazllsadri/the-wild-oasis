@@ -1,4 +1,4 @@
-import { useQueryParams } from '../hooks/useQueryParams';
+import { useQueryParams } from '@/hooks/useQueryParams';
 import styled, { css } from 'styled-components';
 
 const StyledFilter = styled.div`

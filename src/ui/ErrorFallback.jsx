@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 
-import GlobalStyles from '../styles/GlobalStyles';
+import GlobalStyles from '@/styles/GlobalStyles';
 import Heading from './Heading';
 import Button from './Button';
 

@@ -10,9 +10,9 @@ import {
 import styled from 'styled-components';
 import { eachDayOfInterval, format, isSameDay, subDays } from 'date-fns';
 
-import { useDarkMode } from '../../context/DarkModeContext';
+import { useDarkMode } from '@/context/DarkModeContext';
 import DashboardBox from './DashboardBox';
-import Heading from '../../ui/Heading';
+import Heading from '@/ui/Heading';
 
 const StyledSalesChart = styled(DashboardBox)`
   grid-column: 1 / -1;

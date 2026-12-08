@@ -3,8 +3,8 @@ import {
   HiChevronLeft as PrevIcon,
 } from 'react-icons/hi2';
 import styled from 'styled-components';
-import { useQueryParams } from '../hooks/useQueryParams';
-import { PAGE_SIZE } from '../utils/constants';
+import { useQueryParams } from '@/hooks/useQueryParams';
+import { PAGE_SIZE } from '@/utils/constants';
 
 const StyledPagination = styled.div`
   width: 100%;

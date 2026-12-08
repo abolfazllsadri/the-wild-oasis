@@ -2,7 +2,7 @@ import { cloneElement, createContext, useContext, useState } from 'react';
 import { createPortal } from 'react-dom';
 import styled from 'styled-components';
 import { HiXMark as CloseIcon } from 'react-icons/hi2';
-import { useClose } from '../hooks/useClose';
+import { useClose } from '@/hooks/useClose';
 
 const StyledModal = styled.div`
   position: fixed;
