@@ -1,6 +1,6 @@
-import styled from 'styled-components';
-import { getName, registerLocale } from 'i18n-iso-countries';
+import { registerLocale } from 'i18n-iso-countries';
 import en from 'i18n-iso-countries/langs/en.json';
+import styled from 'styled-components';
 
 registerLocale(en);
 
@@ -11,13 +11,21 @@ const StyledFlag = styled.img`
   border: 1px solid var(--color-grey-100);
 `;
 
-function Flag({ src = '' }) {
-  const countryCode = src.split('/').at(3).replace('.svg', '').toUpperCase();
-  const country = countryCode
-    ? getName(countryCode, 'en') || 'Unknown'
-    : 'country';
+// Keeps the grid column occupied when a guest has no flag
+const NoFlag = styled.span`
+  display: block;
+  width: 2rem;
+  height: 1.4rem;
+  border-radius: var(--border-radius-tiny);
+  background-color: var(--color-grey-200);
+`;
+
+export default function Flag({ src }) {
+  // Not a default parameter: the database sends null, not undefined
+  if (!src) return <NoFlag aria-hidden="true" />;
+
+  const countryCode = src.split('/').pop().replace('.svg', '').toUpperCase();
+  const country = getName(countryCode, 'en') || 'Unknown';
 
   return <StyledFlag src={src} alt={`Flag of ${country}`} />;
 }
-
-export default Flag;
