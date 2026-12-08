@@ -10,7 +10,7 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.21.0",
+    "@supabase/supabase-js": "^2.120.0",
     "@tanstack/react-query": "^4.29.5",
     "@tanstack/react-query-devtools": "^4.29.6",
     "date-fns": "^2.30.0",
