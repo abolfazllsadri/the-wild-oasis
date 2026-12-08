@@ -1,11 +1,10 @@
-import { useQueryParams } from '../hooks/useQueryParams';
 import {
-  HiChevronLeft as PrevIcon,
   HiChevronRight as NextIcon,
+  HiChevronLeft as PrevIcon,
 } from 'react-icons/hi2';
 import styled from 'styled-components';
-
-const PAGE_SIZE = import.meta.env.VITE_PAGE_SIZE;
+import { useQueryParams } from '../hooks/useQueryParams';
+import { PAGE_SIZE } from '../utils/constants';
 
 const StyledPagination = styled.div`
   width: 100%;

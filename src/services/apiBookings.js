@@ -1,7 +1,6 @@
+import { PAGE_SIZE } from '../utils/constants';
 import { getToday } from '../utils/helpers';
 import supabase from './supabase';
-
-const PAGE_SIZE = import.meta.env.VITE_PAGE_SIZE;
 
 export async function getBookings({ filter, sortBy, page }) {
   let query = supabase
