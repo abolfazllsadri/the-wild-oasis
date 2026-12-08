@@ -1,8 +1,19 @@
+import type { BookingInsert, BookingStatus, BookingUpdate } from '@/types';
 import { PAGE_SIZE } from '@/utils/constants';
 import { getToday } from '@/utils/helpers';
 import supabase from './supabase';
 
-export async function getBookings({ filter, sortBy, page }) {
+interface GetBookingsOptions {
+  filter?: { field: 'status'; value: BookingStatus } | null;
+  sortBy?: { field: 'startDate' | 'totalPrice'; direction: string };
+  page?: number;
+}
+
+export async function getBookings({
+  filter,
+  sortBy,
+  page,
+}: GetBookingsOptions) {
   let query = supabase
     .from('bookings')
     .select(
@@ -11,7 +22,7 @@ export async function getBookings({ filter, sortBy, page }) {
     );
 
   // FILTER
-  if (filter) query = query[filter.method || 'eq'](filter.field, filter.value);
+  if (filter) query = query.eq(filter.field, filter.value);
 
   // SORT
   if (sortBy)
@@ -35,7 +46,7 @@ export async function getBookings({ filter, sortBy, page }) {
   return { data, count };
 }
 
-export async function getBooking(id) {
+export async function getBooking(id: number) {
   const { data, error } = await supabase
     .from('bookings')
     .select('*, cabins(*), guests(*)')
@@ -50,9 +61,10 @@ export async function getBooking(id) {
   return data;
 }
 
-// Returns all BOOKINGS that are were created after the given date. Useful to get bookings created in the last 30 days, for example.
-// date: ISOString
-export async function getBookingsAfterDate(date) {
+/** Returns all BOOKINGS that are were created after the given date. Useful to get bookings created in the last 30 days, for example.
+ * @param date: ISOString
+ */
+export async function getBookingsAfterDate(date: string) {
   const { data, error } = await supabase
     .from('bookings')
     .select('created_at, totalPrice, extrasPrice')
@@ -67,8 +79,8 @@ export async function getBookingsAfterDate(date) {
   return data;
 }
 
-// Returns all STAYS that are were created after the given date
-export async function getStaysAfterDate(date) {
+/** Returns all STAYS that are were created after the given date */
+export async function getStaysAfterDate(date: string) {
   const { data, error } = await supabase
     .from('bookings')
     .select('*, guests(fullName)')
@@ -83,7 +95,7 @@ export async function getStaysAfterDate(date) {
   return data;
 }
 
-// Activity means that there is a check in or a check out today
+/** Activity means that there is a check in or a check out today */
 export async function getStaysTodayActivity() {
   const { data, error } = await supabase
     .from('bookings')
@@ -129,7 +141,7 @@ export async function getBookingGuests() {
   return data;
 }
 
-export async function createBooking(newBooking) {
+export async function createBooking(newBooking: BookingInsert) {
   const { data, error } = await supabase.from('bookings').insert([newBooking]);
 
   if (error) {
@@ -140,10 +152,10 @@ export async function createBooking(newBooking) {
   return data;
 }
 
-export async function updateBooking(id, newBooking) {
+export async function updateBooking(id: number, changes: BookingUpdate) {
   const { data, error } = await supabase
     .from('bookings')
-    .update(newBooking)
+    .update(changes)
     .eq('id', id)
     .select()
     .single();
@@ -156,7 +168,7 @@ export async function updateBooking(id, newBooking) {
   return data;
 }
 
-export async function deleteBooking(id) {
+export async function deleteBooking(id: number) {
   // REMEMBER RLS POLICIES
   const { data, error } = await supabase.from('bookings').delete().eq('id', id);
 
