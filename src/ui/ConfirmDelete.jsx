@@ -1,5 +1,5 @@
+import { Button } from '@/ui/button';
 import styled from 'styled-components';
-import Button from './Button';
 import Heading from './Heading';
 
 const StyledConfirmDelete = styled.div`

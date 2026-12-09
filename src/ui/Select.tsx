@@ -1,7 +1,7 @@
-import { forwardRef } from 'react';
+import { forwardRef, type SelectHTMLAttributes } from 'react';
 import styled from 'styled-components';
 
-const StyledSelect = styled.select`
+const StyledSelect = styled.select<{ $type?: 'white' }>`
   font-size: 1.4rem;
   padding: 0.8rem 1.2rem;
   border: 1px solid
@@ -20,7 +20,12 @@ const StyledSelect = styled.select`
   }
 `;
 
-const Select = forwardRef(function Select(
+interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
+  options: { value: string | number; label: string | null }[];
+  $type?: 'white';
+}
+
+const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
   { options, value = '', onChange, id = '', ...props },
   ref,
 ) {

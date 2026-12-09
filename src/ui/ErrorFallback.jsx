@@ -1,8 +1,8 @@
 import styled from 'styled-components';
 
 import GlobalStyles from '@/styles/GlobalStyles';
+import { Button } from '@/ui/button';
 import Heading from './Heading';
-import Button from './Button';
 
 const StyledErrorFallback = styled.main`
   height: 100vh;

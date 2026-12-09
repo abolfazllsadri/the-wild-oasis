@@ -1,5 +1,17 @@
+import { Button } from '@/ui/button';
+import { isValidElement } from 'react';
 import styled from 'styled-components';
-import Button from './Button';
+
+interface FormRowProps {
+  label?: string;
+  error?: string;
+  children: React.ReactNode;
+}
+
+const getId = (child: React.ReactNode) =>
+  isValidElement<{ id?: string; name?: string }>(child)
+    ? (child.props.id ?? child.props.name)
+    : undefined;
 
 const StyledFormRow = styled.div`
   display: grid;
@@ -48,14 +60,12 @@ const Error = styled.span`
   color: var(--color-red-700);
 `;
 
-function FormRow({ label, error, children }) {
+export default function FormRow({ label, error, children }: FormRowProps) {
   return (
     <StyledFormRow>
-      {label && <Label htmlFor={children.props.id}>{label}</Label>}
+      {label && <Label htmlFor={getId(children)}>{label}</Label>}
       {children}
       {error && <Error>{error}</Error>}
     </StyledFormRow>
   );
 }
-
-export default FormRow;

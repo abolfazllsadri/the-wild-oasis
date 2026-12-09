@@ -40,7 +40,7 @@ const variations = {
     color: var(--color-brand-50);
     background-color: var(--color-brand-600);
 
-    &:hover {
+    &:hover:not(:disabled):not([aria-disabled='true']) {
       background-color: var(--color-brand-700);
     }
   `,
@@ -49,7 +49,7 @@ const variations = {
     background: var(--color-grey-0);
     border: 1px solid var(--color-grey-200);
 
-    &:hover {
+    &:hover:not(:disabled):not([aria-disabled='true']) {
       background-color: var(--color-grey-50);
     }
   `,
@@ -57,24 +57,33 @@ const variations = {
     color: var(--color-red-100);
     background-color: var(--color-red-700);
 
-    &:hover {
+    &:hover:not(:disabled):not([aria-disabled='true']) {
       background-color: var(--color-red-800);
     }
   `,
 };
 
-const Button = styled.button`
+export interface ButtonProps {
+  $size?: keyof typeof sizes;
+  $variation?: keyof typeof variations;
+}
+
+export const Button = styled.button<ButtonProps>`
   border: none;
   border-radius: var(--border-radius-sm);
   box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    opacity 0.15s ease;
 
-  ${(props) => props.$size && sizes[props.$size]}
-  ${(props) => props.$variation && variations[props.$variation]}
+  ${(props) => sizes[props.$size ?? 'medium']}
+  ${(props) => variations[props.$variation ?? 'primary']}
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    cursor: not-allowed;
+    opacity: 0.55;
+    box-shadow: none;
+  }
 `;
-
-Button.defaultProps = {
-  $variation: 'primary',
-  $size: 'medium',
-};
-
-export default Button;

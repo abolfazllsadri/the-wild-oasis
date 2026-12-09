@@ -1,3 +1,4 @@
+import type { InputHTMLAttributes } from 'react';
 import styled from 'styled-components';
 
 const StyledCheckbox = styled.div`
@@ -30,19 +31,19 @@ const StyledCheckbox = styled.div`
   }
 `;
 
-function Checkbox({
+export default function Checkbox({
   checked,
   onChange,
   disabled = false,
   id = '',
   children,
   ...props
-}) {
+}: InputHTMLAttributes<HTMLInputElement>) {
   return (
     <StyledCheckbox>
       <input
-        type="checkbox"
         id={id}
+        type="checkbox"
         checked={checked}
         onChange={onChange}
         disabled={disabled}
@@ -52,5 +53,3 @@ function Checkbox({
     </StyledCheckbox>
   );
 }
-
-export default Checkbox;
