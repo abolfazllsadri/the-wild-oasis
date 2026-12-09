@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { useLogin } from './useLogin';
 
-import Button from '@/ui/Button';
-import Form from '@/ui/Form';
-import Input from '@/ui/Input';
+import { Button } from '@/ui/button';
+import { Form } from '@/ui/form';
 import FormRowVertical from '@/ui/FormRowVertical';
+import { Input } from '@/ui/input';
 import SpinnerMini from '@/ui/SpinnerMini';
 
 function LoginForm() {

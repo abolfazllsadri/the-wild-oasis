@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 
+import { Form } from '@/ui/form';
+import FormRow from '@/ui/FormRow';
+import { Input } from '@/ui/input';
+import Spinner from '@/ui/Spinner';
 import { useSettings } from './useSettings';
 import { useUpdateSetting } from './useUpdateSetting';
-import Form from '@/ui/Form';
-import FormRow from '@/ui/FormRow';
-import Input from '@/ui/Input';
-import Spinner from '@/ui/Spinner';
 
 function UpdateSettingsForm() {
   const [prevSettings, setPrevSettings] = useState({});

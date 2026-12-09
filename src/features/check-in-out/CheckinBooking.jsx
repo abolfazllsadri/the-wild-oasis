@@ -1,19 +1,19 @@
 import { useEffect, useState } from 'react';
 import styled from 'styled-components';
 
-import { useMoveBack } from '@/hooks/useMoveBack';
-import { useBooking } from '@/features/bookings/useBooking';
-import { useCheckin } from './useCheckin';
-import { useSettings } from '@/features/settings/useSettings';
-import { formatCurrency } from '@/utils/helpers';
 import BookingDataBox from '@/features/bookings/BookingDataBox';
-import Row from '@/ui/Row';
-import Heading from '@/ui/Heading';
+import { useBooking } from '@/features/bookings/useBooking';
+import { useSettings } from '@/features/settings/useSettings';
+import { useMoveBack } from '@/hooks/useMoveBack';
+import { Button } from '@/ui/button';
 import ButtonGroup from '@/ui/ButtonGroup';
-import Button from '@/ui/Button';
 import ButtonText from '@/ui/ButtonText';
-import Spinner from '@/ui/Spinner';
 import Checkbox from '@/ui/Checkbox';
+import Heading from '@/ui/Heading';
+import Row from '@/ui/Row';
+import Spinner from '@/ui/Spinner';
+import { formatCurrency } from '@/utils/helpers';
+import { useCheckin } from './useCheckin';
 
 const Box = styled.div`
   /* Box */

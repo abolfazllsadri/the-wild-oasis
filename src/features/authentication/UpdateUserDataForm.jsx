@@ -1,12 +1,12 @@
 import { useState } from 'react';
 
-import { useUser } from './useUser';
-import { useUpdateUser } from './useUpdateUser';
-import Button from '@/ui/Button';
+import { Button } from '@/ui/button';
 import FileInput from '@/ui/FileInput';
-import Form from '@/ui/Form';
+import { Form } from '@/ui/form';
 import FormRow from '@/ui/FormRow';
-import Input from '@/ui/Input';
+import { Input } from '@/ui/input';
+import { useUpdateUser } from './useUpdateUser';
+import { useUser } from './useUser';
 
 function UpdateUserDataForm() {
   const {

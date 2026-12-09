@@ -1,13 +1,13 @@
 import { useForm } from 'react-hook-form';
 
+import { Button } from '@/ui/button';
+import FileInput from '@/ui/FileInput';
+import { Form } from '@/ui/form';
+import FormRow from '@/ui/FormRow';
+import { Input } from '@/ui/input';
+import { Textarea } from '@/ui/textarea';
 import { useCreateCabin } from './useCreateCabin';
 import { useEditCabin } from './useEditCabin';
-import Input from '@/ui/Input';
-import Form from '@/ui/Form';
-import Button from '@/ui/Button';
-import FileInput from '@/ui/FileInput';
-import Textarea from '@/ui/Textarea';
-import FormRow from '@/ui/FormRow';
 
 function CreateCabinForm({ cabinToEdit = {}, onCloseModal }) {
   const { isCreating, createCabin } = useCreateCabin();

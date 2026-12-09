@@ -1,22 +1,22 @@
 import styled from 'styled-components';
 
-import { useMoveBack } from '@/hooks/useMoveBack';
-import { useBooking } from './useBooking';
-import { useNavigate } from 'react-router-dom';
 import { useCheckout } from '@/features/check-in-out/useCheckout';
-import { useDeleteBooking } from './useDeleteBooking';
 import { useRestaurantBills } from '@/features/restaurant/useRestaurantBills';
-import Modal from '@/ui/Modal';
-import ConfirmDelete from '@/ui/ConfirmDelete';
-import Spinner from '@/ui/Spinner';
-import Empty from '@/ui/Empty';
-import BookingDataBox from './BookingDataBox';
-import Row from '@/ui/Row';
-import Heading from '@/ui/Heading';
-import Tag from '@/ui/Tag';
+import { useMoveBack } from '@/hooks/useMoveBack';
+import { Button } from '@/ui/button';
 import ButtonGroup from '@/ui/ButtonGroup';
-import Button from '@/ui/Button';
 import ButtonText from '@/ui/ButtonText';
+import ConfirmDelete from '@/ui/ConfirmDelete';
+import Empty from '@/ui/Empty';
+import Heading from '@/ui/Heading';
+import Modal from '@/ui/Modal';
+import Row from '@/ui/Row';
+import Spinner from '@/ui/Spinner';
+import Tag from '@/ui/Tag';
+import { useNavigate } from 'react-router-dom';
+import BookingDataBox from './BookingDataBox';
+import { useBooking } from './useBooking';
+import { useDeleteBooking } from './useDeleteBooking';
 
 const HeadingGroup = styled.div`
   display: flex;

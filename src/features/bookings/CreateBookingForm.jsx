@@ -1,22 +1,22 @@
-import { Controller, useForm } from 'react-hook-form';
-import styled from 'styled-components';
+import { format } from 'date-fns';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
-import { format } from 'date-fns';
+import { Controller, useForm } from 'react-hook-form';
+import styled from 'styled-components';
 
-import { useCreateBooking } from './useCreateBooking';
-import { useEditBooking } from './useEditBooking';
+import { Button } from '@/ui/button';
+import Checkbox from '@/ui/Checkbox';
+import { Form } from '@/ui/form';
+import FormRow from '@/ui/FormRow';
+import { Input } from '@/ui/input';
+import Select from '@/ui/Select';
+import SpinnerMini from '@/ui/SpinnerMini';
+import { Textarea } from '@/ui/textarea';
+import { formatCurrency } from '@/utils/helpers';
 import { useBookingCabins } from './useBookingCabins';
 import { useBookingGuests } from './useBookingGuests';
-import { formatCurrency } from '@/utils/helpers';
-import Button from '@/ui/Button';
-import Checkbox from '@/ui/Checkbox';
-import Form from '@/ui/Form';
-import FormRow from '@/ui/FormRow';
-import Select from '@/ui/Select';
-import Input from '@/ui/Input';
-import Textarea from '@/ui/Textarea';
-import SpinnerMini from '@/ui/SpinnerMini';
+import { useCreateBooking } from './useCreateBooking';
+import { useEditBooking } from './useEditBooking';
 
 const BookingForm = styled(Form)`
   & .react-datepicker {
