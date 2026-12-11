@@ -1,23 +1,23 @@
-import supabase from './supabase';
+import supabase from '@/services/supabase';
+import type { TablesInsert } from '@/types/database.types';
 
-export async function createRestaurantBill(newBill) {
-  const { data, error } = await supabase
-    .from('restaurant_bills')
-    .insert([newBill]);
+export async function createRestaurantBill(
+  bill: TablesInsert<'restaurant_bills'>,
+) {
+  const { error } = await supabase.from('restaurant_bills').insert([bill]);
 
   if (error) {
     console.error(error);
     throw new Error('Restaurant bill could not be created');
   }
-
-  return data;
 }
 
-export async function getRestaurantBills(bookingId) {
+export async function getRestaurantBills(bookingId: number) {
   const { data, error } = await supabase
     .from('restaurant_bills')
-    .select('*, bookings (id)')
-    .eq('bookingId', bookingId);
+    .select('*')
+    .eq('bookingId', bookingId)
+    .order('created_at');
 
   if (error) {
     console.error(error);
@@ -27,11 +27,12 @@ export async function getRestaurantBills(bookingId) {
   return data;
 }
 
+// Only guests who are currently staying can be charged
 export async function getRestaurantBillingGuests() {
   const { data, error } = await supabase
     .from('bookings')
-    .select('id, guests(fullName)')
-    .not('status', 'in', '("checked-in","unconfirmed")');
+    .select('id, guests(fullName), cabins(name)')
+    .eq('status', 'checked-in');
 
   if (error) {
     console.error(error);
@@ -41,21 +42,7 @@ export async function getRestaurantBillingGuests() {
   return data;
 }
 
-export async function updateRestaurantBill(id, newBill) {
-  const { data, error } = await supabase
-    .from('restaurant_bills')
-    .update(newBill)
-    .eq('id', id);
-
-  if (error) {
-    console.error(error);
-    throw new Error('Restaurant bill could not be updated');
-  }
-
-  return data;
-}
-
-export async function deleteRestaurantBill(id) {
+export async function deleteRestaurantBill(id: number) {
   const { error } = await supabase
     .from('restaurant_bills')
     .delete()

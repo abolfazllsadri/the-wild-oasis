@@ -1,19 +1,18 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { deleteRestaurantBill } from '@/services/apiRestaurant';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
 
 export function useDeleteRestaurantBill() {
   const queryClient = useQueryClient();
 
-  const { mutate: deleteBill, isLoading } = useMutation({
+  const { mutate: deleteBill, isLoading: isDeletingBill } = useMutation({
     mutationFn: deleteRestaurantBill,
     onSuccess: () => {
+      toast.success('Charge removed');
       queryClient.invalidateQueries({ queryKey: ['restaurant-bills'] });
     },
-    onError: (error) => {
-      toast.error(error.message);
-    },
+    onError: (error: Error) => toast.error(error.message),
   });
 
-  return { deleteBill, isLoading };
+  return { deleteBill, isDeletingBill };
 }
