@@ -16,10 +16,7 @@ export async function getBookings({
 }: GetBookingsOptions) {
   let query = supabase
     .from('bookings')
-    .select(
-      'id, created_at, startDate, endDate, numNights, numGuests, status, totalPrice, cabins(name), guests(fullName, email)',
-      { count: 'exact' },
-    );
+    .select('*, cabins(name), guests(fullName, email)', { count: 'exact' });
 
   // FILTER
   if (filter) query = query.eq(filter.field, filter.value);
@@ -120,7 +117,8 @@ export async function getStaysTodayActivity() {
 export async function getBookingCabins() {
   const { data, error } = await supabase
     .from('cabins')
-    .select('id, name, regularPrice');
+    .select('id, name, regularPrice, discount, maxCapacity')
+    .order('name');
 
   if (error) {
     console.error(error);
@@ -177,4 +175,38 @@ export async function deleteBooking(id: number) {
     throw new Error('Booking could not be deleted');
   }
   return data;
+}
+
+interface Stay {
+  cabinId: number;
+  startDate: string;
+  endDate: string;
+  excludeId?: number;
+}
+
+// Strict comparisons: a check-out and a check-in may share the same day
+export async function isCabinBooked({
+  cabinId,
+  startDate,
+  endDate,
+  excludeId,
+}: Stay) {
+  let query = supabase
+    .from('bookings')
+    .select('id', { count: 'exact', head: true })
+    .eq('cabinId', cabinId)
+    .neq('status', 'checked-out')
+    .lt('startDate', endDate)
+    .gt('endDate', startDate);
+
+  if (excludeId) query = query.neq('id', excludeId);
+
+  const { count, error } = await query;
+
+  if (error) {
+    console.error(error);
+    throw new Error('Cabin availability could not be checked');
+  }
+
+  return Boolean(count);
 }

@@ -1,24 +1,23 @@
-import { useNavigate } from 'react-router-dom';
-import styled from 'styled-components';
 import { format, isToday } from 'date-fns';
 import {
-  HiPencil as EditIcon,
-  HiEye as DetailsIcon,
   HiArrowDownOnSquare as CheckInIcon,
   HiArrowUpOnSquare as CheckOutIcon,
   HiTrash as DeleteIcon,
+  HiEye as DetailsIcon,
+  HiPencil as EditIcon,
 } from 'react-icons/hi2';
+import { useNavigate } from 'react-router-dom';
+import styled from 'styled-components';
 
 import { useCheckout } from '@/features/check-in-out/useCheckout';
-import { useDeleteBooking } from './useDeleteBooking';
-import { formatCurrency } from '@/utils/helpers';
-import { formatDistanceFromNow } from '@/utils/helpers';
-import CreateBookingForm from './CreateBookingForm';
 import ConfirmDelete from '@/ui/ConfirmDelete';
-import Tag from '@/ui/Tag';
-import Table from '@/ui/Table';
-import Modal from '@/ui/Modal';
 import Menus from '@/ui/Menus';
+import Modal from '@/ui/Modal';
+import Table from '@/ui/Table';
+import Tag from '@/ui/Tag';
+import { formatCurrency, formatDistanceFromNow } from '@/utils/helpers';
+import CreateBookingForm from './CreateBookingForm';
+import { useDeleteBooking } from './useDeleteBooking';
 
 const Cabin = styled.div`
   font-size: 1.6rem;
@@ -47,7 +46,7 @@ const Amount = styled.div`
   font-weight: 500;
 `;
 
-function BookingRow({ booking }) {
+export default function BookingRow({ booking }) {
   const navigate = useNavigate();
   const { checkout, isCheckingOut } = useCheckout();
   const { deleteBooking, isDeleting } = useDeleteBooking();
@@ -127,9 +126,11 @@ function BookingRow({ booking }) {
               </Menus.Button>
             )}
 
-            <Modal.Open opens="edit">
-              <Menus.Button icon={<EditIcon />}>Edit booking</Menus.Button>
-            </Modal.Open>
+            {status !== 'checked-out' && (
+              <Modal.Open opens="edit">
+                <Menus.Button icon={<EditIcon />}>Edit booking</Menus.Button>
+              </Modal.Open>
+            )}
 
             <Modal.Open opens="delete">
               <Menus.Button icon={<DeleteIcon />}>Delete booking</Menus.Button>
@@ -152,5 +153,3 @@ function BookingRow({ booking }) {
     </Table.Row>
   );
 }
-
-export default BookingRow;
