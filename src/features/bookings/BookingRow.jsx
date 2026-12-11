@@ -9,7 +9,6 @@ import {
 import { useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
 
-import { useCheckout } from '@/features/check-in-out/useCheckout';
 import ConfirmDelete from '@/ui/ConfirmDelete';
 import Menus from '@/ui/Menus';
 import Modal from '@/ui/Modal';
@@ -48,7 +47,6 @@ const Amount = styled.div`
 
 export default function BookingRow({ booking }) {
   const navigate = useNavigate();
-  const { checkout, isCheckingOut } = useCheckout();
   const { deleteBooking, isDeleting } = useDeleteBooking();
 
   const {
@@ -119,8 +117,7 @@ export default function BookingRow({ booking }) {
             {status === 'checked-in' && (
               <Menus.Button
                 icon={<CheckOutIcon />}
-                onClick={() => checkout(bookingId)}
-                disabled={isCheckingOut}
+                onClick={() => navigate(`/bookings/${bookingId}`)}
               >
                 Check out
               </Menus.Button>

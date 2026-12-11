@@ -1,8 +1,8 @@
 import { format } from 'date-fns';
-import { calcRestaurantTotal, formatCurrency } from './helpers';
 import jsPDF from 'jspdf';
+import { calcRestaurantTotal, formatCurrency } from './helpers';
 
-export function createInvoicePdf(booking = {}, restaurantBills = 0) {
+export function createInvoicePdf(booking, restaurantBills = []) {
   const doc = new jsPDF();
   const restaurantTotal = calcRestaurantTotal(restaurantBills);
   const {
@@ -98,6 +98,12 @@ export function createInvoicePdf(booking = {}, restaurantBills = 0) {
     y += 8;
     doc.setFontSize(10);
     restaurantBills.forEach((bill) => {
+      // jsPDF does not paginate by itself
+      if (y > 270) {
+        doc.addPage();
+        y = 20;
+      }
+
       doc.text(bill.item, 25, y);
       doc.text(formatCurrency(bill.amount), 150, y);
       y += 6;
@@ -110,6 +116,11 @@ export function createInvoicePdf(booking = {}, restaurantBills = 0) {
     doc.text(formatCurrency(restaurantTotal), 150, y);
 
     y += 12;
+  }
+
+  if (y > 260) {
+    doc.addPage();
+    y = 20;
   }
 
   // Total

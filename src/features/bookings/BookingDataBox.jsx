@@ -1,20 +1,150 @@
-import styled from 'styled-components';
 import { format, isToday } from 'date-fns';
-import { RiRestaurant2Line as RestaurantIcon } from 'react-icons/ri';
 import {
-  HiOutlineChatBubbleBottomCenterText as ObservationsIcon,
+  HiOutlineHomeModern as CabinIcon,
   HiOutlineCheckCircle as CheckIcon,
   HiOutlineCurrencyDollar as DollarIcon,
-  HiOutlineHomeModern as CabinIcon,
+  HiOutlineChatBubbleBottomCenterText as ObservationsIcon,
 } from 'react-icons/hi2';
+import { RiRestaurant2Line as RestaurantIcon } from 'react-icons/ri';
 
-import {
-  formatDistanceFromNow,
-  formatCurrency,
-  calcRestaurantTotal,
-} from '@/utils/helpers';
 import DataItem from '@/ui/DataItem';
 import Flag from '@/ui/Flag';
+import {
+  calcRestaurantTotal,
+  formatCurrency,
+  formatDistanceFromNow,
+} from '@/utils/helpers';
+import styled from 'styled-components';
+
+export default function BookingDataBox({ booking, bills = [], onDeleteBill }) {
+  const {
+    created_at,
+    startDate,
+    endDate,
+    numNights,
+    numGuests,
+    cabinPrice,
+    extrasPrice,
+    totalPrice,
+    hasBreakfast,
+    observations,
+    isPaid,
+    status,
+    guests: { fullName: guestName, email, countryFlag, nationalID },
+    cabins: { name: cabinName },
+  } = booking;
+
+  const restaurantTotal = calcRestaurantTotal(bills);
+
+  const total = totalPrice + restaurantTotal;
+
+  // isPaid covers the stay only; restaurant charges are settled at check-out
+  const hasOpenCharges = restaurantTotal > 0 && status !== 'checked-out';
+  const isSettled = isPaid && !hasOpenCharges;
+
+  const breakdown = [
+    `${formatCurrency(cabinPrice)} cabin`,
+    hasBreakfast && `${formatCurrency(extrasPrice)} breakfast`,
+    restaurantTotal > 0 && `${formatCurrency(restaurantTotal)} restaurant`,
+  ]
+    .filter(Boolean)
+    .join(' + ');
+
+  const paymentLabel = isSettled
+    ? 'Paid'
+    : isPaid
+      ? `${formatCurrency(restaurantTotal)} due`
+      : 'Will pay at property';
+
+  return (
+    <StyledBookingDataBox>
+      <Header>
+        <div>
+          <CabinIcon />
+          <p>
+            {numNights} nights in Cabin <span>{cabinName}</span>
+          </p>
+        </div>
+
+        <p>
+          {format(new Date(startDate), 'EEE, MMM dd yyyy')} (
+          {isToday(new Date(startDate))
+            ? 'Today'
+            : formatDistanceFromNow(startDate)}
+          ) &mdash; {format(new Date(endDate), 'EEE, MMM dd yyyy')}
+        </p>
+      </Header>
+
+      <Section>
+        <Guest>
+          {countryFlag && <Flag src={countryFlag} />}
+
+          <p>
+            {guestName} {numGuests > 1 ? `+ ${numGuests - 1} guests` : ''}
+          </p>
+
+          <span>&bull;</span>
+          <p>{email}</p>
+          <span>&bull;</span>
+          <p>National ID {nationalID}</p>
+        </Guest>
+
+        {observations && (
+          <DataItem icon={<ObservationsIcon />} label="Observations">
+            {observations}
+          </DataItem>
+        )}
+
+        <DataItem icon={<CheckIcon />} label="Breakfast included?">
+          {hasBreakfast ? 'Yes' : 'No'}
+        </DataItem>
+
+        {restaurantTotal > 0 && (
+          <RestaurantBox>
+            <RestaurantLabel>
+              <RestaurantIcon />
+              <span>Restaurant charges</span>
+            </RestaurantLabel>
+
+            {bills?.map((bill) => (
+              <RestaurantItem key={bill.id}>
+                <span>
+                  {formatCurrency(bill.amount)}
+                  {onDeleteBill && (
+                    <RemoveButton
+                      type="button"
+                      onClick={() => onDeleteBill(bill.id)}
+                      aria-label={`Remove ${bill.item}`}
+                    >
+                      &times;
+                    </RemoveButton>
+                  )}
+                </span>
+              </RestaurantItem>
+            ))}
+
+            <RestaurantTotal>
+              <span>Total</span>
+              <span>{formatCurrency(restaurantTotal)}</span>
+            </RestaurantTotal>
+          </RestaurantBox>
+        )}
+
+        <Price $isPaid={isSettled}>
+          <DataItem icon={<DollarIcon />} label="Total price">
+            {formatCurrency(total)} ({breakdown})
+          </DataItem>
+
+          <p>{paymentLabel}</p>
+        </Price>
+      </Section>
+
+      <Footer>
+        <p>Booked {format(new Date(created_at), 'EEE, MMM dd yyyy, p')}</p>
+      </Footer>
+    </StyledBookingDataBox>
+  );
+}
 
 const StyledBookingDataBox = styled.section`
   /* Box */
@@ -154,149 +284,49 @@ const Footer = styled.footer`
   }
 `;
 
-function BookingDataBox({ booking, bills = [] }) {
-  const {
-    created_at,
-    startDate,
-    endDate,
-    numNights,
-    numGuests,
-    cabinPrice,
-    extrasPrice,
-    totalPrice,
-    hasBreakfast,
-    observations,
-    isPaid,
-    guests: { fullName: guestName, email, countryFlag, nationalID },
-    cabins: { name: cabinName },
-  } = booking;
+const RestaurantBox = styled.div`
+  display: flex;
+  flex-direction: column;
+  padding: 1.6rem;
+  background-color: var(--color-grey-50);
+  border-radius: var(--border-radius-md);
 
-  const restaurantTotal = calcRestaurantTotal(bills);
+  @media (max-width: 576px) {
+    padding: 1.2rem;
+  }
+`;
+const RestaurantLabel = styled.p`
+  font-weight: 500;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
 
-  const RestaurantBox = styled.div`
-    display: flex;
-    flex-direction: column;
-    padding: 1.6rem;
-    background-color: var(--color-grey-50);
-    border-radius: var(--border-radius-md);
+  & svg {
+    width: 2rem;
+    height: 2rem;
+    color: var(--color-brand-600);
+  }
+`;
+const RestaurantItem = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.2rem 0;
+`;
 
-    @media (max-width: 576px) {
-      padding: 1.2rem;
-    }
-  `;
+const RestaurantTotal = styled.div`
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.8rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--color-grey-200);
+  font-weight: 600;
+`;
 
-  const RestaurantLabel = styled.p`
-    font-weight: 500;
-    margin-bottom: 1rem;
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-
-    & svg {
-      width: 2rem;
-      height: 2rem;
-      color: var(--color-brand-600);
-    }
-  `;
-
-  const RestaurantItem = styled.div`
-    display: flex;
-    justify-content: space-between;
-    padding: 0.2rem 0;
-  `;
-
-  const RestaurantTotal = styled.div`
-    display: flex;
-    justify-content: space-between;
-    margin-top: 0.8rem;
-    padding-top: 0.8rem;
-    border-top: 1px solid var(--color-grey-200);
-    font-weight: 600;
-  `;
-
-  return (
-    <StyledBookingDataBox>
-      <Header>
-        <div>
-          <CabinIcon />
-          <p>
-            {numNights} nights in Cabin <span>{cabinName}</span>
-          </p>
-        </div>
-
-        <p>
-          {format(new Date(startDate), 'EEE, MMM dd yyyy')} (
-          {isToday(new Date(startDate))
-            ? 'Today'
-            : formatDistanceFromNow(startDate)}
-          ) &mdash; {format(new Date(endDate), 'EEE, MMM dd yyyy')}
-        </p>
-      </Header>
-
-      <Section>
-        <Guest>
-          {countryFlag && <Flag src={countryFlag} />}
-
-          <p>
-            {guestName} {numGuests > 1 ? `+ ${numGuests - 1} guests` : ''}
-          </p>
-
-          <span>&bull;</span>
-          <p>{email}</p>
-          <span>&bull;</span>
-          <p>National ID {nationalID}</p>
-        </Guest>
-
-        {observations && (
-          <DataItem icon={<ObservationsIcon />} label="Observations">
-            {observations}
-          </DataItem>
-        )}
-
-        <DataItem icon={<CheckIcon />} label="Breakfast included?">
-          {hasBreakfast ? 'Yes' : 'No'}
-        </DataItem>
-
-        {restaurantTotal > 0 && (
-          <RestaurantBox>
-            <RestaurantLabel>
-              <RestaurantIcon />
-              <span>Restaurant charges</span>
-            </RestaurantLabel>
-
-            {bills?.map((bill) => (
-              <RestaurantItem key={bill.id}>
-                {bill.item && <span>{bill.item}</span>}
-                <span>{formatCurrency(bill.amount)}</span>
-              </RestaurantItem>
-            ))}
-
-            <RestaurantTotal>
-              <span>Total</span>
-              <span>{formatCurrency(restaurantTotal)}</span>
-            </RestaurantTotal>
-          </RestaurantBox>
-        )}
-
-        <Price $isPaid={isPaid}>
-          <DataItem icon={<DollarIcon />} label="Total price">
-            {formatCurrency(totalPrice)}
-
-            {hasBreakfast &&
-              ` (${formatCurrency(cabinPrice)} cabin + ${formatCurrency(
-                extrasPrice,
-              )} breakfast${restaurantTotal > 0 ? ` + ${formatCurrency(calcRestaurantTotal(bills))} charges)` : ')'}`}
-          </DataItem>
-
-          <p>{isPaid ? 'Paid' : 'Will pay at property'}</p>
-        </Price>
-      </Section>
-
-      <Footer>
-        <p>Booked {format(new Date(created_at), 'EEE, MMM dd yyyy, p')}</p>
-      </Footer>
-    </StyledBookingDataBox>
-  );
-}
-
-export default BookingDataBox;
+const RemoveButton = styled.button`
+  background: none;
+  border: none;
+  margin-left: 1.2rem;
+  color: var(--color-red-700);
+`;

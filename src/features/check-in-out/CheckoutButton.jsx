@@ -1,19 +1,10 @@
 import { Button } from '@/ui/button';
-import { useCheckout } from './useCheckout';
+import { Link } from 'react-router-dom';
 
-function CheckoutButton({ bookingId }) {
-  const { checkout, isCheckingOut } = useCheckout();
-
+export default function CheckoutButton({ bookingId }) {
   return (
-    <Button
-      onClick={() => checkout(bookingId)}
-      $variation="primary"
-      $size="small"
-      disabled={isCheckingOut}
-    >
+    <Button $size="small" as={Link} to={`/bookings/${bookingId}`}>
       Check out
     </Button>
   );
 }
-
-export default CheckoutButton;
