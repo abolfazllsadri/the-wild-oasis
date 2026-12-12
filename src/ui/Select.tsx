@@ -1,7 +1,14 @@
+import { useFieldA11y } from '@/ui/formField';
 import { forwardRef, type SelectHTMLAttributes } from 'react';
 import styled from 'styled-components';
 
-const StyledSelect = styled.select<{ $type?: 'white' }>`
+const StyledSelect = styled.select<{
+  $type?: 'white';
+  $empty?: boolean;
+}>`
+  /* The "choose one" option reads as a hint, not as a value */
+  color: ${(props) => (props.$empty ? 'var(--color-grey-500)' : 'inherit')};
+
   font-size: 1.4rem;
   padding: 0.8rem 1.2rem;
   border: 1px solid
@@ -35,10 +42,16 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
       id={id}
       value={value}
       onChange={onChange}
+      $empty={value === ''}
+      {...useFieldA11y()}
       {...props}
     >
       {options.map((option) => (
-        <option value={option.value} key={option.value}>
+        <option
+          value={option.value}
+          key={option.value}
+          style={{ color: 'var(--color-grey-700)' }}
+        >
           {option.label}
         </option>
       ))}

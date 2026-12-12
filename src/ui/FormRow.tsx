@@ -1,4 +1,5 @@
 import { Button } from '@/ui/button';
+import { FormFieldContext } from '@/ui/formField';
 import { isValidElement } from 'react';
 import styled from 'styled-components';
 
@@ -57,15 +58,24 @@ const Label = styled.label`
 
 const Error = styled.span`
   font-size: 1.4rem;
-  color: var(--color-red-700);
+  color: var(--color-red-text);
 `;
 
 export default function FormRow({ label, error, children }: FormRowProps) {
+  const id = getId(children);
+  const errorId = id ? `${id}-error` : undefined;
+
   return (
-    <StyledFormRow>
-      {label && <Label htmlFor={getId(children)}>{label}</Label>}
-      {children}
-      {error && <Error>{error}</Error>}
-    </StyledFormRow>
+    <FormFieldContext.Provider value={{ errorId, invalid: Boolean(error) }}>
+      <StyledFormRow>
+        {label && <Label htmlFor={id}>{label}</Label>}
+        {children}
+        {error && (
+          <Error id={errorId} role="alert">
+            {error}
+          </Error>
+        )}
+      </StyledFormRow>
+    </FormFieldContext.Provider>
   );
 }

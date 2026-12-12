@@ -83,11 +83,11 @@ export default function CreateBookingForm({
         control={control}
         name="cabinId"
         label="Cabin"
-        placeholder="-- Select a cabin --"
+        placeholder="Select a cabin"
         requiredMessage="Please select a cabin"
-        options={cabins.map((c) => ({
-          label: `${c.name} (${formatCurrency(c.regularPrice)})`,
-          value: String(c.id),
+        options={cabins.map((cabin) => ({
+          label: `${cabin.name} (${formatCurrency(cabin.regularPrice)})`,
+          value: String(cabin.id),
         }))}
         error={errors.cabinId?.message}
         disabled={isSaving}
@@ -97,11 +97,11 @@ export default function CreateBookingForm({
         control={control}
         name="guestId"
         label="Guest"
-        placeholder="-- Select a guest --"
+        placeholder="Select a guest"
         requiredMessage="Please select a guest"
-        options={guests.map((g) => ({
-          label: g.fullName ?? '',
-          value: String(g.id),
+        options={guests.map((guest) => ({
+          label: guest.fullName ?? '',
+          value: String(guest.id),
         }))}
         error={errors.guestId?.message}
         disabled={isSaving}

@@ -1,6 +1,9 @@
+import { forwardRef, type InputHTMLAttributes } from 'react';
 import styled from 'styled-components';
 
-export const Input = styled.input`
+import { useFieldA11y } from '@/ui/formField';
+
+const StyledInput = styled.input`
   border: 1px solid var(--color-grey-300);
   background-color: var(--color-grey-0);
   border-radius: var(--border-radius-sm);
@@ -8,7 +11,18 @@ export const Input = styled.input`
   box-shadow: var(--shadow-sm);
   width: 100%;
 
+  &::placeholder {
+    color: var(--color-grey-400);
+  }
+
   @media (max-width: 576px) {
     min-height: 4rem;
   }
 `;
+
+export const Input = forwardRef<
+  HTMLInputElement,
+  InputHTMLAttributes<HTMLInputElement>
+>(function Input(props, ref) {
+  return <StyledInput ref={ref} {...useFieldA11y()} {...props} />;
+});

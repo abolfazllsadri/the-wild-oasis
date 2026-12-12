@@ -112,7 +112,7 @@ export default function GuestForm({ guestToEdit, onCloseModal }: Props) {
               onChange={field.onChange}
               disabled={isSaving}
               options={[
-                { value: '', label: '-- Not set --' },
+                { value: '', label: 'Not specified' },
                 ...countries.map((name) => ({ value: name, label: name })),
               ]}
             />

@@ -53,7 +53,7 @@ export default function CreateRestaurantBillForm() {
               onChange={field.onChange}
               disabled={isCreating}
               options={[
-                { label: '-- Select a guest --', value: '' },
+                { label: 'Select a guest', value: '' },
                 ...guests.map((booking) => ({
                   label: `${booking.guests?.fullName} (cabin ${booking.cabins?.name})`,
                   value: String(booking.id),
@@ -76,7 +76,7 @@ export default function CreateRestaurantBillForm() {
               onChange={field.onChange}
               disabled={isCreating}
               options={[
-                { label: '-- Select an item --', value: '' },
+                { label: 'Select an item', value: '' },
                 ...ITEMS.map((item) => ({ label: item, value: item })),
               ]}
             />

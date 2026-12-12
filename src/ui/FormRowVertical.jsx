@@ -1,3 +1,4 @@
+import { FormFieldContext } from '@/ui/formField';
 import styled from 'styled-components';
 
 const StyledFormRow = styled.div`
@@ -17,17 +18,24 @@ const Label = styled.label`
 
 const Error = styled.span`
   font-size: 1.4rem;
-  color: var(--color-red-700);
+  color: var(--color-red-text);
 `;
 
-function FormRowVertical({ label, error, children }) {
+export default function FormRowVertical({ label, error, children }) {
+  const id = children.props.id;
+  const errorId = id ? `${id}-error` : undefined;
+
   return (
-    <StyledFormRow>
-      {label && <Label htmlFor={children.props.id}>{label}</Label>}
-      {children}
-      {error && <Error>{error}</Error>}
-    </StyledFormRow>
+    <FormFieldContext.Provider value={{ errorId, invalid: Boolean(error) }}>
+      <StyledFormRow>
+        {label && <Label htmlFor={id}>{label}</Label>}
+        {children}
+        {error && (
+          <Error id={errorId} role="alert">
+            {error}
+          </Error>
+        )}
+      </StyledFormRow>
+    </FormFieldContext.Provider>
   );
 }
-
-export default FormRowVertical;
