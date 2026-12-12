@@ -14,7 +14,7 @@ A modern hotel management application built with React and Supabase. The applica
 - Guest Management
 - Booking Management
 - Check-in / Check-out
-- Restaurant Biling
+- Restaurant Billing
 - PDF Invoice Generation
 - Application Settings
 - Dark Mode
@@ -63,22 +63,46 @@ A modern hotel management application built with React and Supabase. The applica
 
 ![Bookings](./screenshots/bookings-page.png)
 
-## 🚀 Getting Started
+## Getting Started
 
-```bash
-git clone https://github.com/abolfazllsadri/the-wild-oasis.git
-```
+### 1. Requirements
 
-```bash
-cd the-wild-oasis
-```
+- Node.js 22
+- npm
+
+### 2. Install dependencies
 
 ```bash
 npm install
 ```
 
+### 3. Environment Variables
+
+Create a `.env` file in the project root using `.env.example` as a reference.
+
+Configure the following variables:
+
+```env
+VITE_SUPABASE_URL=your_supabase_project_url
+VITE_SUPABASE_KEY=your_supabase_anon_or_publishable_key
+```
+
+**Security warning:**
+
+Never expose your Supabase `service_role` key or any other secret key through a variable prefixed with `VITE_`.
+
+Vite exposes `VITE_` variables to client-side code. Only public client keys intended for browser use should be placed there.
+
+### 4. Start the development server
+
 ```bash
 npm run dev
+```
+
+### 5. Build for production
+
+```bash
+npm run build
 ```
 
 Open [http://localhost:5173](http://localhost:5173) with your browser to see the result.
