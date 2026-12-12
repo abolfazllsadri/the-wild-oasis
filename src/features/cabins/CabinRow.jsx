@@ -11,8 +11,8 @@ import Modal from '@/ui/Modal';
 import Table from '@/ui/Table';
 import { formatCurrency } from '@/utils/helpers';
 import CreateCabinForm from './CreateCabinForm';
-import { useSaveCabin } from './useSaveCabin';
 import { useDeleteCabin } from './useDeleteCabin';
+import { useSaveCabin } from './useSaveCabin';
 
 const Img = styled.img`
   display: block;
@@ -114,7 +114,7 @@ export default function CabinRow({ cabin }) {
 
             <Modal.Window name="delete">
               <ConfirmDelete
-                resourceName="cabins"
+                resourceName="cabin"
                 disabled={isDeleting}
                 onConfirm={() => deleteCabin(cabinId)}
               />
