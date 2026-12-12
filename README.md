@@ -83,7 +83,7 @@ Create a `.env` file in the project root using `.env.example` as a reference.
 Configure the following variables:
 
 ```env
-VITE_SUPABASE_URL=your_supabase_project_url
+VITE_PAGE_SIZE=10
 VITE_SUPABASE_KEY=your_supabase_anon_or_publishable_key
 ```
 
