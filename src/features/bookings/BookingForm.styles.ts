@@ -1,5 +1,5 @@
-import styled from 'styled-components';
 import { Form } from '@/ui/form';
+import styled from 'styled-components';
 
 export const StyledBookingForm = styled(Form)`
   /* Form's fixed 80rem gets clipped on tablets */

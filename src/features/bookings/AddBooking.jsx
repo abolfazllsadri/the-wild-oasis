@@ -2,7 +2,7 @@ import { Button } from '@/ui/button';
 import Modal from '@/ui/Modal';
 import CreateBookingForm from './CreateBookingForm';
 
-function AddBooking() {
+export default function AddBooking() {
   return (
     <div>
       <Modal>
@@ -17,5 +17,3 @@ function AddBooking() {
     </div>
   );
 }
-
-export default AddBooking;
