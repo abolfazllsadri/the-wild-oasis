@@ -23,9 +23,11 @@ export default function CreateRestaurantBillForm() {
   const { guests = [], isLoading } = useRestaurantGuests();
   const { createBill, isCreating } = useCreateRestaurantBill();
 
-  const { handleSubmit, register, formState, reset, control } =
+  const { handleSubmit, register, formState, reset, control, watch } =
     useForm<FormValues>({ defaultValues: EMPTY });
   const { errors } = formState;
+
+  const amountValue = Number(watch('amount'));
 
   if (isLoading) return <FormSkeleton rows={4} type="modal" />;
   if (!guests.length) return <p>No guests are checked in right now.</p>;
@@ -82,7 +84,10 @@ export default function CreateRestaurantBillForm() {
         />
       </FormRow>
 
-      <FormRow label="Amount ($)" error={errors.amount?.message}>
+      <FormRow
+        error={errors.amount?.message}
+        label={`Amount ($${!amountValue ? '' : amountValue})`}
+      >
         <Input
           type="number"
           id="amount"
