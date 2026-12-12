@@ -15,3 +15,5 @@ export type BookingInsert = Omit<TablesInsert<'bookings'>, 'status'> & {
 export type BookingUpdate = Omit<TablesUpdate<'bookings'>, 'status'> & {
   status?: BookingStatus;
 };
+
+export type CabinInsert = TablesInsert<'cabins'>;

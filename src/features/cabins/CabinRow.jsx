@@ -11,7 +11,7 @@ import Modal from '@/ui/Modal';
 import Table from '@/ui/Table';
 import { formatCurrency } from '@/utils/helpers';
 import CreateCabinForm from './CreateCabinForm';
-import { useCreateCabin } from './useCreateCabin';
+import { useSaveCabin } from './useSaveCabin';
 import { useDeleteCabin } from './useDeleteCabin';
 
 const Img = styled.img`
@@ -48,7 +48,7 @@ const Discount = styled.div`
 
 export default function CabinRow({ cabin }) {
   const { isDeleting, deleteCabin } = useDeleteCabin();
-  const { isCreating, createCabin } = useCreateCabin();
+  const { isSaving: isCreating, saveCabin } = useSaveCabin();
 
   const {
     id: cabinId,
@@ -61,13 +61,15 @@ export default function CabinRow({ cabin }) {
   } = cabin;
 
   function handleDuplicate() {
-    createCabin({
-      name: `Copy of ${name}`,
-      maxCapacity,
-      regularPrice,
-      discount,
-      image,
-      description,
+    saveCabin({
+      cabin: {
+        name: `Copy of ${name}`,
+        maxCapacity,
+        regularPrice,
+        discount,
+        image,
+        description,
+      },
     });
   }
 

@@ -1,0 +1,145 @@
+import { useForm } from 'react-hook-form';
+
+import type { Cabin } from '@/types';
+import { Button } from '@/ui/button';
+import FileInput from '@/ui/FileInput';
+import { Form } from '@/ui/form';
+import FormRow from '@/ui/FormRow';
+import { Input } from '@/ui/input';
+import { Textarea } from '@/ui/textarea';
+import { toCabinInput, toFormValues, type CabinFormValues } from './cabinForm';
+import { useSaveCabin } from './useSaveCabin';
+
+const REQUIRED = 'This field is required';
+
+interface Props {
+  cabinToEdit?: Cabin;
+  onCloseModal?: () => void;
+}
+
+export default function CreateCabinForm({ cabinToEdit, onCloseModal }: Props) {
+  const { saveCabin, isSaving } = useSaveCabin();
+  const isEditSession = Boolean(cabinToEdit);
+
+  const { register, handleSubmit, getValues, formState } =
+    useForm<CabinFormValues>({
+      defaultValues: toFormValues(cabinToEdit),
+    });
+
+  const { errors } = formState;
+
+  function onSubmit(data: CabinFormValues) {
+    saveCabin(
+      {
+        id: cabinToEdit?.id,
+        cabin: toCabinInput(data),
+      },
+      { onSuccess: () => onCloseModal?.() },
+    );
+  }
+
+  return (
+    <Form
+      onSubmit={handleSubmit(onSubmit)}
+      $type={onCloseModal ? 'modal' : 'regular'}
+    >
+      <FormRow label="Cabin name" error={errors.name?.message}>
+        <Input
+          type="text"
+          id="name"
+          disabled={isSaving}
+          {...register('name', { required: REQUIRED })}
+        />
+      </FormRow>
+
+      <FormRow label="Maximum capacity" error={errors.maxCapacity?.message}>
+        <Input
+          type="number"
+          id="maxCapacity"
+          disabled={isSaving}
+          {...register('maxCapacity', {
+            valueAsNumber: true,
+            required: REQUIRED,
+            min: {
+              value: 1,
+              message: 'Capacity should be at least 1',
+            },
+          })}
+        />
+      </FormRow>
+
+      <FormRow label="Regular price" error={errors.regularPrice?.message}>
+        <Input
+          type="number"
+          id="regularPrice"
+          disabled={isSaving}
+          {...register('regularPrice', {
+            valueAsNumber: true,
+            required: REQUIRED,
+            min: {
+              value: 1,
+              message: 'Price should be at least 1',
+            },
+          })}
+        />
+      </FormRow>
+
+      <FormRow label="Discount" error={errors.discount?.message}>
+        <Input
+          type="number"
+          id="discount"
+          disabled={isSaving}
+          {...register('discount', {
+            valueAsNumber: true,
+            required: REQUIRED,
+            min: {
+              value: 0,
+              message: 'Discount cannot be negative',
+            },
+            validate: (discount) =>
+              Number.isNaN(getValues('regularPrice')) ||
+              discount < getValues('regularPrice') ||
+              'Discount should be less than regular price',
+          })}
+        />
+      </FormRow>
+
+      <FormRow
+        label="Description for website"
+        error={errors.description?.message}
+      >
+        <Textarea
+          id="description"
+          disabled={isSaving}
+          {...register('description', { required: REQUIRED })}
+        />
+      </FormRow>
+
+      <FormRow label="Cabin photo" error={errors.image?.message}>
+        <FileInput
+          id="image"
+          accept="image/*"
+          disabled={isSaving}
+          {...register('image', {
+            required: isEditSession ? false : 'Please choose a photo',
+          })}
+        />
+      </FormRow>
+
+      <FormRow>
+        <Button
+          $variation="secondary"
+          type="reset"
+          onClick={() => onCloseModal?.()}
+          disabled={isSaving}
+        >
+          Cancel
+        </Button>
+
+        <Button disabled={isSaving}>
+          {isEditSession ? 'Edit cabin' : 'Create new cabin'}
+        </Button>
+      </FormRow>
+    </Form>
+  );
+}
