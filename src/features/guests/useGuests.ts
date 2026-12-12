@@ -9,7 +9,7 @@ export function useGuests() {
   const search = getParam('search') ?? '';
   const page = Number(getParam('page')) || 1;
 
-  const { isLoading, isPreviousData, error, data } = useQuery({
+  const { isLoading, isPreviousData, error, data, refetch } = useQuery({
     queryKey: ['guests', search, page],
     queryFn: () => getGuests({ search, page }),
     keepPreviousData: true,
@@ -21,6 +21,7 @@ export function useGuests() {
     isLoading,
     isPreviousData,
     error: error as Error,
+    refetch,
     search,
     page,
   };

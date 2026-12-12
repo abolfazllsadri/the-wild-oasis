@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { useQueryParams } from '@/hooks/useQueryParams';
 import { Guest } from '@/types';
 import Empty from '@/ui/Empty';
+import ErrorState from '@/ui/ErrorState';
 import Menus from '@/ui/Menus';
 import Pagination, { PaginationSkeleton } from '@/ui/Pagination';
 import Table from '@/ui/Table';
@@ -11,8 +12,16 @@ import GuestRow from './GuestRow';
 import { useGuests } from './useGuests';
 
 export default function GuestTable() {
-  const { guests, count, isLoading, isPreviousData, error, search, page } =
-    useGuests();
+  const {
+    guests,
+    count,
+    isLoading,
+    isPreviousData,
+    error,
+    refetch,
+    search,
+    page,
+  } = useGuests();
 
   const { setParam } = useQueryParams();
 
@@ -24,7 +33,8 @@ export default function GuestTable() {
     if (pastTheEnd) setParam('page', String(page - 1));
   }, [pastTheEnd, page, setParam]);
 
-  if (error) return <p>{error.message}</p>;
+  if (error && !pastTheEnd)
+    return <ErrorState resourceName="guests" onRetry={refetch} />;
 
   if (!isLoading && !pastTheEnd && !guests?.length)
     return (

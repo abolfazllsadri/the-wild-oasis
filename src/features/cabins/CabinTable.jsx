@@ -2,14 +2,16 @@ import CabinRow from '@/features/cabins/CabinRow';
 import { useCabins } from '@/features/cabins/useCabins';
 import { useQueryParams } from '@/hooks/useQueryParams';
 import Empty from '@/ui/Empty';
+import ErrorState from '@/ui/ErrorState';
 import Menus from '@/ui/Menus';
 import Table from '@/ui/Table';
 
 export default function CabinTable() {
-  const { isLoading, cabins, error } = useCabins();
+  const { isLoading, cabins, error, refetch } = useCabins();
   const { getParam } = useQueryParams();
 
-  if (error) return <p>{error.message}</p>;
+  if (error) return <ErrorState resourceName="cabins" onRetry={refetch} />;
+
   if (!isLoading && !cabins?.length) return <Empty resourceName="cabins" />;
 
   const allCabins = cabins ?? [];

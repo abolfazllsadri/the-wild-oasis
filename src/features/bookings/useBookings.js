@@ -28,6 +28,7 @@ export function useBookings() {
     isPreviousData,
     data: { data: bookings, count } = {},
     error,
+    refetch,
   } = useQuery({
     queryKey: ['bookings', filter, sortBy, page],
     queryFn: () => getBookings({ filter, sortBy, page }),
@@ -49,5 +50,5 @@ export function useBookings() {
       queryFn: () => getBookings({ filter, sortBy, page: page - 1 }),
     });
 
-  return { isLoading, isPreviousData, error, bookings, count };
+  return { isLoading, isPreviousData, error, bookings, count, refetch };
 }

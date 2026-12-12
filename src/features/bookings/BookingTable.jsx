@@ -1,4 +1,5 @@
 import Empty from '@/ui/Empty';
+import ErrorState from '@/ui/ErrorState';
 import Menus from '@/ui/Menus';
 import Pagination, { PaginationSkeleton } from '@/ui/Pagination';
 import Table from '@/ui/Table';
@@ -7,7 +8,10 @@ import BookingRow from './BookingRow';
 import { useBookings } from './useBookings';
 
 export default function BookingTable() {
-  const { bookings, isLoading, isPreviousData, count } = useBookings();
+  const { bookings, isLoading, isPreviousData, count, error, refetch } =
+    useBookings();
+
+  if (error) return <ErrorState resourceName="bookings" onRetry={refetch} />;
 
   if (!isLoading && !bookings?.length) return <Empty resourceName="bookings" />;
 

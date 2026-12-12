@@ -25,7 +25,9 @@ const Restaurant = lazy(() => import('./pages/Restaurant'));
 const Guests = lazy(() => import('./pages/Guests'));
 
 const queryClient = new QueryClient({
-  defaultOptions: { queries: { staleTime: 0 } },
+  // One retry instead of three: a failed request shows its error state in
+  // about a second instead of after several backed-off attempts
+  defaultOptions: { queries: { staleTime: 0, retry: 1 } },
 });
 
 function App() {

@@ -20,10 +20,8 @@ function LoginForm() {
     login(
       { email, password },
       {
-        onSettled: () => {
-          setEmail('');
-          setPassword('');
-        },
+        // Keep the email so a typo in the password is a one-field fix
+        onError: () => setPassword(''),
       },
     );
   }
