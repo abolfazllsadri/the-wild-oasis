@@ -2,7 +2,6 @@ import styled from 'styled-components';
 
 import { useCabins } from '@/features/cabins/useCabins';
 import TodayActivity from '@/features/check-in-out/TodayActivity';
-import Spinner from '@/ui/Spinner';
 import DurationChart from './DurationChart';
 import SalesChart from './SalesChart';
 import Stats from './Stats';
@@ -39,7 +38,7 @@ export default function DashboardLayout() {
   } = useRecentStays();
   const { cabins, isLoading: isLoadingCabins } = useCabins();
 
-  if (isLoading || isLoadingStays || isLoadingCabins) return <Spinner />;
+  const isPending = isLoading || isLoadingStays || isLoadingCabins;
 
   return (
     <StyledDashboardLayout>
@@ -48,11 +47,14 @@ export default function DashboardLayout() {
         confirmedStays={confirmedStays}
         numDays={numDays}
         cabinCount={cabins?.length}
+        isLoading={isPending}
       />
 
       <TodayActivity />
-      <DurationChart confirmedStays={confirmedStays} />
-      <SalesChart bookings={bookings} numDays={numDays} />
+
+      <DurationChart confirmedStays={confirmedStays} isLoading={isPending} />
+
+      <SalesChart bookings={bookings} numDays={numDays} isLoading={isPending} />
     </StyledDashboardLayout>
   );
 }

@@ -1,3 +1,4 @@
+import { Skeleton } from '@/ui/skeleton';
 import styled from 'styled-components';
 
 const StyledStat = styled.div`
@@ -19,6 +20,12 @@ const StyledStat = styled.div`
     grid-template-columns: 4rem minmax(0, 1fr);
     align-items: center;
     column-gap: 1rem;
+  }
+`;
+
+const ValueSkeleton = styled(Skeleton)`
+  @media (max-width: 576px) {
+    height: 1.6rem;
   }
 `;
 
@@ -60,18 +67,24 @@ const Value = styled.p`
   font-size: 2.4rem;
   line-height: 1;
   font-weight: 500;
+  white-space: nowrap;
 
   @media (max-width: 576px) {
-    font-size: 1.8rem;
+    font-size: 1.6rem;
   }
 `;
 
-export default function Stat({ icon, title, value, color }) {
+export default function Stat({ icon, title, value, color, isLoading }) {
   return (
     <StyledStat>
       <Icon color={color}>{icon}</Icon>
       <Title>{title}</Title>
-      <Value>{value}</Value>
+
+      {isLoading ? (
+        <ValueSkeleton $w="8rem" $h="2.4rem" />
+      ) : (
+        <Value>{value}</Value>
+      )}
     </StyledStat>
   );
 }

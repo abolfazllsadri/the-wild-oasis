@@ -1,27 +1,36 @@
 import {
-  HiOutlineBanknotes as SalesIcon,
-  HiOutlineCalendarDays as CheckinsIcon,
   HiOutlineBriefcase as BookingsIcon,
+  HiOutlineCalendarDays as CheckinsIcon,
   HiOutlineChartBar as OccupancyIcon,
+  HiOutlineBanknotes as SalesIcon,
 } from 'react-icons/hi2';
 
 import { formatCurrency } from '@/utils/helpers';
 import Stat from './Stat';
 
-function Stats({ bookings, confirmedStays, numDays, cabinCount }) {
+export default function Stats({
+  bookings,
+  confirmedStays,
+  numDays,
+  cabinCount,
+  isLoading,
+}) {
+  const safeBookings = bookings ?? [];
+  const safeConfirmedStays = confirmedStays ?? [];
+
   // 1.
-  const numBookings = bookings?.length;
+  const numBookings = safeBookings?.length;
 
   // 2.
-  const sales = bookings?.reduce((acc, cur) => acc + cur.totalPrice, 0);
+  const sales = safeBookings?.reduce((acc, cur) => acc + cur.totalPrice, 0);
 
   // 3.
-  const checkins = confirmedStays?.length;
+  const checkins = safeConfirmedStays?.length;
 
   // 4.
   // num checked in nights / all available nights (num days * num cabins)
   const occupation =
-    confirmedStays?.reduce((acc, cur) => acc + cur.numNights, 0) /
+    safeConfirmedStays?.reduce((acc, cur) => acc + cur.numNights, 0) /
     (numDays * cabinCount);
 
   return (
@@ -31,6 +40,7 @@ function Stats({ bookings, confirmedStays, numDays, cabinCount }) {
         color="blue"
         icon={<BookingsIcon />}
         value={numBookings}
+        isLoading={isLoading}
       />
 
       <Stat
@@ -38,6 +48,7 @@ function Stats({ bookings, confirmedStays, numDays, cabinCount }) {
         color="green"
         icon={<SalesIcon />}
         value={formatCurrency(sales)}
+        isLoading={isLoading}
       />
 
       <Stat
@@ -45,6 +56,7 @@ function Stats({ bookings, confirmedStays, numDays, cabinCount }) {
         color="indigo"
         icon={<CheckinsIcon />}
         value={checkins}
+        isLoading={isLoading}
       />
 
       <Stat
@@ -52,9 +64,8 @@ function Stats({ bookings, confirmedStays, numDays, cabinCount }) {
         color="yellow"
         icon={<OccupancyIcon />}
         value={Math.round(occupation * 100) + '%'}
+        isLoading={isLoading}
       />
     </>
   );
 }
-
-export default Stats;

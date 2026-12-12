@@ -13,6 +13,7 @@ import {
   ResponsiveContainer,
   Tooltip,
 } from 'recharts';
+import { Skeleton } from '@/ui/skeleton';
 
 const ChartBox = styled.div`
   /* Box */
@@ -150,11 +151,11 @@ function prepareData(startData, stays) {
   return data;
 }
 
-export default function DurationChart({ confirmedStays }) {
+export default function DurationChart({ confirmedStays, isLoading }) {
   const { isDarkMode } = useDarkMode();
 
   const startData = isDarkMode ? startDataDark : startDataLight;
-  const data = prepareData(startData, confirmedStays);
+  const data = prepareData(startData, confirmedStays ?? []);
 
   const isNarrow = useMediaQuery('(max-width: 576px)');
 
@@ -164,39 +165,45 @@ export default function DurationChart({ confirmedStays }) {
     <ChartBox>
       <Heading as="h2">Stay duration summary</Heading>
 
-      <ResponsiveContainer width="100%" height={isNarrow ? 320 : 240}>
-        <PieChart>
-          <Pie
-            data={data}
-            nameKey="duration"
-            dataKey="value"
-            innerRadius={isNarrow ? 65 : 85}
-            outerRadius={isNarrow ? 90 : 110}
-            cx={isNarrow ? '50%' : '40%'}
-            cy="50%"
-            paddingAngle={3}
-          >
-            {data.map((entry) => (
-              <Cell
-                fill={entry.color}
-                stroke={entry.color}
-                key={entry.duration}
-              />
-            ))}
-          </Pie>
+      {isLoading ? (
+        <Skeleton $h={isNarrow ? '320px' : '240px'} />
+      ) : data.length === 0 ? (
+        <Empty resourceName="stays" />
+      ) : (
+        <ResponsiveContainer width="100%" height={isNarrow ? 320 : 240}>
+          <PieChart>
+            <Pie
+              data={data}
+              nameKey="duration"
+              dataKey="value"
+              innerRadius={isNarrow ? 65 : 85}
+              outerRadius={isNarrow ? 90 : 110}
+              cx={isNarrow ? '50%' : '40%'}
+              cy="50%"
+              paddingAngle={3}
+            >
+              {data.map((entry) => (
+                <Cell
+                  fill={entry.color}
+                  stroke={entry.color}
+                  key={entry.duration}
+                />
+              ))}
+            </Pie>
 
-          <Tooltip />
-          {/* Side legend on wide screens, below the chart on phones */}
-          <Legend
-            verticalAlign={isNarrow ? 'bottom' : 'middle'}
-            align={isNarrow ? 'center' : 'right'}
-            width={isNarrow ? undefined : '30%'}
-            layout={isNarrow ? 'horizontal' : 'vertical'}
-            iconSize={isNarrow ? 10 : 15}
-            iconType="circle"
-          />
-        </PieChart>
-      </ResponsiveContainer>
+            <Tooltip />
+            {/* Side legend on wide screens, below the chart on phones */}
+            <Legend
+              verticalAlign={isNarrow ? 'bottom' : 'middle'}
+              align={isNarrow ? 'center' : 'right'}
+              width={isNarrow ? undefined : '30%'}
+              layout={isNarrow ? 'horizontal' : 'vertical'}
+              iconSize={isNarrow ? 10 : 15}
+              iconType="circle"
+            />
+          </PieChart>
+        </ResponsiveContainer>
+      )}
     </ChartBox>
   );
 }
