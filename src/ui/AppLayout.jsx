@@ -1,10 +1,10 @@
 import { riseIn } from '@/styles/animations';
 import Header from '@/ui/Header';
 import Sidebar from '@/ui/Sidebar';
+import { Skeleton } from '@/ui/skeleton';
 import { Suspense } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import styled from 'styled-components';
-import Spinner from './Spinner';
 
 const StyledAppLayout = styled.div`
   display: grid;
@@ -34,6 +34,7 @@ const Main = styled.main`
   background-color: var(--color-grey-50);
   padding: 4rem 4.8rem 6.4rem;
   overflow-y: auto;
+  scrollbar-gutter: stable;
 
   @media (max-width: 1000px) {
     padding: 2.4rem 2.4rem 4.8rem;
@@ -72,7 +73,7 @@ export default function AppLayout() {
       <Main>
         <Container>
           <Page key={pathname}>
-            <Suspense fallback={<Spinner />}>
+            <Suspense fallback={<Skeleton $w="24rem" $h="3.6rem" />}>
               <Outlet />
             </Suspense>
           </Page>

@@ -1,10 +1,11 @@
+import { useQueryParams } from '@/hooks/useQueryParams';
+import { Skeleton } from '@/ui/skeleton';
+import { PAGE_SIZE } from '@/utils/constants';
 import {
   HiChevronRight as NextIcon,
   HiChevronLeft as PrevIcon,
 } from 'react-icons/hi2';
 import styled from 'styled-components';
-import { useQueryParams } from '@/hooks/useQueryParams';
-import { PAGE_SIZE } from '@/utils/constants';
 
 const StyledPagination = styled.div`
   width: 100%;
@@ -67,7 +68,7 @@ const PaginationButton = styled.button`
   }
 `;
 
-function Pagination({ count }) {
+export default function Pagination({ count }) {
   const { getParam, setParam } = useQueryParams();
   const currentPage = !getParam('page') ? 1 : Number(getParam('page'));
 
@@ -114,4 +115,11 @@ function Pagination({ count }) {
   );
 }
 
-export default Pagination;
+export function PaginationSkeleton() {
+  return (
+    <StyledPagination aria-hidden="true">
+      <Skeleton $w="18rem" $h="1.8rem" />
+      <Skeleton $w="14rem" $h="3rem" />
+    </StyledPagination>
+  );
+}

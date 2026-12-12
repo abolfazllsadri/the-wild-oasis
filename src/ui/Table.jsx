@@ -1,4 +1,5 @@
 import Empty from '@/ui/Empty';
+import { Skeleton } from '@/ui/skeleton';
 import { createContext, useContext } from 'react';
 import styled from 'styled-components';
 
@@ -10,6 +11,13 @@ const StyledTable = styled.div`
   background-color: var(--color-grey-0);
   border-radius: 7px;
   overflow: clip;
+
+  transition: opacity 0.2s;
+
+  &[aria-busy='true'] {
+    opacity: 0.55;
+    pointer-events: none;
+  }
 `;
 
 const TableWrapper = styled.div`
@@ -68,6 +76,14 @@ const StyledRow = styled(CommonRow)`
   }
 `;
 
+const SkeletonRow = styled(StyledRow)`
+  min-height: var(--row-h);
+
+  @media (max-width: 768px) {
+    min-height: var(--row-h-sm);
+  }
+`;
+
 const StyledBody = styled.section`
   margin: 0.4rem 0;
 `;
@@ -90,11 +106,13 @@ const Footer = styled.footer`
 
 const TableContext = createContext();
 
-function Table({ columns, children }) {
+function Table({ columns, busy = false, children }) {
   return (
     <TableContext.Provider value={{ columns }}>
       <TableWrapper>
-        <StyledTable role="table">{children}</StyledTable>
+        <StyledTable role="table" aria-busy={busy}>
+          {children}
+        </StyledTable>
       </TableWrapper>
     </TableContext.Provider>
   );
@@ -126,9 +144,42 @@ function Body({ data, render }) {
   return <StyledBody>{data?.map(render)}</StyledBody>;
 }
 
+const BAR_WIDTHS = ['60%', '85%', '70%', '50%'];
+
+function SkeletonRows({ rows = 6, rowHeight = '6.6rem', compactRowHeight }) {
+  const { columns } = useContext(TableContext);
+  const columnCount = columns.trim().split(/\s+/).length;
+
+  return (
+    <StyledBody aria-busy="true" aria-label="Loading">
+      {Array.from({ length: rows }, (_, row) => (
+        <SkeletonRow
+          key={row}
+          $columns={columns}
+          style={{
+            '--row-h': rowHeight,
+            '--row-h-sm': compactRowHeight ?? rowHeight,
+          }}
+        >
+          {Array.from({ length: columnCount }, (_, col) => (
+            <Skeleton
+              key={col}
+              $w={
+                col === columnCount - 1 ? '2.4rem' : BAR_WIDTHS[(row + col) % 4]
+              }
+              $h={col === columnCount - 1 ? '2.4rem' : '1.6rem'}
+            />
+          ))}
+        </SkeletonRow>
+      ))}
+    </StyledBody>
+  );
+}
+
 Table.Header = Header;
 Table.Body = Body;
 Table.Row = Row;
 Table.Footer = Footer;
+Table.Skeleton = SkeletonRows;
 
 export default Table;
