@@ -9,14 +9,31 @@ const StyledModal = styled.div`
   position: relative;
   width: max-content;
   max-width: 100%;
-  max-height: 90vh;
   max-height: 90dvh;
-  overflow-y: auto;
+  overflow-y: hidden;
+
   background-color: var(--color-grey-0);
   border-radius: var(--border-radius-lg);
   box-shadow: var(--shadow-lg);
-  padding: 3.2rem 4rem;
+
   animation: ${popIn} 0.25s ease-out;
+
+  @media (max-width: 768px) {
+    width: 100%;
+    padding: 4.8rem 2.4rem 2.4rem;
+  }
+
+  @media (max-width: 576px) {
+    padding: 4.8rem 1.6rem 1.6rem;
+  }
+`;
+
+const ModalContent = styled.div`
+  max-height: 90dvh;
+  overflow-y: auto;
+
+  padding: 3.2rem 4rem;
+  box-sizing: border-box;
 
   @media (max-width: 768px) {
     width: 100%;
@@ -47,6 +64,7 @@ const Overlay = styled.div`
     padding: 0.8rem;
   }
 `;
+
 const Button = styled.button`
   background: none;
   border: none;
@@ -106,7 +124,9 @@ function Window({ children, name }) {
           <CloseIcon />
         </Button>
 
-        <div>{cloneElement(children, { onCloseModal: close })}</div>
+        <ModalContent>
+          {cloneElement(children, { onCloseModal: close })}
+        </ModalContent>
       </StyledModal>
     </Overlay>,
     document.body,

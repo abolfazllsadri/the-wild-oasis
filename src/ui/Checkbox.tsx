@@ -3,6 +3,7 @@ import styled from 'styled-components';
 
 const StyledCheckbox = styled.div`
   display: flex;
+  padding: 0 4px;
   gap: 1.6rem;
 
   & input[type='checkbox'] {
@@ -32,11 +33,11 @@ const StyledCheckbox = styled.div`
 `;
 
 export default function Checkbox({
+  id = '',
   checked,
   onChange,
-  disabled = false,
-  id = '',
   children,
+  disabled = false,
   ...props
 }: InputHTMLAttributes<HTMLInputElement>) {
   return (
@@ -49,6 +50,7 @@ export default function Checkbox({
         disabled={disabled}
         {...props}
       />
+
       <label htmlFor={!disabled ? id : ''}>{children}</label>
     </StyledCheckbox>
   );
