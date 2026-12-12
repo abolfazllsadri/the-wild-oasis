@@ -1,0 +1,139 @@
+import { Controller, useForm } from 'react-hook-form';
+
+import type { Guest } from '@/types';
+import { Button } from '@/ui/button';
+import { Form } from '@/ui/form';
+import FormRow from '@/ui/FormRow';
+import { Input } from '@/ui/input';
+import Select from '@/ui/Select';
+import { COUNTRY_NAMES, getFlagUrl } from '@/utils/countries';
+import { useSaveGuest } from './useSaveGuest';
+
+interface FormValues {
+  fullName: string;
+  email: string;
+  nationalID: string;
+  nationality: string;
+}
+
+interface Props {
+  guestToEdit?: Guest;
+  onCloseModal?: () => void;
+}
+
+export default function GuestForm({ guestToEdit, onCloseModal }: Props) {
+  const { saveGuest, isSaving } = useSaveGuest();
+
+  const { register, handleSubmit, control, formState } = useForm<FormValues>({
+    defaultValues: {
+      fullName: guestToEdit?.fullName ?? '',
+      email: guestToEdit?.email ?? '',
+      nationalID: guestToEdit?.nationalID ?? '',
+      nationality: guestToEdit?.nationality ?? '',
+    },
+  });
+
+  const { errors } = formState;
+
+  const savedNationality = guestToEdit?.nationality;
+
+  const countries =
+    savedNationality && !COUNTRY_NAMES.includes(savedNationality)
+      ? [savedNationality, ...COUNTRY_NAMES]
+      : COUNTRY_NAMES;
+
+  function onSubmit(data: FormValues) {
+    const nationality = data.nationality || null;
+
+    saveGuest(
+      {
+        id: guestToEdit?.id,
+        guest: {
+          fullName: data.fullName.trim(),
+          email: data.email.trim(),
+          nationalID: data.nationalID.trim() || null,
+          nationality,
+
+          // Unknown names keep the stored flag instead of wiping it
+          countryFlag:
+            getFlagUrl(nationality) ??
+            (nationality === savedNationality
+              ? (guestToEdit?.countryFlag ?? null)
+              : null),
+        },
+      },
+      { onSuccess: () => onCloseModal?.() },
+    );
+  }
+
+  return (
+    <Form $type="modal" onSubmit={handleSubmit(onSubmit)}>
+      <FormRow label="Full name" error={errors.fullName?.message}>
+        <Input
+          type="text"
+          id="fullName"
+          disabled={isSaving}
+          {...register('fullName', { required: 'This field is required' })}
+        />
+      </FormRow>
+
+      <FormRow label="Email address" error={errors.email?.message}>
+        <Input
+          type="email"
+          id="email"
+          disabled={isSaving}
+          {...register('email', {
+            required: 'This field is required',
+            pattern: {
+              value: /\S+@\S+\.\S+/,
+              message: 'Please provide a valid email address',
+            },
+          })}
+        />
+      </FormRow>
+
+      <FormRow label="National ID" error={errors.nationalID?.message}>
+        <Input
+          type="text"
+          id="nationalID"
+          disabled={isSaving}
+          {...register('nationalID')}
+        />
+      </FormRow>
+
+      <FormRow label="Nationality">
+        <Controller
+          name="nationality"
+          control={control}
+          render={({ field }) => (
+            <Select
+              id="nationality"
+              value={field.value}
+              onChange={field.onChange}
+              disabled={isSaving}
+              options={[
+                { value: '', label: '-- Not set --' },
+                ...countries.map((name) => ({ value: name, label: name })),
+              ]}
+            />
+          )}
+        />
+      </FormRow>
+
+      <FormRow>
+        <Button
+          $variation="secondary"
+          type="button"
+          onClick={onCloseModal}
+          disabled={isSaving}
+        >
+          Cancel
+        </Button>
+
+        <Button disabled={isSaving}>
+          {guestToEdit ? 'Save changes' : 'Add guest'}
+        </Button>
+      </FormRow>
+    </Form>
+  );
+}

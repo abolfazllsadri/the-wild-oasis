@@ -1,0 +1,60 @@
+import { useEffect } from 'react';
+
+import { useQueryParams } from '@/hooks/useQueryParams';
+import { Guest } from '@/types';
+import Empty from '@/ui/Empty';
+import Menus from '@/ui/Menus';
+import Pagination, { PaginationSkeleton } from '@/ui/Pagination';
+import Table from '@/ui/Table';
+import { PAGE_SIZE } from '@/utils/constants';
+import GuestRow from './GuestRow';
+import { useGuests } from './useGuests';
+
+export default function GuestTable() {
+  const { guests, count, isLoading, isPreviousData, error, search, page } =
+    useGuests();
+
+  const { setParam } = useQueryParams();
+
+  // After deleting the last guest of the last page,
+  // step back instead of showing an empty page.
+  const pastTheEnd = !isLoading && !error && page > 1 && !guests?.length;
+
+  useEffect(() => {
+    if (pastTheEnd) setParam('page', String(page - 1));
+  }, [pastTheEnd, page, setParam]);
+
+  if (error) return <p>{error.message}</p>;
+
+  if (!isLoading && !pastTheEnd && !guests?.length)
+    return (
+      <Empty resourceName={search ? `guests matching “${search}”` : 'guests'} />
+    );
+
+  return (
+    <Menus>
+      <Table columns="2.2fr 2.4fr 1.4fr 1.6fr 3.2rem" busy={isPreviousData}>
+        <Table.Header>
+          <div>Guest</div>
+          <div>Email</div>
+          <div>National ID</div>
+          <div>Nationality</div>
+          <div></div>
+        </Table.Header>
+
+        {isLoading || pastTheEnd ? (
+          <Table.Skeleton rows={PAGE_SIZE} rowHeight="6.6rem" />
+        ) : (
+          <Table.Body
+            data={guests}
+            render={(guest: Guest) => <GuestRow key={guest.id} guest={guest} />}
+          />
+        )}
+
+        <Table.Footer>
+          {isLoading ? <PaginationSkeleton /> : <Pagination count={count} />}
+        </Table.Footer>
+      </Table>
+    </Menus>
+  );
+}

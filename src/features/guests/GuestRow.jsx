@@ -1,0 +1,78 @@
+import { HiTrash as DeleteIcon, HiPencil as EditIcon } from 'react-icons/hi2';
+import styled from 'styled-components';
+
+import ConfirmDelete from '@/ui/ConfirmDelete';
+import Flag from '@/ui/Flag';
+import Menus from '@/ui/Menus';
+import Modal from '@/ui/Modal';
+import Table from '@/ui/Table';
+import GuestForm from './GuestForm';
+import { useDeleteGuest } from './useDeleteGuest';
+
+const Name = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  min-width: 0;
+  font-weight: 500;
+
+  & span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+`;
+
+const Muted = styled.div`
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-grey-500);
+`;
+
+export default function GuestRow({ guest }) {
+  const { id, fullName, email, nationalID, nationality, countryFlag } = guest;
+  const { deleteGuest, isDeleting } = useDeleteGuest();
+
+  return (
+    <Table.Row>
+      <Name>
+        <Flag src={countryFlag} />
+        <span>{fullName}</span>
+      </Name>
+      <Muted>{email}</Muted>
+      <div>{nationalID || <strong>&mdash;</strong>}</div>
+      <div>{nationality || <strong>&mdash;</strong>}</div>
+
+      <div>
+        <Modal>
+          <Menus.Menu>
+            <Menus.Toggle id={id} />
+
+            <Menus.List id={id}>
+              <Modal.Open opens="edit">
+                <Menus.Button icon={<EditIcon />}>Edit</Menus.Button>
+              </Modal.Open>
+
+              <Modal.Open opens="delete">
+                <Menus.Button icon={<DeleteIcon />}>Delete</Menus.Button>
+              </Modal.Open>
+            </Menus.List>
+
+            <Modal.Window name="edit">
+              <GuestForm guestToEdit={guest} />
+            </Modal.Window>
+
+            <Modal.Window name="delete">
+              <ConfirmDelete
+                resourceName="guest"
+                disabled={isDeleting}
+                onConfirm={() => deleteGuest(id)}
+              />
+            </Modal.Window>
+          </Menus.Menu>
+        </Modal>
+      </div>
+    </Table.Row>
+  );
+}
