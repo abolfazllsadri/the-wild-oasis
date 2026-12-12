@@ -1,5 +1,5 @@
+import { useSignup } from '@/features/authentication/useSignup';
 import { useForm } from 'react-hook-form';
-import { useSignup } from './useSignup';
 
 import { Button } from '@/ui/button';
 import { Form } from '@/ui/form';
@@ -9,13 +9,13 @@ import SpinnerMini from '@/ui/SpinnerMini';
 
 // Email regex: /\S+@\S+\.\S+/
 
-function SignupForm() {
+export default function SignupForm() {
   const { signup, isLoading } = useSignup();
   const { register, formState, getValues, handleSubmit, reset } = useForm();
   const { errors } = formState;
 
   function onSubmit({ fullName, email, password }) {
-    signup({ fullName, email, password }, { onSettled: () => reset() });
+    signup({ fullName, email, password }, { onSuccess: () => reset() });
   }
 
   return (
@@ -92,5 +92,3 @@ function SignupForm() {
     </Form>
   );
 }
-
-export default SignupForm;

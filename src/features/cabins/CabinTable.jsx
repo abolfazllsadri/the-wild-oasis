@@ -1,22 +1,19 @@
-import toast from 'react-hot-toast';
-
-import { useCabins } from './useCabins';
+import CabinRow from '@/features/cabins/CabinRow';
+import { useCabins } from '@/features/cabins/useCabins';
 import { useQueryParams } from '@/hooks/useQueryParams';
-import Spinner from '@/ui/Spinner';
-import CabinRow from './CabinRow';
-import Table from '@/ui/Table';
-import Menus from '@/ui/Menus';
 import Empty from '@/ui/Empty';
+import Menus from '@/ui/Menus';
+import Spinner from '@/ui/Spinner';
+import Table from '@/ui/Table';
 
-function CabinTable() {
+export default function CabinTable() {
   const { isLoading, cabins, error } = useCabins();
   const { getParam } = useQueryParams();
 
   if (isLoading) return <Spinner />;
 
+  if (error) return <p>{error.message}</p>;
   if (!cabins?.length) return <Empty resourceName="cabins" />;
-
-  if (error) return toast.error(error.message);
 
   // 1) FILTER
   const filterValue = getParam('discount') || 'all';
@@ -29,12 +26,15 @@ function CabinTable() {
     filteredCabins = cabins.filter((cabin) => cabin.discount > 0);
 
   // 2) SORT
-  const sortBy = getParam('sortBy') || 'startDate-asc';
+  const sortBy = getParam('sortBy') || 'name-asc';
   const [field, direction] = sortBy.split('-');
 
   const modifier = direction === 'asc' ? 1 : -1;
-  const sortedCabins = filteredCabins.sort(
-    (a, b) => (a[field] - b[field]) * modifier,
+  const sortedCabins = [...filteredCabins].sort(
+    (a, b) =>
+      String(a[field]).localeCompare(String(b[field]), undefined, {
+        numeric: true,
+      }) * modifier,
   );
 
   return (
@@ -57,5 +57,3 @@ function CabinTable() {
     </Menus>
   );
 }
-
-export default CabinTable;

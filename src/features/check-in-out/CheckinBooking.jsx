@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import styled from 'styled-components';
 
+import Empty from '@/ui/Empty';
+
 import BookingDataBox from '@/features/bookings/BookingDataBox';
 import { useBooking } from '@/features/bookings/useBooking';
 import { useSettings } from '@/features/settings/useSettings';
@@ -13,6 +15,7 @@ import Heading from '@/ui/Heading';
 import Row from '@/ui/Row';
 import Spinner from '@/ui/Spinner';
 import { formatCurrency } from '@/utils/helpers';
+import { Navigate } from 'react-router-dom';
 import { useCheckin } from './useCheckin';
 
 const Box = styled.div`
@@ -31,7 +34,7 @@ const Box = styled.div`
   }
 `;
 
-function CheckinBooking() {
+export default function CheckinBooking() {
   const [confirmPaid, setConfirmPaid] = useState(false);
   const [addBreakfast, setAddBreakfast] = useState(false);
   const { booking, isLoading } = useBooking();
@@ -43,6 +46,12 @@ function CheckinBooking() {
   const { settings, isLoading: isLoadingSettings } = useSettings();
 
   if (isLoading || isLoadingSettings) return <Spinner />;
+
+  if (!booking) return <Empty resourceName="booking" />;
+
+  // The URL can be typed by hand; only new bookings can be checked in
+  if (booking.status !== 'unconfirmed')
+    return <Navigate to={`/bookings/${booking.id}`} replace />;
 
   const {
     id: bookingId,
@@ -75,7 +84,7 @@ function CheckinBooking() {
 
   return (
     <>
-      <Row type="horizontal">
+      <Row $type="horizontal">
         <Heading as="h1">Check in booking #{bookingId}</Heading>
         <ButtonText onClick={moveBack}>&larr; Back</ButtonText>
       </Row>
@@ -127,5 +136,3 @@ function CheckinBooking() {
     </>
   );
 }
-
-export default CheckinBooking;

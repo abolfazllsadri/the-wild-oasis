@@ -1,12 +1,12 @@
+import { useUpdateUser } from '@/features/authentication/useUpdateUser';
 import { useForm } from 'react-hook-form';
-import { useUpdateUser } from './useUpdateUser';
 
 import { Button } from '@/ui/button';
 import { Form } from '@/ui/form';
 import FormRow from '@/ui/FormRow';
 import { Input } from '@/ui/input';
 
-function UpdatePasswordForm() {
+export default function UpdatePasswordForm() {
   const { register, handleSubmit, formState, getValues, reset } = useForm();
   const { errors } = formState;
 
@@ -25,7 +25,7 @@ function UpdatePasswordForm() {
         <Input
           type="password"
           id="password"
-          autoComplete="current-password"
+          autoComplete="new-password"
           disabled={isUpdating}
           {...register('password', {
             required: 'This field is required',
@@ -64,5 +64,3 @@ function UpdatePasswordForm() {
     </Form>
   );
 }
-
-export default UpdatePasswordForm;
