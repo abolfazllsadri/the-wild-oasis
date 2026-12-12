@@ -1,12 +1,16 @@
 import styled from 'styled-components';
 
 const Tag = styled.span`
+  font-size: 1.2rem;
   width: fit-content;
-  text-transform: uppercase;
-  font-size: 1.1rem;
   font-weight: 600;
   padding: 0.4rem 1.2rem;
-  border-radius: 100px;
+  border-radius: 150px;
+
+  /* "checked in" reads better as "Checked in" than all capitals */
+  &::first-letter {
+    text-transform: uppercase;
+  }
 
   /* Make these dynamic, based on the received prop */
   color: var(--color-${(props) => props.$type}-700);

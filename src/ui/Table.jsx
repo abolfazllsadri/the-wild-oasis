@@ -51,10 +51,9 @@ const StyledHeader = styled(CommonRow)`
 
   background-color: var(--color-grey-50);
   border-bottom: 1px solid var(--color-grey-100);
-  text-transform: uppercase;
-  letter-spacing: 0.4px;
+  font-size: 1.3rem;
   font-weight: 600;
-  color: var(--color-grey-600);
+  color: var(--color-grey-500);
 
   @media (max-width: 576px) {
     padding: 1.2rem 1.6rem;

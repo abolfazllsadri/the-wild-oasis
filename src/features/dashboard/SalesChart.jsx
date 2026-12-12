@@ -12,8 +12,8 @@ import styled from 'styled-components';
 
 import { useDarkMode } from '@/context/DarkModeContext';
 import Heading from '@/ui/Heading';
-import DashboardBox from './DashboardBox';
 import { Skeleton } from '@/ui/skeleton';
+import DashboardBox from './DashboardBox';
 
 const StyledSalesChart = styled(DashboardBox)`
   grid-column: 1 / -1;
@@ -47,15 +47,15 @@ export default function SalesChart({ bookings, numDays, isLoading }) {
 
   const colors = isDarkMode
     ? {
-        totalSales: { stroke: '#4f46e5', fill: '#4f46e5' },
-        extrasSales: { stroke: '#22c55e', fill: '#22c55e' },
-        text: '#e5e7eb',
-        background: '#18212f',
+        totalSales: { stroke: '#52b788', fill: '#2d6a4f' },
+        extrasSales: { stroke: '#f59e0b', fill: '#b45309' },
+        text: '#d3dbd1',
+        background: '#161c17',
       }
     : {
-        totalSales: { stroke: '#4f46e5', fill: '#c7d2fe' },
-        extrasSales: { stroke: '#16a34a', fill: '#dcfce7' },
-        text: '#374151',
+        totalSales: { stroke: '#2d6a4f', fill: '#b7dcc4' },
+        extrasSales: { stroke: '#b45309', fill: '#fde68a' },
+        text: '#3a4136',
         background: '#fff',
       };
 

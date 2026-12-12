@@ -156,9 +156,9 @@ const StyledBookingDataBox = styled.section`
 `;
 
 const Header = styled.header`
-  background-color: var(--color-brand-500);
+  color: var(--color-brand-50);
+  background-color: var(--color-brand-700);
   padding: 2rem 4rem;
-  color: #e0e7ff;
   font-size: 1.8rem;
   font-weight: 500;
   display: flex;
