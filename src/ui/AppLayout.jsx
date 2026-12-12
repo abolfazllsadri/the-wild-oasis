@@ -1,8 +1,10 @@
 import { riseIn } from '@/styles/animations';
 import Header from '@/ui/Header';
 import Sidebar from '@/ui/Sidebar';
+import { Suspense } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import styled from 'styled-components';
+import Spinner from './Spinner';
 
 const StyledAppLayout = styled.div`
   display: grid;
@@ -70,7 +72,9 @@ export default function AppLayout() {
       <Main>
         <Container>
           <Page key={pathname}>
-            <Outlet />
+            <Suspense fallback={<Spinner />}>
+              <Outlet />
+            </Suspense>
           </Page>
         </Container>
       </Main>

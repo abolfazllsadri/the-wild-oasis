@@ -1,24 +1,27 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
+import { lazy } from 'react';
 import { Toaster } from 'react-hot-toast';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 
 import { DarkModeProvider } from './context/DarkModeContext';
 import GlobalStyles from './styles/GlobalStyles';
 import AppLayout from './ui/AppLayout';
 import ProtectedRoute from './ui/ProtectedRoute';
 
-import PageNotFound from './pages/PageNotFound';
-import Dashboard from './pages/Dashboard';
-import Bookings from './pages/Bookings';
-import Booking from './pages/Booking';
-import Checkin from './pages/Checkin';
-import Cabins from './pages/Cabins';
-import Users from './pages/Users';
-import Settings from './pages/Settings';
-import Account from './pages/Account';
 import Login from './pages/Login';
-import Restaurant from './pages/Restaurant';
+import PageNotFound from './pages/PageNotFound';
+
+// Lazy load pages only when they are needed
+const Dashboard = lazy(() => import('./pages/Dashboard'));
+const Bookings = lazy(() => import('./pages/Bookings'));
+const Booking = lazy(() => import('./pages/Booking'));
+const Checkin = lazy(() => import('./pages/Checkin'));
+const Cabins = lazy(() => import('./pages/Cabins'));
+const Users = lazy(() => import('./pages/Users'));
+const Settings = lazy(() => import('./pages/Settings'));
+const Account = lazy(() => import('./pages/Account'));
+const Restaurant = lazy(() => import('./pages/Restaurant'));
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 0 } },
@@ -31,9 +34,8 @@ function App() {
         {import.meta.env.DEV && <ReactQueryDevtools initialIsOpen={false} />}
 
         <GlobalStyles />
-        <BrowserRouter
-          future={{ v7_relativeSplatPath: true, v7_startTransition: true }}
-        >
+
+        <BrowserRouter>
           <Routes>
             <Route
               element={
