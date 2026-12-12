@@ -2,10 +2,10 @@ import styled from 'styled-components';
 
 import GlobalStyles from '@/styles/GlobalStyles';
 import { Button } from '@/ui/button';
-import Heading from './Heading';
+import Heading from '@/ui/Heading';
 
 const StyledErrorFallback = styled.main`
-  height: 100vh;
+  height: 100dvh;
   background-color: var(--color-grey-50);
   display: flex;
   align-items: center;
@@ -24,7 +24,7 @@ const Box = styled.div`
   border-radius: var(--border-radius-md);
 
   padding: 4.8rem;
-  flex: 0 1 96rem;
+  flex: 0 1 80rem;
   text-align: center;
 
   & h1 {
@@ -41,10 +41,12 @@ const Box = styled.div`
     padding: 2.4rem;
   }
 `;
-function ErrorFallback({ error, resetErrorBoundary }) {
+
+export default function ErrorFallback({ error, resetErrorBoundary }) {
   return (
     <>
       <GlobalStyles />
+
       <StyledErrorFallback>
         <Box>
           <Heading as="h1">Something went wrong...</Heading>
@@ -58,5 +60,3 @@ function ErrorFallback({ error, resetErrorBoundary }) {
     </>
   );
 }
-
-export default ErrorFallback;
