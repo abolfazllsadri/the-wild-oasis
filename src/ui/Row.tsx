@@ -1,17 +1,21 @@
 import styled, { css } from 'styled-components';
 
-const Row = styled.div`
+interface RowProps {
+  $type: 'vertical' | 'horizontal';
+}
+
+const Row = styled.div<RowProps>`
   display: flex;
 
   ${(props) =>
-    props.$type === 'horizontal' &&
+    (props.$type ?? 'vertical') === 'horizontal' &&
     css`
       justify-content: space-between;
       align-items: center;
     `}
 
   ${(props) =>
-    props.$type === 'vertical' &&
+    (props.$type ?? 'vertical') === 'vertical' &&
     css`
       flex-direction: column;
       gap: 1.6rem;
@@ -19,16 +23,12 @@ const Row = styled.div`
 
 @media (max-width: 1000px) {
     ${(props) =>
-      props.$type === 'horizontal' &&
+      (props.$type ?? 'vertical') === 'horizontal' &&
       css`
         flex-wrap: wrap;
         gap: 1.2rem;
       `}
   }
 `;
-
-Row.defaultProps = {
-  $type: 'vertical',
-};
 
 export default Row;
