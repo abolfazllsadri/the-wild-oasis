@@ -1,13 +1,13 @@
-import { NavLink } from 'react-router-dom';
-import styled from 'styled-components';
-import { IoRestaurantOutline as RestaurantIcon } from 'react-icons/io5';
 import {
-  HiOutlineHome as HomeIcon,
   HiOutlineCalendarDays as BookingsIcon,
   HiOutlineHomeModern as CabinsIcon,
-  HiOutlineUsers as UsersIcon,
+  HiOutlineHome as HomeIcon,
   HiOutlineCog6Tooth as SettingsIcon,
+  HiOutlineUsers as UsersIcon,
 } from 'react-icons/hi2';
+import { IoRestaurantOutline as RestaurantIcon } from 'react-icons/io5';
+import { NavLink } from 'react-router-dom';
+import styled from 'styled-components';
 
 const NavList = styled.ul`
   display: flex;
@@ -15,8 +15,13 @@ const NavList = styled.ul`
   gap: 0.8rem;
 
   @media (max-width: 768px) {
+    gap: 0;
     flex-direction: row;
-    gap: 0.4rem;
+
+    & li {
+      flex: 1;
+      min-width: 0;
+    }
   }
 `;
 
@@ -69,25 +74,25 @@ const StyledNavLink = styled(NavLink)`
   @media (max-width: 768px) {
     &:link,
     &:visited {
-      padding: 0.6rem 0.8rem;
       gap: 0.4rem;
-      font-size: 1.2rem;
+      padding: 0.6rem 0;
+      min-height: 4.8rem;
+      font-size: 1rem;
       flex-direction: column;
     }
 
     & span {
-      font-size: 1rem;
       line-height: 1;
     }
 
     & svg {
-      width: 2rem;
-      height: 2rem;
+      width: 2.2rem;
+      height: 2.2rem;
     }
   }
 `;
 
-function MainNav() {
+export default function MainNav() {
   return (
     <nav>
       <NavList>
@@ -136,5 +141,3 @@ function MainNav() {
     </nav>
   );
 }
-
-export default MainNav;

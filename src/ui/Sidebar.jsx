@@ -3,40 +3,43 @@ import Logo from './Logo';
 import MainNav from './MainNav';
 
 const StyledSidebar = styled.aside`
+  grid-area: nav;
   background-color: var(--color-grey-0);
   padding: 3.2rem 2.4rem;
   border-right: 1px solid var(--color-grey-100);
 
-  grid-row: 1 / -1;
   display: flex;
   flex-direction: column;
   gap: 3.2rem;
+  overflow-y: auto;
 
   @media (max-width: 1000px) {
     padding: 2.4rem 1.6rem;
     gap: 2.4rem;
   }
 
+  /* Phones: the sidebar becomes a bottom tab bar */
   @media (max-width: 768px) {
-    grid-row: auto;
+    padding: 0.4rem;
     border-right: none;
-    border-bottom: 1px solid var(--color-grey-100);
-    padding: 1.2rem 2rem;
-    flex-direction: row;
-    align-items: center;
-    gap: 2rem;
-    margin: 0 auto;
-    align-self: start;
+    border-top: 1px solid var(--color-grey-100);
   }
 `;
 
-function Sidebar() {
+const LogoSlot = styled.div`
+  @media (max-width: 768px) {
+    display: none;
+  }
+`;
+
+export default function Sidebar() {
   return (
     <StyledSidebar>
-      <Logo />
+      <LogoSlot>
+        <Logo />
+      </LogoSlot>
+
       <MainNav />
     </StyledSidebar>
   );
 }
-
-export default Sidebar;

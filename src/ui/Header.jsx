@@ -1,8 +1,10 @@
-import styled from 'styled-components';
-import HeaderMenu from './HeaderMenu';
 import UserAvatar from '@/features/authentication/UserAvatar';
+import HeaderMenu from '@/ui/HeaderMenu';
+import { Link } from 'react-router-dom';
+import styled from 'styled-components';
 
 const StyledHeader = styled.header`
+  grid-area: header;
   background-color: var(--color-grey-0);
   padding: 1.2rem 4.8rem;
   border-bottom: 1px solid var(--color-grey-100);
@@ -18,19 +20,41 @@ const StyledHeader = styled.header`
   }
 
   @media (max-width: 576px) {
-    padding: 0.8rem 1.6rem;
     gap: 0.8rem;
-    justify-content: space-between;
+    padding: 0.8rem 1.6rem;
   }
 `;
 
-function Header() {
+const MobileBrand = styled(Link)`
+  display: none;
+
+  @media (max-width: 768px) {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    /* Pushes the user controls to the right */
+    margin-right: auto;
+    font-size: 1.4rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  & img {
+    width: 3.2rem;
+    height: 3.2rem;
+  }
+`;
+
+export default function Header() {
   return (
     <StyledHeader>
+      <MobileBrand to="/">
+        <img src="/favicon.svg" alt="" />
+        <span>The Wild Oasis</span>
+      </MobileBrand>
+
       <UserAvatar />
       <HeaderMenu />
     </StyledHeader>
   );
 }
-
-export default Header;

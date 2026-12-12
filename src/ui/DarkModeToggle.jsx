@@ -1,18 +1,18 @@
-import {
-  HiOutlineSun as SunIcon,
-  HiOutlineMoon as MoonIcon,
-} from 'react-icons/hi';
 import { useDarkMode } from '@/context/DarkModeContext';
-import ButtonIcon from './ButtonIcon';
+import ButtonIcon from '@/ui/ButtonIcon';
+import {
+  HiOutlineMoon as MoonIcon,
+  HiOutlineSun as SunIcon,
+} from 'react-icons/hi';
 
-function DarkModeToggle() {
+export default function DarkModeToggle() {
   const { isDarkMode, toggleDarkMode } = useDarkMode();
 
+  const label = isDarkMode ? 'Switch to light mode' : 'Switch to dark mode';
+
   return (
-    <ButtonIcon onClick={toggleDarkMode}>
+    <ButtonIcon title={label} aria-label={label} onClick={toggleDarkMode}>
       {isDarkMode ? <SunIcon /> : <MoonIcon />}
     </ButtonIcon>
   );
 }
-
-export default DarkModeToggle;

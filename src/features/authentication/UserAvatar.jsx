@@ -14,6 +14,12 @@ const StyledUserAvatar = styled.div`
   }
 `;
 
+const Name = styled.span`
+  @media (max-width: 576px) {
+    display: none;
+  }
+`;
+
 const Avatar = styled.img`
   display: block;
   width: 4rem;
@@ -40,7 +46,7 @@ export default function UserAvatar() {
         alt={`Avatar of ${fullName}`}
       />
 
-      <span>{fullName}</span>
+      <Name>{fullName}</Name>
     </StyledUserAvatar>
   );
 }
