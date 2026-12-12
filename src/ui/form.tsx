@@ -23,6 +23,7 @@ export const Form = styled.form<FormProps>`
     (props.$type ?? 'regular') === 'modal' &&
     css`
       width: 80rem;
+      max-width: 100%;
     `}
 
   @media (max-width: 768px) {

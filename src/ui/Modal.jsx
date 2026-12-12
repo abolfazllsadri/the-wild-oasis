@@ -1,46 +1,52 @@
+import { useClose } from '@/hooks/useClose';
+import { fadeIn, popIn } from '@/styles/animations';
 import { cloneElement, createContext, useContext, useState } from 'react';
 import { createPortal } from 'react-dom';
-import styled from 'styled-components';
 import { HiXMark as CloseIcon } from 'react-icons/hi2';
-import { useClose } from '@/hooks/useClose';
+import styled from 'styled-components';
 
 const StyledModal = styled.div`
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  position: relative;
+  width: max-content;
+  max-width: 100%;
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow-y: auto;
   background-color: var(--color-grey-0);
   border-radius: var(--border-radius-lg);
   box-shadow: var(--shadow-lg);
   padding: 3.2rem 4rem;
-  transition: all 0.5s;
-  max-height: 90vh;
-  overflow-y: auto;
+  animation: ${popIn} 0.25s ease-out;
 
   @media (max-width: 768px) {
-    padding: 2.4rem;
-    width: calc(100% - 3.2rem);
+    width: 100%;
+    padding: 4.8rem 2.4rem 2.4rem;
   }
 
   @media (max-width: 576px) {
-    padding: 1.6rem;
-    width: calc(100% - 1.6rem);
-    max-height: 85vh;
+    padding: 4.8rem 1.6rem 1.6rem;
   }
 `;
 
 const Overlay = styled.div`
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100vh;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  /* One column that may shrink, so wide forms never overflow the screen */
+  grid-template-columns: minmax(0, max-content);
+  justify-content: center;
+  padding: 1.6rem;
   background-color: var(--backdrop-color);
   backdrop-filter: blur(4px);
   z-index: 1000;
-  transition: all 0.5s;
-`;
+  animation: ${fadeIn} 0.2s ease-out;
 
+  @media (max-width: 768px) {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.8rem;
+  }
+`;
 const Button = styled.button`
   background: none;
   border: none;
@@ -95,8 +101,8 @@ function Window({ children, name }) {
 
   return createPortal(
     <Overlay>
-      <StyledModal ref={ref}>
-        <Button onClick={close}>
+      <StyledModal ref={ref} role="dialog" aria-modal="true">
+        <Button onClick={close} aria-label="Close">
           <CloseIcon />
         </Button>
 

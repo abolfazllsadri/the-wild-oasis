@@ -1,18 +1,18 @@
-import styled from 'styled-components';
 import {
-  HiPencil as EditIcon,
-  HiSquare2Stack as DuplicateIcon,
   HiTrash as DeleteIcon,
+  HiSquare2Stack as DuplicateIcon,
+  HiPencil as EditIcon,
 } from 'react-icons/hi2';
+import styled from 'styled-components';
 
-import { useDeleteCabin } from './useDeleteCabin';
-import { useCreateCabin } from './useCreateCabin';
-import { formatCurrency } from '@/utils/helpers';
+import ConfirmDelete from '@/ui/ConfirmDelete';
+import Menus from '@/ui/Menus';
 import Modal from '@/ui/Modal';
 import Table from '@/ui/Table';
-import Menus from '@/ui/Menus';
-import ConfirmDelete from '@/ui/ConfirmDelete';
+import { formatCurrency } from '@/utils/helpers';
 import CreateCabinForm from './CreateCabinForm';
+import { useCreateCabin } from './useCreateCabin';
+import { useDeleteCabin } from './useDeleteCabin';
 
 const Img = styled.img`
   display: block;
@@ -24,6 +24,7 @@ const Img = styled.img`
 
   @media (max-width: 768px) {
     width: 4.8rem;
+    transform: none;
   }
 `;
 
@@ -45,7 +46,7 @@ const Discount = styled.div`
   color: var(--color-green-700);
 `;
 
-function CabinRow({ cabin }) {
+export default function CabinRow({ cabin }) {
   const { isDeleting, deleteCabin } = useDeleteCabin();
   const { isCreating, createCabin } = useCreateCabin();
 
@@ -71,7 +72,7 @@ function CabinRow({ cabin }) {
   }
 
   return (
-    <Table.Row columns="0.6fr 1.8fr 2.2fr 1fr 1fr 1fr">
+    <Table.Row>
       <Img src={image} alt={`Cabin ${name} image`} />
       <Cabin>{name}</Cabin>
       <div>Fits up to {maxCapacity} guests</div>
@@ -122,5 +123,3 @@ function CabinRow({ cabin }) {
     </Table.Row>
   );
 }
-
-export default CabinRow;

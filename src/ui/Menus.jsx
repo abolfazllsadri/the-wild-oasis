@@ -1,8 +1,9 @@
+import { useClose } from '@/hooks/useClose';
+import { popIn } from '@/styles/animations';
 import { createContext, useContext, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { HiEllipsisVertical as MenuDotsIcon } from 'react-icons/hi2';
 import styled from 'styled-components';
-import { useClose } from '@/hooks/useClose';
 
 const Menu = styled.div`
   display: flex;
@@ -36,8 +37,11 @@ const StyledList = styled.ul`
   box-shadow: var(--shadow-md);
   border-radius: var(--border-radius-md);
 
-  right: ${(props) => props.$position && props.$position.x}px;
-  top: ${(props) => props.$position && props.$position.y}px;
+  right: ${(props) => props.$position?.x}px;
+  top: ${(props) => props.$position?.top ?? 'auto'};
+  bottom: ${(props) => props.$position?.bottom ?? 'auto'};
+  min-width: 18rem;
+  animation: ${popIn} 0.15s ease-out;
 `;
 
 const StyledButton = styled.button`
@@ -96,16 +100,24 @@ function Toggle({ id }) {
     e.stopPropagation();
 
     const rect = e.target.closest('button').getBoundingClientRect();
+    // Open upwards when there is no room below (last rows, mobile tab bar)
+    const openUp = window.innerHeight - rect.bottom < 240;
+
     setPosition({
-      x: window.innerWidth - rect.width - rect.x,
-      y: rect.y + rect.height + 8,
+      x: window.innerWidth - rect.right,
+      top: openUp ? undefined : `${rect.bottom + 8}px`,
+      bottom: openUp ? `${window.innerHeight - rect.top + 8}px` : undefined,
     });
 
     openId === '' || openId !== id ? open(id) : close();
   }
 
   return (
-    <StyledToggle onClick={handleClick}>
+    <StyledToggle
+      onClick={handleClick}
+      aria-label="Open actions menu"
+      aria-expanded={openId === id}
+    >
       <MenuDotsIcon />
     </StyledToggle>
   );
