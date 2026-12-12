@@ -17,7 +17,7 @@ const Row = styled.div`
       gap: 1.6rem;
     `}
 
-  @media (max-width: 768px) {
+@media (max-width: 1000px) {
     ${(props) =>
       props.$type === 'horizontal' &&
       css`
