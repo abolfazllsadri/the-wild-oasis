@@ -1,6 +1,7 @@
 import {
   HiOutlineCalendarDays as BookingsIcon,
   HiOutlineHomeModern as CabinsIcon,
+  HiOutlineIdentification as GuestsIcon,
   HiOutlineHome as HomeIcon,
   HiOutlineCog6Tooth as SettingsIcon,
   HiOutlineUsers as UsersIcon,
@@ -90,6 +91,14 @@ const StyledNavLink = styled(NavLink)`
       height: 2.2rem;
     }
   }
+
+  /* Seven tabs on a narrow phone: slightly smaller labels so they don't touch */
+  @media (max-width: 420px) {
+    &:link,
+    &:visited {
+      font-size: 0.9rem;
+    }
+  }
 `;
 
 export default function MainNav() {
@@ -114,6 +123,13 @@ export default function MainNav() {
           <StyledNavLink to="/cabins">
             <CabinsIcon />
             <span>Cabins</span>
+          </StyledNavLink>
+        </li>
+
+        <li>
+          <StyledNavLink to="/guests">
+            <GuestsIcon />
+            <span>Guests</span>
           </StyledNavLink>
         </li>
 
