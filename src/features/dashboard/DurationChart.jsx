@@ -5,6 +5,7 @@ import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { useDarkMode } from '@/context/DarkModeContext';
 import Empty from '@/ui/Empty';
 import Heading from '@/ui/Heading';
+import { Skeleton } from '@/ui/skeleton';
 import {
   Cell,
   Legend,
@@ -13,7 +14,6 @@ import {
   ResponsiveContainer,
   Tooltip,
 } from 'recharts';
-import { Skeleton } from '@/ui/skeleton';
 
 const ChartBox = styled.div`
   /* Box */
@@ -158,8 +158,6 @@ export default function DurationChart({ confirmedStays, isLoading }) {
   const data = prepareData(startData, confirmedStays ?? []);
 
   const isNarrow = useMediaQuery('(max-width: 576px)');
-
-  if (data.length === 0) return <Empty resourceName="stays" />;
 
   return (
     <ChartBox>

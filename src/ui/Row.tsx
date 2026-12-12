@@ -1,7 +1,7 @@
 import styled, { css } from 'styled-components';
 
 interface RowProps {
-  $type: 'vertical' | 'horizontal';
+  $type?: 'vertical' | 'horizontal';
 }
 
 const Row = styled.div<RowProps>`

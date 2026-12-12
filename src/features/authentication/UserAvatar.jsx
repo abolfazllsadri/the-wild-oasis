@@ -46,7 +46,7 @@ export default function UserAvatar() {
         alt={`Avatar of ${fullName}`}
       />
 
-      <Name>{fullName}</Name>
+      <Name>{fullName ?? 'Unknown user'}</Name>
     </StyledUserAvatar>
   );
 }

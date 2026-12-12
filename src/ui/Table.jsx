@@ -146,7 +146,11 @@ function Body({ data, render }) {
 
 const BAR_WIDTHS = ['60%', '85%', '70%', '50%'];
 
-function SkeletonRows({ rows = 6, rowHeight = '6.6rem', compactRowHeight }) {
+function SkeletonRows({
+  rows = 6,
+  rowHeight = '6.6rem',
+  compactRowHeight = '',
+}) {
   const { columns } = useContext(TableContext);
   const columnCount = columns.trim().split(/\s+/).length;
 
