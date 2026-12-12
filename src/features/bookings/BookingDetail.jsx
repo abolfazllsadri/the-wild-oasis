@@ -11,13 +11,13 @@ import Empty from '@/ui/Empty';
 import Heading from '@/ui/Heading';
 import Modal from '@/ui/Modal';
 import Row from '@/ui/Row';
-import Spinner from '@/ui/Spinner';
 import Tag from '@/ui/Tag';
 import { useNavigate } from 'react-router-dom';
 import BookingDataBox from './BookingDataBox';
 import { useBooking } from './useBooking';
 import { useDeleteBooking } from './useDeleteBooking';
 
+import BookingDetailSkeleton from '@/features/bookings/BookingDetailSkeleton';
 import { useDeleteRestaurantBill } from '@/features/restaurant/useDeleteRestaurantBill';
 import Checkbox from '@/ui/Checkbox';
 import { calcRestaurantTotal, formatCurrency } from '@/utils/helpers';
@@ -55,7 +55,7 @@ export default function BookingDetail() {
   const { deleteBill } = useDeleteRestaurantBill();
   const [confirmPaid, setConfirmPaid] = useState(false);
 
-  if (isLoading || isBillsLoading) return <Spinner />;
+  if (isLoading || isBillsLoading) return <BookingDetailSkeleton />;
   if (!booking) return <Empty resourceName="booking" />;
 
   const { status, id: bookingId, isPaid, totalPrice, guests } = booking;

@@ -6,7 +6,6 @@ import { Button } from '@/ui/button';
 import Checkbox from '@/ui/Checkbox';
 import FormRow from '@/ui/FormRow';
 import { Input } from '@/ui/input';
-import Spinner from '@/ui/Spinner';
 import { Textarea } from '@/ui/textarea';
 import { formatCurrency } from '@/utils/helpers';
 import { StyledBookingForm } from './BookingForm.styles';
@@ -21,6 +20,7 @@ import { getBookingQuote } from './bookingPricing';
 
 import { DateField, SelectField } from '@/features/bookings/BookingFields';
 import PriceSummary from '@/features/bookings/PriceSummary';
+import FormSkeleton from '@/ui/FormSkeleton';
 import { getMaxGuests, validateStay } from './bookingRules';
 
 interface Props {
@@ -46,7 +46,7 @@ export default function CreateBookingForm({
   const values = watch();
 
   if (isLoadingCabins || isLoadingGuests || isLoadingSettings || !settings)
-    return <Spinner />;
+    return <FormSkeleton rows={7} type="modal" />;
 
   const cabin = cabins.find((cabin) => cabin.id === Number(values.cabinId));
 

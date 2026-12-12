@@ -3,9 +3,9 @@ import { Controller, useForm } from 'react-hook-form';
 import { Button } from '@/ui/button';
 import { Form } from '@/ui/form';
 import FormRow from '@/ui/FormRow';
+import FormSkeleton from '@/ui/FormSkeleton';
 import { Input } from '@/ui/input';
 import Select from '@/ui/Select';
-import Spinner from '@/ui/Spinner';
 import { useCreateRestaurantBill } from './useCreateRestaurantBill';
 import { useRestaurantGuests } from './useRestaurantGuests';
 
@@ -27,7 +27,7 @@ export default function CreateRestaurantBillForm() {
     useForm<FormValues>({ defaultValues: EMPTY });
   const { errors } = formState;
 
-  if (isLoading) return <Spinner />;
+  if (isLoading) return <FormSkeleton rows={4} type="modal" />;
   if (!guests.length) return <p>No guests are checked in right now.</p>;
 
   function onSubmit({ bookingId, item, amount }: FormValues) {

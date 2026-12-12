@@ -1,21 +1,19 @@
-import { useBookings } from './useBookings';
-import BookingRow from './BookingRow';
-import Table from '@/ui/Table';
-import Menus from '@/ui/Menus';
 import Empty from '@/ui/Empty';
-import Spinner from '@/ui/Spinner';
-import Pagination from '@/ui/Pagination';
+import Menus from '@/ui/Menus';
+import Pagination, { PaginationSkeleton } from '@/ui/Pagination';
+import Table from '@/ui/Table';
+import { PAGE_SIZE } from '@/utils/constants';
+import BookingRow from './BookingRow';
+import { useBookings } from './useBookings';
 
-function BookingTable() {
-  const { bookings, isLoading, count } = useBookings();
+export default function BookingTable() {
+  const { bookings, isLoading, isPreviousData, count } = useBookings();
 
-  if (isLoading) return <Spinner />;
-
-  if (!bookings?.length) return <Empty resourceName="bookings" />;
+  if (!isLoading && !bookings?.length) return <Empty resourceName="bookings" />;
 
   return (
     <Menus>
-      <Table columns="0.6fr 2fr 2.4fr 1.4fr 1fr 3.2rem">
+      <Table busy={isPreviousData} columns="0.6fr 2fr 2.4fr 1.4fr 1fr 3.2rem">
         <Table.Header>
           <div>Cabin</div>
           <div>Guest</div>
@@ -25,19 +23,25 @@ function BookingTable() {
           <div></div>
         </Table.Header>
 
-        <Table.Body
-          data={bookings}
-          render={(booking) => (
-            <BookingRow key={booking.id} booking={booking} />
-          )}
-        />
+        {isLoading ? (
+          <Table.Skeleton
+            rows={PAGE_SIZE}
+            rowHeight="6.6rem"
+            compactRowHeight="8.3rem"
+          />
+        ) : (
+          <Table.Body
+            data={bookings}
+            render={(booking) => (
+              <BookingRow key={booking.id} booking={booking} />
+            )}
+          />
+        )}
 
         <Table.Footer>
-          <Pagination count={count} />
+          {isLoading ? <PaginationSkeleton /> : <Pagination count={count} />}
         </Table.Footer>
       </Table>
     </Menus>
   );
 }
-
-export default BookingTable;

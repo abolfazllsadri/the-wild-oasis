@@ -3,27 +3,26 @@ import { useCabins } from '@/features/cabins/useCabins';
 import { useQueryParams } from '@/hooks/useQueryParams';
 import Empty from '@/ui/Empty';
 import Menus from '@/ui/Menus';
-import Spinner from '@/ui/Spinner';
 import Table from '@/ui/Table';
 
 export default function CabinTable() {
   const { isLoading, cabins, error } = useCabins();
   const { getParam } = useQueryParams();
 
-  if (isLoading) return <Spinner />;
-
   if (error) return <p>{error.message}</p>;
-  if (!cabins?.length) return <Empty resourceName="cabins" />;
+  if (!isLoading && !cabins?.length) return <Empty resourceName="cabins" />;
+
+  const allCabins = cabins ?? [];
 
   // 1) FILTER
   const filterValue = getParam('discount') || 'all';
 
   let filteredCabins;
-  if (filterValue === 'all') filteredCabins = cabins;
+  if (filterValue === 'all') filteredCabins = allCabins;
   if (filterValue === 'no-discount')
-    filteredCabins = cabins.filter((cabin) => cabin.discount === 0);
+    filteredCabins = allCabins.filter((cabin) => cabin.discount === 0);
   if (filterValue === 'with-discount')
-    filteredCabins = cabins.filter((cabin) => cabin.discount > 0);
+    filteredCabins = allCabins.filter((cabin) => cabin.discount > 0);
 
   // 2) SORT
   const sortBy = getParam('sortBy') || 'name-asc';
@@ -49,10 +48,18 @@ export default function CabinTable() {
           <div></div>
         </Table.Header>
 
-        <Table.Body
-          data={sortedCabins}
-          render={(cabin) => <CabinRow cabin={cabin} key={cabin.id} />}
-        />
+        {isLoading ? (
+          <Table.Skeleton
+            rows={6}
+            rowHeight="6.8rem"
+            compactRowHeight="5.3rem"
+          />
+        ) : (
+          <Table.Body
+            data={sortedCabins}
+            render={(cabin) => <CabinRow cabin={cabin} key={cabin.id} />}
+          />
+        )}
       </Table>
     </Menus>
   );

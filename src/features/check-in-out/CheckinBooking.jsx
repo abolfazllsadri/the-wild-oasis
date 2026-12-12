@@ -4,6 +4,7 @@ import styled from 'styled-components';
 import Empty from '@/ui/Empty';
 
 import BookingDataBox from '@/features/bookings/BookingDataBox';
+import BookingDetailSkeleton from '@/features/bookings/BookingDetailSkeleton';
 import { useBooking } from '@/features/bookings/useBooking';
 import { useSettings } from '@/features/settings/useSettings';
 import { useMoveBack } from '@/hooks/useMoveBack';
@@ -13,7 +14,6 @@ import ButtonText from '@/ui/ButtonText';
 import Checkbox from '@/ui/Checkbox';
 import Heading from '@/ui/Heading';
 import Row from '@/ui/Row';
-import Spinner from '@/ui/Spinner';
 import { formatCurrency } from '@/utils/helpers';
 import { Navigate } from 'react-router-dom';
 import { useCheckin } from './useCheckin';
@@ -45,7 +45,7 @@ export default function CheckinBooking() {
   const { checkin, isCheckingIn } = useCheckin();
   const { settings, isLoading: isLoadingSettings } = useSettings();
 
-  if (isLoading || isLoadingSettings) return <Spinner />;
+  if (isLoading || isLoadingSettings) return <BookingDetailSkeleton />;
 
   if (!booking) return <Empty resourceName="booking" />;
 

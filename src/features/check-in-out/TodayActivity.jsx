@@ -2,7 +2,7 @@ import styled from 'styled-components';
 
 import Heading from '@/ui/Heading';
 import Row from '@/ui/Row';
-import Spinner from '@/ui/Spinner';
+import { Skeleton } from '@/ui/skeleton';
 import TodayItem from './TodayItem';
 import { useTodayActivity } from './useTodayActivity';
 
@@ -54,6 +54,18 @@ const NoActivity = styled.p`
   margin-top: 0.8rem;
 `;
 
+const SkeletonList = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+`;
+
+const SkeletonItem = styled(Skeleton)`
+  @media (max-width: 576px) {
+    height: 6.2rem;
+  }
+`;
+
 export default function TodayActivity() {
   const { activities, isLoading } = useTodayActivity();
 
@@ -74,7 +86,11 @@ export default function TodayActivity() {
           <NoActivity>No activity today...</NoActivity>
         )
       ) : (
-        <Spinner />
+        <SkeletonList aria-busy="true" aria-label="Loading">
+          {[0, 1, 2].map((i) => (
+            <SkeletonItem key={i} $h="4.4rem" />
+          ))}
+        </SkeletonList>
       )}
     </StyledToday>
   );

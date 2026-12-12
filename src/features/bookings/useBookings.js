@@ -1,7 +1,7 @@
-import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useQueryParams } from '@/hooks/useQueryParams';
 import { getBookings } from '@/services/apiBookings';
 import { PAGE_SIZE } from '@/utils/constants';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 
 export function useBookings() {
   const queryClient = useQueryClient();
@@ -25,11 +25,13 @@ export function useBookings() {
   // QUERY
   const {
     isLoading,
+    isPreviousData,
     data: { data: bookings, count } = {},
     error,
   } = useQuery({
     queryKey: ['bookings', filter, sortBy, page],
     queryFn: () => getBookings({ filter, sortBy, page }),
+    keepPreviousData: true,
   });
 
   // PRE-FETCHING
@@ -47,5 +49,5 @@ export function useBookings() {
       queryFn: () => getBookings({ filter, sortBy, page: page - 1 }),
     });
 
-  return { isLoading, error, bookings, count };
+  return { isLoading, isPreviousData, error, bookings, count };
 }

@@ -2,12 +2,12 @@ import { useEffect, useState } from 'react';
 
 import { Form } from '@/ui/form';
 import FormRow from '@/ui/FormRow';
+import FormSkeleton from '@/ui/FormSkeleton';
 import { Input } from '@/ui/input';
-import Spinner from '@/ui/Spinner';
 import { useSettings } from './useSettings';
 import { useUpdateSetting } from './useUpdateSetting';
 
-function UpdateSettingsForm() {
+export default function UpdateSettingsForm() {
   const [prevSettings, setPrevSettings] = useState({});
   const { isLoading, settings } = useSettings();
   const {
@@ -32,7 +32,7 @@ function UpdateSettingsForm() {
     }
   }
 
-  if (isLoading) return <Spinner />;
+  if (isLoading) return <FormSkeleton rows={4} />;
 
   return (
     <Form>
@@ -78,5 +78,3 @@ function UpdateSettingsForm() {
     </Form>
   );
 }
-
-export default UpdateSettingsForm;
