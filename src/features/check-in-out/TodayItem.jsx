@@ -26,9 +26,14 @@ const StyledTodayItem = styled.li`
   }
 
   @media (max-width: 576px) {
-    grid-template-columns: 1fr;
-    gap: 0.4rem;
+    grid-template-columns: auto 2rem minmax(0, 1fr) auto;
+    row-gap: 0;
     padding: 1.2rem 0;
+
+    & > :last-child {
+      grid-column: 4;
+      grid-row: 1 / span 2;
+    }
   }
 `;
 
@@ -36,7 +41,15 @@ const Guest = styled.div`
   font-weight: 500;
 `;
 
-function TodayItem({ activity }) {
+const Nights = styled.div`
+  @media (max-width: 576px) {
+    grid-column: 3;
+    font-size: 1.2rem;
+    color: var(--color-grey-500);
+  }
+`;
+
+export default function TodayItem({ activity }) {
   const { id, status, guests, numNights } = activity;
 
   return (
@@ -46,7 +59,7 @@ function TodayItem({ activity }) {
 
       <Flag src={guests.countryFlag} />
       <Guest>{guests.fullName}</Guest>
-      <div>{numNights} nights</div>
+      <Nights>{numNights} nights</Nights>
 
       {status === 'unconfirmed' && (
         <Button
@@ -63,5 +76,3 @@ function TodayItem({ activity }) {
     </StyledTodayItem>
   );
 }
-
-export default TodayItem;

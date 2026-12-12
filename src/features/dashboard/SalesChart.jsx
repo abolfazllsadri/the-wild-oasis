@@ -1,3 +1,4 @@
+import { eachDayOfInterval, format, isSameDay, subDays } from 'date-fns';
 import {
   Area,
   AreaChart,
@@ -8,11 +9,10 @@ import {
   YAxis,
 } from 'recharts';
 import styled from 'styled-components';
-import { eachDayOfInterval, format, isSameDay, subDays } from 'date-fns';
 
 import { useDarkMode } from '@/context/DarkModeContext';
-import DashboardBox from './DashboardBox';
 import Heading from '@/ui/Heading';
+import DashboardBox from './DashboardBox';
 
 const StyledSalesChart = styled(DashboardBox)`
   grid-column: 1 / -1;
@@ -22,15 +22,9 @@ const StyledSalesChart = styled(DashboardBox)`
   & .recharts-cartesian-grid-vertical line {
     stroke: var(--color-grey-300);
   }
-
-  @media (max-width: 576px) {
-    & .recharts-wrapper {
-      height: 200px !important;
-    }
-  }
 `;
 
-function SalesChart({ bookings, numDays }) {
+export default function SalesChart({ bookings, numDays }) {
   const { isDarkMode } = useDarkMode();
 
   const allDates = eachDayOfInterval({
@@ -112,5 +106,3 @@ function SalesChart({ bookings, numDays }) {
     </StyledSalesChart>
   );
 }
-
-export default SalesChart;

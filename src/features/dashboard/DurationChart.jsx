@@ -1,3 +1,10 @@
+import styled from 'styled-components';
+
+import { useMediaQuery } from '@/hooks/useMediaQuery';
+
+import { useDarkMode } from '@/context/DarkModeContext';
+import Empty from '@/ui/Empty';
+import Heading from '@/ui/Heading';
 import {
   Cell,
   Legend,
@@ -6,10 +13,6 @@ import {
   ResponsiveContainer,
   Tooltip,
 } from 'recharts';
-import styled from 'styled-components';
-
-import { useDarkMode } from '@/context/DarkModeContext';
-import Heading from '@/ui/Heading';
 
 const ChartBox = styled.div`
   /* Box */
@@ -31,14 +34,6 @@ const ChartBox = styled.div`
   @media (max-width: 1000px) {
     grid-column: 1 / -1;
     padding: 1.6rem;
-  }
-
-  @media (max-width: 768px) {
-    & .recharts-legend-wrapper {
-      position: relative !important;
-      width: 100% !important;
-      text-align: center;
-    }
   }
 `;
 
@@ -155,29 +150,33 @@ function prepareData(startData, stays) {
   return data;
 }
 
-function DurationChart({ confirmedStays }) {
+export default function DurationChart({ confirmedStays }) {
   const { isDarkMode } = useDarkMode();
 
   const startData = isDarkMode ? startDataDark : startDataLight;
   const data = prepareData(startData, confirmedStays);
 
+  const isNarrow = useMediaQuery('(max-width: 576px)');
+
+  if (data.length === 0) return <Empty resourceName="stays" />;
+
   return (
     <ChartBox>
       <Heading as="h2">Stay duration summary</Heading>
 
-      <ResponsiveContainer width="100%" height={240}>
+      <ResponsiveContainer width="100%" height={isNarrow ? 320 : 240}>
         <PieChart>
           <Pie
             data={data}
             nameKey="duration"
             dataKey="value"
-            innerRadius={85}
-            outerRadius={110}
-            cx="40%"
+            innerRadius={isNarrow ? 65 : 85}
+            outerRadius={isNarrow ? 90 : 110}
+            cx={isNarrow ? '50%' : '40%'}
             cy="50%"
             paddingAngle={3}
           >
-            {data?.map((entry) => (
+            {data.map((entry) => (
               <Cell
                 fill={entry.color}
                 stroke={entry.color}
@@ -187,13 +186,13 @@ function DurationChart({ confirmedStays }) {
           </Pie>
 
           <Tooltip />
-
+          {/* Side legend on wide screens, below the chart on phones */}
           <Legend
-            verticalAlign="middle"
-            align="right"
-            width="30%"
-            layout="vertical"
-            iconSize={15}
+            verticalAlign={isNarrow ? 'bottom' : 'middle'}
+            align={isNarrow ? 'center' : 'right'}
+            width={isNarrow ? undefined : '30%'}
+            layout={isNarrow ? 'horizontal' : 'vertical'}
+            iconSize={isNarrow ? 10 : 15}
             iconType="circle"
           />
         </PieChart>
@@ -201,5 +200,3 @@ function DurationChart({ confirmedStays }) {
     </ChartBox>
   );
 }
-
-export default DurationChart;

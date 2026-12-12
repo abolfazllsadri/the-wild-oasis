@@ -1,17 +1,17 @@
 import styled from 'styled-components';
 
 import { useCabins } from '@/features/cabins/useCabins';
-import { useRecentStays } from './useRecentStays';
-import { useRecentBookings } from './useRecentBookings';
-import Spinner from '@/ui/Spinner';
-import Stats from './Stats';
-import SalesChart from './SalesChart';
-import DurationChart from './DurationChart';
 import TodayActivity from '@/features/check-in-out/TodayActivity';
+import Spinner from '@/ui/Spinner';
+import DurationChart from './DurationChart';
+import SalesChart from './SalesChart';
+import Stats from './Stats';
+import { useRecentBookings } from './useRecentBookings';
+import { useRecentStays } from './useRecentStays';
 
 const StyledDashboardLayout = styled.div`
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-template-rows: auto 34rem auto;
   gap: 2.4rem;
 
@@ -19,19 +19,18 @@ const StyledDashboardLayout = styled.div`
     grid-template-rows: auto 30rem auto;
   }
 
+  /* Boxes stack here, so every row takes its own height */
   @media (max-width: 1000px) {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto auto 30rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
   }
 
   @media (max-width: 576px) {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto auto auto 30rem;
-    gap: 1.6rem;
+    gap: 1.2rem;
   }
 `;
 
-function DashboardLayout() {
+export default function DashboardLayout() {
   const { bookings, isLoading } = useRecentBookings();
   const {
     confirmedStays,
@@ -57,5 +56,3 @@ function DashboardLayout() {
     </StyledDashboardLayout>
   );
 }
-
-export default DashboardLayout;

@@ -1,7 +1,8 @@
-import styled from "styled-components";
+import styled from 'styled-components';
 
 const StyledStat = styled.div`
   /* Box */
+  min-width: 0;
   background-color: var(--color-grey-0);
   border: 1px solid var(--color-grey-100);
   border-radius: var(--border-radius-md);
@@ -15,8 +16,9 @@ const StyledStat = styled.div`
 
   @media (max-width: 576px) {
     padding: 1.2rem;
-    grid-template-columns: 4.8rem 1fr;
-    column-gap: 1.2rem;
+    grid-template-columns: 4rem minmax(0, 1fr);
+    align-items: center;
+    column-gap: 1rem;
   }
 `;
 
@@ -64,7 +66,7 @@ const Value = styled.p`
   }
 `;
 
-function Stat({ icon, title, value, color }) {
+export default function Stat({ icon, title, value, color }) {
   return (
     <StyledStat>
       <Icon color={color}>{icon}</Icon>
@@ -73,5 +75,3 @@ function Stat({ icon, title, value, color }) {
     </StyledStat>
   );
 }
-
-export default Stat;
