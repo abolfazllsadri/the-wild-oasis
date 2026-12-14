@@ -85,14 +85,17 @@ Configure the following variables:
 
 ```env
 VITE_PAGE_SIZE=10
+VITE_SUPABASE_URL=https://your-project-ref.supabase.co
 VITE_SUPABASE_KEY=your_supabase_anon_or_publishable_key
 ```
 
 **Security warning:**
 
-Never expose your Supabase `service_role` key or any other secret key through a variable prefixed with `VITE_`.
-
-Vite exposes `VITE_` variables to client-side code. Only public client keys intended for browser use should be placed there.
+- Never expose your Supabase `service_role` key or any other secret key through a variable prefixed with `VITE_`.
+- Vite exposes `VITE_` variables to client-side code. Only public client keys intended for browser use should be placed there.
+- Turn off "Allow new users to sign up" and anonymous sign-ins (staff accounts are created by an admin).
+- Keep Row Level Security on for every table.
+- Keep the shared database policies in sync with the guest website that uses the same project.
 
 ## 🧪 Demo site (read-only)
 
@@ -112,7 +115,7 @@ Setup:
 3. Authentication > Sign In / Providers: turn on **Allow anonymous sign-ins**. If sign-in says that sign-ups are not allowed, also turn on "Allow new users to sign up" (in this demo project only). Enabling CAPTCHA (Turnstile) is recommended.
 4. Deploy a second site (for example on Netlify) with these environment variables:
 
-```bash
+```
 VITE_DEMO_MODE=true
 VITE_SUPABASE_URL=<demo project URL>
 VITE_SUPABASE_KEY=<demo project publishable key>
