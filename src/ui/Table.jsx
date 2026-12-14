@@ -17,6 +17,7 @@ const StyledTable = styled.div`
   &[aria-busy='true'] {
     opacity: 0.55;
     pointer-events: none;
+    user-select: none;
   }
 `;
 
