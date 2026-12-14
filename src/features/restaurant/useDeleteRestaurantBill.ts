@@ -5,7 +5,7 @@ import toast from 'react-hot-toast';
 export function useDeleteRestaurantBill() {
   const queryClient = useQueryClient();
 
-  const { mutate: deleteBill, isLoading: isDeletingBill } = useMutation({
+  const { mutate: deleteBill, isPending: isDeletingBill } = useMutation({
     mutationFn: deleteRestaurantBill,
     onSuccess: () => {
       toast.success('Charge removed');

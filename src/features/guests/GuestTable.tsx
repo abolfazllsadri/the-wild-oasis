@@ -11,12 +11,19 @@ import { PAGE_SIZE } from '@/utils/constants';
 import GuestRow from './GuestRow';
 import { useGuests } from './useGuests';
 
+// Phone layout: name and menu on top, details below
+const GUEST_CARD = {
+  columns: 'minmax(0, 1fr) auto',
+  slots: ['name', 'email', 'id', 'nationality', 'menu'],
+  areas: ['name menu', 'email email', 'id nationality'],
+};
+
 export default function GuestTable() {
   const {
     guests,
     count,
     isLoading,
-    isPreviousData,
+    isPlaceholderData,
     error,
     refetch,
     search,
@@ -43,7 +50,11 @@ export default function GuestTable() {
 
   return (
     <Menus>
-      <Table columns="2.2fr 2.4fr 1.4fr 1.6fr 3.2rem" busy={isPreviousData}>
+      <Table
+        mobile={GUEST_CARD}
+        busy={isPlaceholderData}
+        columns="2.2fr 2.4fr 1.4fr 1.6fr 3.2rem"
+      >
         <Table.Header>
           <div>Guest</div>
           <div>Email</div>
@@ -53,7 +64,11 @@ export default function GuestTable() {
         </Table.Header>
 
         {isLoading || pastTheEnd ? (
-          <Table.Skeleton rows={PAGE_SIZE} rowHeight="6.6rem" />
+          <Table.Skeleton
+            rows={PAGE_SIZE}
+            rowHeight="6.6rem"
+            compactRowHeight="11.9rem"
+          />
         ) : (
           <Table.Body
             data={guests}

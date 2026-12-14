@@ -1,7 +1,7 @@
-import { useState } from 'react';
-import { useLogin } from './useLogin';
-import { useDemoLogin } from './useDemoLogin';
 import { IS_DEMO } from '@/config/demo';
+import { useDemoLogin } from '@/features/authentication/useDemoLogin';
+import { useLogin } from '@/features/authentication/useLogin';
+import { useState } from 'react';
 
 import { Button } from '@/ui/button';
 import { Form } from '@/ui/form';
@@ -13,20 +13,14 @@ export default function LoginForm() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
-  const { login, isLoading } = useLogin();
-  const { startDemo, isLoading: isStartingDemo } = useDemoLogin();
+  const { login, isPending } = useLogin();
+  const { startDemo, isPending: isStartingDemo } = useDemoLogin();
 
   function handleSubmit(e) {
     e.preventDefault();
     if (!email || !password) return;
 
-    login(
-      { email, password },
-      {
-        // Keep the email so a typo in the password is a one-field fix
-        onError: () => setPassword(''),
-      },
-    );
+    login({ email, password }, { onError: () => setPassword('') });
   }
 
   // The demo site has no accounts: every visitor gets their own read-only one
@@ -54,7 +48,7 @@ export default function LoginForm() {
           autoComplete="username"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          disabled={isLoading}
+          disabled={isPending}
         />
       </FormRowVertical>
 
@@ -65,13 +59,13 @@ export default function LoginForm() {
           autoComplete="current-password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          disabled={isLoading}
+          disabled={isPending}
         />
       </FormRowVertical>
 
       <FormRowVertical>
-        <Button $size="large" disabled={isLoading}>
-          {!isLoading ? 'Log in' : <SpinnerMini />}
+        <Button $size="large" disabled={isPending}>
+          {!isPending ? 'Log in' : <SpinnerMini />}
         </Button>
       </FormRowVertical>
     </Form>

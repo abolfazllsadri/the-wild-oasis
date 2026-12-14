@@ -10,7 +10,7 @@ import SpinnerMini from '@/ui/SpinnerMini';
 // Email regex: /\S+@\S+\.\S+/
 
 export default function SignupForm() {
-  const { signup, isLoading } = useSignup();
+  const { signup, isPending } = useSignup();
   const { register, formState, getValues, handleSubmit, reset } = useForm();
   const { errors } = formState;
 
@@ -25,7 +25,7 @@ export default function SignupForm() {
           type="text"
           id="fullName"
           {...register('fullName', { required: 'This field is required' })}
-          disabled={isLoading}
+          disabled={isPending}
         />
       </FormRow>
 
@@ -40,7 +40,7 @@ export default function SignupForm() {
               message: 'Please provide a valid email address',
             },
           })}
-          disabled={isLoading}
+          disabled={isPending}
         />
       </FormRow>
 
@@ -58,7 +58,7 @@ export default function SignupForm() {
               message: 'Password needs a minimum of 8 characters',
             },
           })}
-          disabled={isLoading}
+          disabled={isPending}
         />
       </FormRow>
 
@@ -71,7 +71,7 @@ export default function SignupForm() {
             validate: (value) =>
               value === getValues().password || 'Passwords need to match',
           })}
-          disabled={isLoading}
+          disabled={isPending}
         />
       </FormRow>
 
@@ -80,13 +80,13 @@ export default function SignupForm() {
           onClick={reset}
           $variation="secondary"
           type="reset"
-          disabled={isLoading}
+          disabled={isPending}
         >
           Cancel
         </Button>
 
-        <Button disabled={isLoading}>
-          {!isLoading ? 'Create new user' : <SpinnerMini />}
+        <Button disabled={isPending}>
+          {!isPending ? 'Create new user' : <SpinnerMini />}
         </Button>
       </FormRow>
     </Form>

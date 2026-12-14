@@ -5,7 +5,7 @@ import toast from 'react-hot-toast';
 export function useCreateRestaurantBill() {
   const queryClient = useQueryClient();
 
-  const { mutate: createBill, isLoading: isCreating } = useMutation({
+  const { mutate: createBill, isPending: isCreating } = useMutation({
     mutationFn: createRestaurantBill,
     onSuccess: () => {
       toast.success('Charge added');

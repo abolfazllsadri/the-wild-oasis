@@ -30,6 +30,16 @@ const Muted = styled.div`
   color: var(--color-grey-500);
 `;
 
+/** Names a value on the phone card layout; the desktop table has headers. */
+const MobileLabel = styled.span`
+  display: none;
+  color: var(--color-grey-500);
+
+  @media (max-width: 768px) {
+    display: inline;
+  }
+`;
+
 export default function GuestRow({ guest }) {
   const { id, fullName, email, nationalID, nationality, countryFlag } = guest;
   const { deleteGuest, isDeleting } = useDeleteGuest();
@@ -41,7 +51,10 @@ export default function GuestRow({ guest }) {
         <span>{fullName}</span>
       </Name>
       <Muted>{email}</Muted>
-      <div>{nationalID || <strong>&mdash;</strong>}</div>
+      <div>
+        <MobileLabel>ID </MobileLabel>
+        {nationalID || <strong>&mdash;</strong>}
+      </div>
       <div>{nationality || <strong>&mdash;</strong>}</div>
 
       <div>

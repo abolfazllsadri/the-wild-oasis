@@ -6,7 +6,7 @@ import toast from 'react-hot-toast';
 export function useCheckout() {
   const queryClient = useQueryClient();
 
-  const { mutate: checkout, isLoading: isCheckingOut } = useMutation({
+  const { mutate: checkout, isPending: isCheckingOut } = useMutation({
     // isPaid: the desk confirms any open amount before checking out
     mutationFn: (bookingId: number) =>
       updateBooking(bookingId, { status: 'checked-out', isPaid: true }),

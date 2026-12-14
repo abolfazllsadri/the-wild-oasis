@@ -20,7 +20,7 @@ interface SaveBookingInput {
 export function useSaveBooking() {
   const queryClient = useQueryClient();
 
-  const { mutate: saveBooking, isLoading: isSaving } = useMutation({
+  const { mutate: saveBooking, isPending: isSaving } = useMutation({
     mutationFn: async ({ id, booking }: SaveBookingInput) => {
       if (await isCabinBooked({ ...booking, excludeId: id }))
         throw new Error('This cabin is already booked for these dates');

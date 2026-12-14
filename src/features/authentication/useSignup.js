@@ -3,7 +3,7 @@ import { useMutation } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
 
 export function useSignup() {
-  const { mutate: signup, isLoading } = useMutation({
+  const { mutate: signup, isPending } = useMutation({
     mutationFn: ({ fullName, email, password }) =>
       signupApi({ fullName, email, password }),
 
@@ -14,5 +14,5 @@ export function useSignup() {
     onError: (error) => toast.error(error.message),
   });
 
-  return { signup, isLoading };
+  return { signup, isPending };
 }

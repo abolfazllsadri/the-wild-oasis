@@ -7,9 +7,23 @@ import { PAGE_SIZE } from '@/utils/constants';
 import BookingRow from './BookingRow';
 import { useBookings } from './useBookings';
 
+// Phone layout: one card per booking
+const BOOKING_CARD = {
+  columns: 'auto minmax(0, 1fr) auto',
+  slots: ['cabin', 'guest', 'dates', 'tag', 'amount', 'menu'],
+  areas: ['cabin guest menu', 'dates dates dates', 'tag tag amount'],
+};
+
 export default function BookingTable() {
-  const { bookings, isLoading, isPreviousData, count, error, refetch, search } =
-    useBookings();
+  const {
+    bookings,
+    isLoading,
+    isPlaceholderData,
+    count,
+    error,
+    refetch,
+    search,
+  } = useBookings();
 
   if (error) return <ErrorState resourceName="bookings" onRetry={refetch} />;
 
@@ -22,7 +36,11 @@ export default function BookingTable() {
 
   return (
     <Menus>
-      <Table busy={isPreviousData} columns="0.6fr 2fr 2.4fr 1.4fr 1fr 3.2rem">
+      <Table
+        mobile={BOOKING_CARD}
+        busy={isPlaceholderData}
+        columns="0.6fr 2fr 2.4fr 1.4fr 1fr 3.2rem"
+      >
         <Table.Header>
           <div>Cabin</div>
           <div>Guest</div>
@@ -36,7 +54,7 @@ export default function BookingTable() {
           <Table.Skeleton
             rows={PAGE_SIZE}
             rowHeight="6.6rem"
-            compactRowHeight="8.3rem"
+            compactRowHeight="14.8rem"
           />
         ) : (
           <Table.Body

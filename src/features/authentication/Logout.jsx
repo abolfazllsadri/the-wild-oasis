@@ -4,16 +4,16 @@ import SpinnerMini from '@/ui/SpinnerMini';
 import { HiArrowRightOnRectangle as LogoutIcon } from 'react-icons/hi2';
 
 export default function Logout() {
-  const { logout, isLoading } = useLogout();
+  const { logout, isPending } = useLogout();
 
   return (
     <ButtonIcon
       onClick={logout}
-      disabled={isLoading}
+      disabled={isPending}
       title="Log out"
       aria-label="Log out"
     >
-      {!isLoading ? <LogoutIcon /> : <SpinnerMini />}
+      {!isPending ? <LogoutIcon /> : <SpinnerMini />}
     </ButtonIcon>
   );
 }

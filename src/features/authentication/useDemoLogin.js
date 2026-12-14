@@ -7,7 +7,7 @@ export function useDemoLogin() {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
 
-  const { mutate: startDemo, isLoading } = useMutation({
+  const { mutate: startDemo, isPending } = useMutation({
     mutationFn: loginAsDemo,
     onSuccess: ({ user }) => {
       queryClient.setQueryData(['user'], user);
@@ -19,5 +19,5 @@ export function useDemoLogin() {
     },
   });
 
-  return { startDemo, isLoading };
+  return { startDemo, isPending };
 }
