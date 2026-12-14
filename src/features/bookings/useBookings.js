@@ -19,6 +19,9 @@ export function useBookings() {
   const [field, direction] = sortByRaw.split('-');
   const sortBy = { field, direction };
 
+  // SEARCH
+  const search = getParam('search') ?? '';
+
   // PAGINATION
   const page = !getParam('page') ? 1 : Number(getParam('page'));
 
@@ -30,8 +33,8 @@ export function useBookings() {
     error,
     refetch,
   } = useQuery({
-    queryKey: ['bookings', filter, sortBy, page],
-    queryFn: () => getBookings({ filter, sortBy, page }),
+    queryKey: ['bookings', filter, sortBy, page, search],
+    queryFn: () => getBookings({ filter, sortBy, page, search }),
     keepPreviousData: true,
   });
 
@@ -40,15 +43,23 @@ export function useBookings() {
 
   if (page < pageCount)
     queryClient.prefetchQuery({
-      queryKey: ['bookings', filter, sortBy, page + 1],
-      queryFn: () => getBookings({ filter, sortBy, page: page + 1 }),
+      queryKey: ['bookings', filter, sortBy, page + 1, search],
+      queryFn: () => getBookings({ filter, sortBy, page: page + 1, search }),
     });
 
   if (page > 1)
     queryClient.prefetchQuery({
-      queryKey: ['bookings', filter, sortBy, page - 1],
-      queryFn: () => getBookings({ filter, sortBy, page: page - 1 }),
+      queryKey: ['bookings', filter, sortBy, page - 1, search],
+      queryFn: () => getBookings({ filter, sortBy, page: page - 1, search }),
     });
 
-  return { isLoading, isPreviousData, error, bookings, count, refetch };
+  return {
+    isLoading,
+    isPreviousData,
+    error,
+    bookings,
+    count,
+    refetch,
+    search,
+  };
 }

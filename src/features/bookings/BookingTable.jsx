@@ -8,12 +8,17 @@ import BookingRow from './BookingRow';
 import { useBookings } from './useBookings';
 
 export default function BookingTable() {
-  const { bookings, isLoading, isPreviousData, count, error, refetch } =
+  const { bookings, isLoading, isPreviousData, count, error, refetch, search } =
     useBookings();
 
   if (error) return <ErrorState resourceName="bookings" onRetry={refetch} />;
 
-  if (!isLoading && !bookings?.length) return <Empty resourceName="bookings" />;
+  if (!isLoading && !bookings?.length)
+    return (
+      <Empty
+        resourceName={search ? `bookings matching “${search}”` : 'bookings'}
+      />
+    );
 
   return (
     <Menus>

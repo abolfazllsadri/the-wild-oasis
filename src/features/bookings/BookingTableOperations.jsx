@@ -1,10 +1,13 @@
-import SortBy from '@/ui/SortBy';
 import Filter from '@/ui/Filter';
+import SearchInput from '@/ui/SearchInput';
+import SortBy from '@/ui/SortBy';
 import TableOperations from '@/ui/TableOperations';
 
-function BookingTableOperations() {
+export default function BookingTableOperations() {
   return (
     <TableOperations>
+      <SearchInput placeholder="Search guest, email, cabin or #" />
+
       <Filter
         filterField="status"
         options={[
@@ -29,5 +32,3 @@ function BookingTableOperations() {
     </TableOperations>
   );
 }
-
-export default BookingTableOperations;

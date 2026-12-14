@@ -7,16 +7,62 @@ interface GetBookingsOptions {
   filter?: { field: 'status'; value: BookingStatus } | null;
   sortBy?: { field: 'startDate' | 'totalPrice'; direction: string };
   page?: number;
+  search?: string;
+}
+
+/** Same cleaning as the guests search: these characters break `or()` syntax. */
+const cleanSearch = (search: string) =>
+  search.replace(/[,()%*\\]/g, ' ').trim();
+
+/**
+ * Finds bookings by guest name or email, cabin name, or booking number.
+ *
+ * PostgREST cannot OR conditions from two joined tables in one query, so the
+ * matching guest and cabin ids are looked up first and then used in a single
+ * `or()` on the bookings table. Returns null when nothing can match.
+ */
+async function buildSearchFilter(term: string) {
+  const [guests, cabins] = await Promise.all([
+    supabase
+      .from('guests')
+      .select('id')
+      .or(`fullName.ilike.%${term}%,email.ilike.%${term}%`)
+      .limit(200),
+    supabase.from('cabins').select('id').ilike('name', `%${term}%`).limit(200),
+  ]);
+
+  if (guests.error || cabins.error) {
+    console.error(guests.error ?? cabins.error);
+    throw new Error('Bookings could not be loaded');
+  }
+
+  const conditions: string[] = [];
+  if (guests.data.length)
+    conditions.push(`guestId.in.(${guests.data.map((g) => g.id).join(',')})`);
+  if (cabins.data.length)
+    conditions.push(`cabinId.in.(${cabins.data.map((c) => c.id).join(',')})`);
+  if (/^\d{1,9}$/.test(term)) conditions.push(`id.eq.${term}`);
+
+  return conditions.length ? conditions.join(',') : null;
 }
 
 export async function getBookings({
   filter,
   sortBy,
   page,
+  search = '',
 }: GetBookingsOptions) {
+  const term = cleanSearch(search);
+
+  const searchFilter = term ? await buildSearchFilter(term) : undefined;
+  if (searchFilter === null) return { data: [], count: 0 };
+
   let query = supabase
     .from('bookings')
     .select('*, cabins(name), guests(fullName, email)', { count: 'exact' });
+
+  // SEARCH
+  if (searchFilter) query = query.or(searchFilter);
 
   // FILTER
   if (filter) query = query.eq(filter.field, filter.value);
