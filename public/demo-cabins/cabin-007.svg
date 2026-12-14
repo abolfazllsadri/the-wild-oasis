@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="Illustration of cabin 007">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecefc9"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
+<rect width="600" height="400" fill="url(#s)"/>
+<circle cx="109" cy="65" r="26" fill="#fff" opacity=".8"/>
+<polygon points="0,270 120,150 220,250 330,120 450,240 520,190 600,260 600,400 0,400" fill="#6b7d2a" opacity=".55"/>
+<polygon points="0,320 150,230 280,310 420,220 600,300 600,400 0,400" fill="#6b7d2a"/>
+<polygon points="71,254 55,300 87,300" fill="#3a4515"/><polygon points="71,270 51,320 91,320" fill="#3a4515"/><polygon points="80,270 64,316 96,316" fill="#3a4515"/><polygon points="80,286 60,336 100,336" fill="#3a4515"/><polygon points="36,252 20,298 52,298" fill="#3a4515"/><polygon points="36,268 16,318 56,318" fill="#3a4515"/><polygon points="538,253 522,299 554,299" fill="#3a4515"/><polygon points="538,269 518,319 558,319" fill="#3a4515"/><polygon points="516,268 500,314 532,314" fill="#3a4515"/><polygon points="516,284 496,334 536,334" fill="#3a4515"/><polygon points="477,266 461,312 493,312" fill="#3a4515"/><polygon points="477,282 457,332 497,332" fill="#3a4515"/>
+<rect x="229" y="270" width="143" height="80" fill="#3a4515"/>
+<polygon points="215,272 300,200 385,272" fill="#fff" opacity=".92"/>
+<polygon points="215,272 300,200 385,272" fill="#3a4515" opacity=".75"/>
+<rect x="286" y="300" width="28" height="50" fill="#ecefc9"/>
+<rect x="243" y="292" width="24" height="24" fill="#f6d27a"/>
+<rect x="333" y="292" width="24" height="24" fill="#f6d27a"/>
+<rect y="350" width="600" height="50" fill="#3a4515" opacity=".85"/>
+</svg>
