@@ -6,6 +6,29 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <!-- Sets the theme before the first paint, so a dark-mode user never sees a white flash on reload. Keep in sync with DarkModeContext. -->
+    <script>
+      try {
+        var stored = localStorage.getItem('isDarkMode');
+        var dark =
+          stored !== null
+            ? JSON.parse(stored)
+            : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.add(
+          dark ? 'dark-mode' : 'light-mode',
+        );
+      } catch (e) {}
+    </script>
+    <style>
+      html {
+        background: #f7f8f5;
+      }
+      html.dark-mode {
+        background: #0f130f;
+        color-scheme: dark;
+      }
+    </style>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
