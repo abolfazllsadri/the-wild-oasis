@@ -7,8 +7,10 @@ import FormRow from '@/ui/FormRow';
 import { Input } from '@/ui/input';
 
 export default function UpdatePasswordForm() {
-  const { register, handleSubmit, formState, getValues, reset } = useForm();
+  const { register, handleSubmit, formState, getValues, reset, watch } =
+    useForm();
   const { errors } = formState;
+  const { password = '', passwordConfirm = '' } = watch();
 
   const { updateUser, isUpdating } = useUpdateUser();
 
@@ -20,11 +22,11 @@ export default function UpdatePasswordForm() {
     <Form onSubmit={handleSubmit(onSubmit)}>
       <FormRow
         label="New password (min 8 chars)"
-        error={errors?.password?.message}
+        error={errors.password?.message}
       >
         <Input
-          type="password"
           id="password"
+          type="password"
           autoComplete="new-password"
           disabled={isUpdating}
           {...register('password', {
@@ -37,10 +39,7 @@ export default function UpdatePasswordForm() {
         />
       </FormRow>
 
-      <FormRow
-        label="Confirm password"
-        error={errors?.passwordConfirm?.message}
-      >
+      <FormRow label="Confirm password" error={errors.passwordConfirm?.message}>
         <Input
           type="password"
           autoComplete="new-password"
@@ -55,7 +54,15 @@ export default function UpdatePasswordForm() {
       </FormRow>
 
       <FormRow>
-        <Button onClick={reset} type="reset" $variation="secondary">
+        <Button
+          type="reset"
+          onClick={() => reset()}
+          $variation="secondary"
+          disabled={
+            isUpdating ||
+            (password?.trim() === '' && passwordConfirm?.trim() === '')
+          }
+        >
           Cancel
         </Button>
 

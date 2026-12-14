@@ -11,6 +11,11 @@ const StyledInput = styled.input`
   box-shadow: var(--shadow-sm);
   width: 100%;
 
+  &:disabled,
+  &:disabled &::placeholder {
+    user-select: none;
+  }
+
   &::placeholder {
     color: var(--color-grey-400);
   }

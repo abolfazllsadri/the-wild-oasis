@@ -57,27 +57,24 @@ const GlobalStyles = createGlobalStyle`
     --color-grey-800: #e8ede6;
     --color-grey-900: #f4f7f3;
 
-    --color-blue-100: #075985;
-    --color-blue-700: #e0f2fe;
-    --color-green-100: #166534;
-    --color-green-700: #dcfce7;
-    --color-yellow-100: #854d0e;
-    --color-yellow-700: #fef9c3;
-    --color-silver-100: #374151;
-    --color-silver-700: #f3f4f6;
-    --color-indigo-100: #3730a3;
-    --color-indigo-700: #e0e7ff;
-
-    --color-red-100: #fee2e2;
-    --color-red-700: #b91c1c;
-    --color-red-800: #991b1b;
-    --color-red-text: #f87171;
-
     /* Lighter greens so text and icons keep their contrast on dark */
     --color-brand-500: #4aa077;
     --color-brand-600: #2f7a56;
     --color-brand-700: #286847;
     --color-brand-800: #1f5238;
+
+    --color-blue-100: #075985;
+    --color-blue-700: #e0f2fe;
+    --color-green-100: #14532d;
+    --color-green-700: #dcfce7;
+    --color-yellow-100: #78350f;
+    --color-yellow-700: #fef3c7;
+    --color-silver-100: #374151;
+    --color-silver-700: #f3f4f6;
+    --color-red-100: #fee2e2;
+    --color-red-700: #b91c1c;
+    --color-red-800: #991b1b;
+    --color-red-text: #f87171;
 
     --backdrop-color: rgba(0, 0, 0, 0.3);
 

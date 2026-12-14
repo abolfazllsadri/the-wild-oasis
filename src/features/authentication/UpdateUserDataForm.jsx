@@ -8,7 +8,7 @@ import { Input } from '@/ui/input';
 import { useUpdateUser } from './useUpdateUser';
 import { useUser } from './useUser';
 
-function UpdateUserDataForm() {
+export default function UpdateUserDataForm() {
   const {
     user: {
       email,
@@ -23,7 +23,8 @@ function UpdateUserDataForm() {
 
   function handleSubmit(e) {
     e.preventDefault();
-    if (!fullName) return;
+
+    if (!fullName || currentFullName === fullName) return;
 
     updateUser(
       { fullName, avatar },
@@ -81,5 +82,3 @@ function UpdateUserDataForm() {
     </Form>
   );
 }
-
-export default UpdateUserDataForm;
