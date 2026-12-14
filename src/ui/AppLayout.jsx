@@ -5,6 +5,7 @@ import { Skeleton } from '@/ui/skeleton';
 import { Suspense } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import styled from 'styled-components';
+import DemoBanner from './DemoBanner';
 
 const StyledAppLayout = styled.div`
   display: grid;
@@ -72,6 +73,8 @@ export default function AppLayout() {
 
       <Main>
         <Container>
+          <DemoBanner />
+
           <Page key={pathname}>
             <Suspense fallback={<Skeleton $w="24rem" $h="3.6rem" />}>
               <Outlet />

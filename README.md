@@ -78,7 +78,8 @@ npm install
 
 ### 3. Environment Variables
 
-Create a `.env` file in the project root using `.env.example` as a reference.
+Open `.env` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_KEY` (your project URL and its **publishable** key).
+Never put the secret / service key in a `VITE_` variable: those values are bundled into the public JavaScript.
 
 Configure the following variables:
 
@@ -92,6 +93,32 @@ VITE_SUPABASE_KEY=your_supabase_anon_or_publishable_key
 Never expose your Supabase `service_role` key or any other secret key through a variable prefixed with `VITE_`.
 
 Vite exposes `VITE_` variables to client-side code. Only public client keys intended for browser use should be placed there.
+
+## 🧪 Demo site (read-only)
+
+The public demo runs on a **separate Supabase project** that holds only invented data, so it can never touch the real hotel data. Visitors click "Explore the demo" and get their own anonymous account that can only read.
+
+Read-only is enforced in the database, not only in the interface (see `supabase-demo/`):
+
+- Table privileges: signed-in visitors have `SELECT` only. `INSERT`, `UPDATE`, `DELETE` and `TRUNCATE` are revoked.
+- Row Level Security: only `SELECT` policies exist. Signed-out requests read nothing.
+- Storage: no upload policies, so nothing can be uploaded.
+- The app also blocks writes in the browser (`src/services/supabase.ts`) to show a clear message. This is for convenience only.
+
+Setup:
+
+1. Create a new Supabase project (not the real one).
+2. SQL Editor: run `supabase-demo/01_schema_and_security.sql`, then `supabase-demo/02_seed_demo_data.sql`.
+3. Authentication > Sign In / Providers: turn on **Allow anonymous sign-ins**. If sign-in says that sign-ups are not allowed, also turn on "Allow new users to sign up" (in this demo project only). Enabling CAPTCHA (Turnstile) is recommended.
+4. Deploy a second site (for example on Netlify) with these environment variables:
+
+```bash
+VITE_DEMO_MODE=true
+VITE_SUPABASE_URL=<demo project URL>
+VITE_SUPABASE_KEY=<demo project publishable key>
+```
+
+The seed dates are relative to the day it runs. Run `select public.seed_demo_data();` again every month or so to keep the dashboard populated (or schedule it with `pg_cron`).
 
 ### 4. Start the development server
 

@@ -28,6 +28,21 @@ export async function login({ email, password }) {
   return data;
 }
 
+/**
+ * Demo only: gives each visitor their own throwaway account (no shared
+ * password that someone could change). Needs "Allow anonymous sign-ins"
+ * in the demo project's Auth settings.
+ */
+export async function loginAsDemo() {
+  const { data, error } = await supabase.auth.signInAnonymously({
+    options: { data: { fullName: 'Demo visitor', avatar: '' } },
+  });
+
+  if (error) throw new Error(error.message);
+
+  return data;
+}
+
 export async function logout() {
   const { error } = await supabase.auth.signOut();
   if (error) throw new Error(error.message);
