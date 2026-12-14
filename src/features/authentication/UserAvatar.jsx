@@ -37,16 +37,17 @@ const Avatar = styled.img`
 
 export default function UserAvatar() {
   const { user } = useUser();
-  const { fullName, avatar } = user.user_metadata;
+  const { fullName, avatar } = user.user_metadata ?? {};
+  const displayName = fullName || user.email;
 
   return (
     <StyledUserAvatar>
       <Avatar
         src={avatar || '/default-user.jpg'}
-        alt={`Avatar of ${fullName}`}
+        alt={`Avatar of ${displayName}`}
       />
 
-      <Name>{fullName ?? 'Unknown user'}</Name>
+      <Name>{displayName ?? 'Unknown user'}</Name>
     </StyledUserAvatar>
   );
 }

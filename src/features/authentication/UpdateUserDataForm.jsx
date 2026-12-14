@@ -10,11 +10,11 @@ import { useUser } from './useUser';
 
 export default function UpdateUserDataForm() {
   const {
-    user: {
-      email,
-      user_metadata: { fullName: currentFullName },
-    },
+    user: { email, user_metadata },
   } = useUser();
+
+  // Accounts made by hand in the Supabase dashboard have no name yet
+  const currentFullName = user_metadata?.fullName ?? '';
 
   const { updateUser, isUpdating } = useUpdateUser();
 
