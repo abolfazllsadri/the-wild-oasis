@@ -32,16 +32,23 @@ const MobileBrand = styled(Link)`
     display: flex;
     align-items: center;
     gap: 0.8rem;
-    /* Pushes the user controls to the right */
     margin-right: auto;
     font-size: 1.4rem;
     font-weight: 600;
     white-space: nowrap;
+    min-width: 0;
   }
 
   & img {
+    flex-shrink: 0;
     width: 3.2rem;
     height: 3.2rem;
+  }
+
+  /* Long brand text gives way to the user controls instead of overlapping */
+  & span {
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 `;
 
@@ -49,7 +56,7 @@ export default function Header() {
   return (
     <StyledHeader>
       <MobileBrand to="/">
-        <img src="/favicon.svg" alt="" />
+        <img src="/favicon.svg" alt="Logo" />
         <span>The Wild Oasis</span>
       </MobileBrand>
 

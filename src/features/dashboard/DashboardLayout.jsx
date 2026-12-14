@@ -27,6 +27,11 @@ const StyledDashboardLayout = styled.div`
   @media (max-width: 576px) {
     gap: 1.2rem;
   }
+
+  /* Four stat cards in two columns get too narrow on the smallest phones */
+  @media (max-width: 380px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 `;
 
 export default function DashboardLayout() {

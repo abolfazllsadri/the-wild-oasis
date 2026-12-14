@@ -4,13 +4,14 @@ import { lazy } from 'react';
 import { Toaster } from 'react-hot-toast';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 
-import { DarkModeProvider } from './context/DarkModeContext';
-import GlobalStyles from './styles/GlobalStyles';
-import AppLayout from './ui/AppLayout';
-import ProtectedRoute from './ui/ProtectedRoute';
+import { DarkModeProvider } from '@/context/DarkModeContext';
+import GlobalStyles from '@/styles/GlobalStyles';
+import AppLayout from '@/ui/AppLayout';
+import ProtectedRoute from '@/ui/ProtectedRoute';
 
-import Login from './pages/Login';
-import PageNotFound from './pages/PageNotFound';
+import { useMediaQuery } from '@/hooks/useMediaQuery';
+import Login from '@/pages/Login';
+import PageNotFound from '@/pages/PageNotFound';
 
 // Lazy load pages only when they are needed
 const Dashboard = lazy(() => import('./pages/Dashboard'));
@@ -25,16 +26,17 @@ const Restaurant = lazy(() => import('./pages/Restaurant'));
 const Guests = lazy(() => import('./pages/Guests'));
 
 const queryClient = new QueryClient({
-  // One retry instead of three: a failed request shows its error state in
-  // about a second instead of after several backed-off attempts
   defaultOptions: { queries: { staleTime: 0, retry: 1 } },
 });
 
-function App() {
+export default function App() {
+  const isDesktop = useMediaQuery('(min-width: 769px)');
+  const showDevtools = import.meta.env.DEV && isDesktop;
+
   return (
     <DarkModeProvider>
       <QueryClientProvider client={queryClient}>
-        {import.meta.env.DEV && <ReactQueryDevtools initialIsOpen={false} />}
+        {showDevtools && <ReactQueryDevtools initialIsOpen={false} />}
 
         <GlobalStyles />
 
@@ -89,5 +91,3 @@ function App() {
     </DarkModeProvider>
   );
 }
-
-export default App;

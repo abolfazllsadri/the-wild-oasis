@@ -6,6 +6,13 @@ import ErrorState from '@/ui/ErrorState';
 import Menus from '@/ui/Menus';
 import Table from '@/ui/Table';
 
+// Phone layout: photo on the left, details on the right
+const CABIN_CARD = {
+  columns: '9.6rem minmax(0, 1fr) auto',
+  slots: ['photo', 'name', 'capacity', 'price', 'discount', 'menu'],
+  areas: ['photo name menu', 'photo capacity capacity', 'photo price discount'],
+};
+
 export default function CabinTable() {
   const { isLoading, cabins, error, refetch } = useCabins();
   const { getParam } = useQueryParams();
@@ -40,7 +47,7 @@ export default function CabinTable() {
 
   return (
     <Menus>
-      <Table columns="0.6fr 1.8fr 2.2fr 1fr 1fr 3.2rem">
+      <Table columns="0.6fr 1.8fr 2.2fr 1fr 1fr 3.2rem" mobile={CABIN_CARD}>
         <Table.Header>
           <div></div>
           <div>Cabin</div>
@@ -54,7 +61,7 @@ export default function CabinTable() {
           <Table.Skeleton
             rows={6}
             rowHeight="6.8rem"
-            compactRowHeight="5.3rem"
+            compactRowHeight="11.9rem"
           />
         ) : (
           <Table.Body

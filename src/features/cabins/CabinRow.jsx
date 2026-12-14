@@ -23,7 +23,8 @@ const Img = styled.img`
   transform: scale(1.5) translateX(-7px);
 
   @media (max-width: 768px) {
-    width: 4.8rem;
+    width: 100%;
+    border-radius: var(--border-radius-sm);
     transform: none;
   }
 `;
@@ -44,6 +45,17 @@ const Discount = styled.div`
   font-family: 'Sono', 'Consolas';
   font-weight: 500;
   color: var(--color-green-700);
+`;
+
+/** Names a value on the phone card layout; the desktop table has headers. */
+const MobileLabel = styled.span`
+  display: none;
+  color: var(--color-grey-500);
+  font-weight: 400;
+
+  @media (max-width: 768px) {
+    display: inline;
+  }
 `;
 
 export default function CabinRow({ cabin }) {
@@ -80,7 +92,10 @@ export default function CabinRow({ cabin }) {
       <div>Fits up to {maxCapacity} guests</div>
       <Price>{formatCurrency(regularPrice)}</Price>
       {discount ? (
-        <Discount>{formatCurrency(discount)}</Discount>
+        <Discount>
+          <MobileLabel>Discount </MobileLabel>
+          {formatCurrency(discount)}
+        </Discount>
       ) : (
         <strong>&mdash;</strong>
       )}

@@ -1,7 +1,7 @@
 import Empty from '@/ui/Empty';
 import { Skeleton } from '@/ui/skeleton';
 import { createContext, useContext } from 'react';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 const StyledTable = styled.div`
   min-width: 68rem;
@@ -13,6 +13,11 @@ const StyledTable = styled.div`
   overflow: clip;
 
   transition: opacity 0.2s;
+
+  /* Tables with a mobile layout turn into cards, so nothing scrolls */
+  @media (max-width: 768px) {
+    min-width: ${(props) => (props.$cards ? '0' : '68rem')};
+  }
 
   &[aria-busy='true'] {
     opacity: 0.55;
@@ -45,6 +50,33 @@ const CommonRow = styled.div`
       border-radius: var(--border-radius-sm);
     }
   }
+
+  /* Card layout: each row becomes a small grid with named areas */
+  ${(props) =>
+    props.$mobile &&
+    css`
+      @media (max-width: 768px) {
+        grid-template-columns: ${props.$mobile.columns};
+        grid-template-areas: ${props.$mobile.areas
+          .map((area) => `"${area}"`)
+          .join(' ')};
+        row-gap: 0.8rem;
+        column-gap: 1.2rem;
+
+        ${props.$mobile.slots
+          .map(
+            (slot, i) =>
+              `& > :nth-child(${i + 1}) { grid-area: ${slot}; min-width: 0; }`,
+          )
+          .join('\n')}
+
+        & > :last-child {
+          position: static;
+          background-color: transparent;
+          justify-self: end;
+        }
+      }
+    `}
 `;
 
 const StyledHeader = styled(CommonRow)`
@@ -55,6 +87,11 @@ const StyledHeader = styled(CommonRow)`
   font-size: 1.3rem;
   font-weight: 600;
   color: var(--color-grey-500);
+
+  /* Cards carry their own labels, so the column titles are not needed */
+  @media (max-width: 768px) {
+    display: ${(props) => (props.$mobile ? 'none' : 'grid')};
+  }
 
   @media (max-width: 576px) {
     padding: 1.2rem 1.6rem;
@@ -68,6 +105,10 @@ const StyledRow = styled(CommonRow)`
 
   &:not(:last-child) {
     border-bottom: 1px solid var(--color-grey-100);
+  }
+
+  @media (max-width: 768px) {
+    ${(props) => props.$mobile && 'padding: 1.4rem 1.6rem;'}
   }
 
   @media (max-width: 576px) {
@@ -106,11 +147,16 @@ const Footer = styled.footer`
 
 const TableContext = createContext();
 
-function Table({ columns, busy = false, children }) {
+/**
+ * `mobile` (optional) switches the table to cards on phones:
+ * `{ columns, areas, slots }` where `slots[i]` names the grid area of the
+ * i-th cell and `areas` is the CSS grid-template-areas, one string per line.
+ */
+export default function Table({ columns, mobile, busy = false, children }) {
   return (
-    <TableContext.Provider value={{ columns }}>
+    <TableContext.Provider value={{ columns, mobile }}>
       <TableWrapper>
-        <StyledTable role="table" aria-busy={busy}>
+        <StyledTable role="table" aria-busy={busy} $cards={Boolean(mobile)}>
           {children}
         </StyledTable>
       </TableWrapper>
@@ -119,20 +165,20 @@ function Table({ columns, busy = false, children }) {
 }
 
 function Header({ children }) {
-  const { columns } = useContext(TableContext);
+  const { columns, mobile } = useContext(TableContext);
 
   return (
-    <StyledHeader role="row" $columns={columns} as="header">
+    <StyledHeader role="row" $columns={columns} $mobile={mobile} as="header">
       {children}
     </StyledHeader>
   );
 }
 
 function Row({ children }) {
-  const { columns } = useContext(TableContext);
+  const { columns, mobile } = useContext(TableContext);
 
   return (
-    <StyledRow role="row" $columns={columns}>
+    <StyledRow role="row" $columns={columns} $mobile={mobile}>
       {children}
     </StyledRow>
   );
@@ -151,7 +197,7 @@ function SkeletonRows({
   rowHeight = '6.6rem',
   compactRowHeight = '',
 }) {
-  const { columns } = useContext(TableContext);
+  const { columns, mobile } = useContext(TableContext);
   const columnCount = columns.trim().split(/\s+/).length;
 
   return (
@@ -159,6 +205,7 @@ function SkeletonRows({
       {Array.from({ length: rows }, (_, row) => (
         <SkeletonRow
           key={row}
+          $mobile={mobile}
           $columns={columns}
           style={{
             '--row-h': rowHeight,
@@ -185,5 +232,3 @@ Table.Body = Body;
 Table.Row = Row;
 Table.Footer = Footer;
 Table.Skeleton = SkeletonRows;
-
-export default Table;
