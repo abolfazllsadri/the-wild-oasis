@@ -1,6 +1,7 @@
 import { HiTrash as DeleteIcon, HiPencil as EditIcon } from 'react-icons/hi2';
 import styled from 'styled-components';
 
+import Can from '@/ui/Can';
 import ConfirmDelete from '@/ui/ConfirmDelete';
 import Flag from '@/ui/Flag';
 import Menus from '@/ui/Menus';
@@ -58,33 +59,35 @@ export default function GuestRow({ guest }) {
       <div>{nationality || <strong>&mdash;</strong>}</div>
 
       <div>
-        <Modal>
-          <Menus.Menu>
-            <Menus.Toggle id={id} />
+        <Can permission="write">
+          <Modal>
+            <Menus.Menu>
+              <Menus.Toggle id={id} />
 
-            <Menus.List id={id}>
-              <Modal.Open opens="edit">
-                <Menus.Button icon={<EditIcon />}>Edit</Menus.Button>
-              </Modal.Open>
+              <Menus.List id={id}>
+                <Modal.Open opens="edit">
+                  <Menus.Button icon={<EditIcon />}>Edit</Menus.Button>
+                </Modal.Open>
 
-              <Modal.Open opens="delete">
-                <Menus.Button icon={<DeleteIcon />}>Delete</Menus.Button>
-              </Modal.Open>
-            </Menus.List>
+                <Modal.Open opens="delete">
+                  <Menus.Button icon={<DeleteIcon />}>Delete</Menus.Button>
+                </Modal.Open>
+              </Menus.List>
 
-            <Modal.Window name="edit">
-              <GuestForm guestToEdit={guest} />
-            </Modal.Window>
+              <Modal.Window name="edit">
+                <GuestForm guestToEdit={guest} />
+              </Modal.Window>
 
-            <Modal.Window name="delete">
-              <ConfirmDelete
-                resourceName="guest"
-                disabled={isDeleting}
-                onConfirm={() => deleteGuest(id)}
-              />
-            </Modal.Window>
-          </Menus.Menu>
-        </Modal>
+              <Modal.Window name="delete">
+                <ConfirmDelete
+                  resourceName="guest"
+                  disabled={isDeleting}
+                  onConfirm={() => deleteGuest(id)}
+                />
+              </Modal.Window>
+            </Menus.Menu>
+          </Modal>
+        </Can>
       </div>
     </Table.Row>
   );

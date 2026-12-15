@@ -9,6 +9,8 @@ import {
 import { useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
 
+import { usePermissions } from '@/features/authentication/useRole';
+import Can from '@/ui/Can';
 import ConfirmDelete from '@/ui/ConfirmDelete';
 import Menus from '@/ui/Menus';
 import Modal from '@/ui/Modal';
@@ -48,6 +50,7 @@ const Amount = styled.div`
 export default function BookingRow({ booking }) {
   const navigate = useNavigate();
   const { deleteBooking, isDeleting } = useDeleteBooking();
+  const { can } = usePermissions();
 
   const {
     id: bookingId,
@@ -105,7 +108,7 @@ export default function BookingRow({ booking }) {
               See details
             </Menus.Button>
 
-            {status === 'unconfirmed' && (
+            {can('write') && status === 'unconfirmed' && (
               <Menus.Button
                 icon={<CheckInIcon />}
                 onClick={() => navigate(`/checkin/${bookingId}`)}
@@ -129,9 +132,13 @@ export default function BookingRow({ booking }) {
               </Modal.Open>
             )}
 
-            <Modal.Open opens="delete">
-              <Menus.Button icon={<DeleteIcon />}>Delete booking</Menus.Button>
-            </Modal.Open>
+            <Can permission="write">
+              <Modal.Open opens="delete">
+                <Menus.Button icon={<DeleteIcon />}>
+                  Delete booking
+                </Menus.Button>
+              </Modal.Open>
+            </Can>
           </Menus.List>
         </Menus.Menu>
 

@@ -1,5 +1,6 @@
 import styled from 'styled-components';
 
+import { usePermissions } from '@/features/authentication/useRole';
 import { useCheckout } from '@/features/check-in-out/useCheckout';
 import { useRestaurantBills } from '@/features/restaurant/useRestaurantBills';
 import { useMoveBack } from '@/hooks/useMoveBack';
@@ -49,6 +50,9 @@ export default function BookingDetail() {
   const { deleteBooking, isDeleting } = useDeleteBooking();
   const { bills, isLoading: isBillsLoading } = useRestaurantBills();
 
+  const { can } = usePermissions();
+  const canWrite = can('write');
+
   const moveBack = useMoveBack();
   const navigate = useNavigate();
 
@@ -93,7 +97,7 @@ export default function BookingDetail() {
         bills={bills}
         booking={booking}
         onDeleteBill={
-          status === 'checked-in'
+          canWrite && status === 'checked-in'
             ? (billId) => {
                 deleteBill(billId);
                 setConfirmPaid(false);
@@ -102,7 +106,7 @@ export default function BookingDetail() {
         }
       />
 
-      {needsPayment && (
+      {canWrite && needsPayment && (
         <ConfirmBox>
           <Checkbox
             id="confirm-charges"
@@ -116,13 +120,13 @@ export default function BookingDetail() {
       )}
 
       <ButtonGroup>
-        {status === 'unconfirmed' && (
+        {canWrite && status === 'unconfirmed' && (
           <Button onClick={() => navigate(`/checkin/${bookingId}`)}>
             Check in
           </Button>
         )}
 
-        {status === 'checked-in' && (
+        {canWrite && status === 'checked-in' && (
           <Button
             onClick={() => checkout(bookingId)}
             disabled={isCheckingOut || (needsPayment && !confirmPaid)}
@@ -135,21 +139,23 @@ export default function BookingDetail() {
           <Button onClick={handleInvoice}>Download invoice</Button>
         )}
 
-        <Modal>
-          <Modal.Open opens="delete">
-            <Button $variation="danger">Delete booking</Button>
-          </Modal.Open>
+        {canWrite && (
+          <Modal>
+            <Modal.Open opens="delete">
+              <Button $variation="danger">Delete booking</Button>
+            </Modal.Open>
 
-          <Modal.Window name="delete">
-            <ConfirmDelete
-              resourceName="booking"
-              disabled={isDeleting}
-              onConfirm={() =>
-                deleteBooking(bookingId, { onSettled: () => navigate(-1) })
-              }
-            />
-          </Modal.Window>
-        </Modal>
+            <Modal.Window name="delete">
+              <ConfirmDelete
+                resourceName="booking"
+                disabled={isDeleting}
+                onConfirm={() =>
+                  deleteBooking(bookingId, { onSettled: () => navigate(-1) })
+                }
+              />
+            </Modal.Window>
+          </Modal>
+        )}
 
         <Button $variation="secondary" onClick={moveBack}>
           Back

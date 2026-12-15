@@ -5,6 +5,7 @@ import {
 } from 'react-icons/hi2';
 import styled from 'styled-components';
 
+import Can from '@/ui/Can';
 import ConfirmDelete from '@/ui/ConfirmDelete';
 import Menus from '@/ui/Menus';
 import Modal from '@/ui/Modal';
@@ -101,41 +102,43 @@ export default function CabinRow({ cabin }) {
       )}
 
       <div>
-        <Modal>
-          <Menus.Menu>
-            <Menus.Toggle id={cabinId} />
+        <Can permission="write">
+          <Modal>
+            <Menus.Menu>
+              <Menus.Toggle id={cabinId} />
 
-            <Menus.List id={cabinId}>
-              <Menus.Button
-                icon={<DuplicateIcon />}
-                onClick={handleDuplicate}
-                disabled={isCreating}
-              >
-                Duplicate
-              </Menus.Button>
+              <Menus.List id={cabinId}>
+                <Menus.Button
+                  icon={<DuplicateIcon />}
+                  onClick={handleDuplicate}
+                  disabled={isCreating}
+                >
+                  Duplicate
+                </Menus.Button>
 
-              <Modal.Open opens="edit">
-                <Menus.Button icon={<EditIcon />}>Edit</Menus.Button>
-              </Modal.Open>
+                <Modal.Open opens="edit">
+                  <Menus.Button icon={<EditIcon />}>Edit</Menus.Button>
+                </Modal.Open>
 
-              <Modal.Open opens="delete">
-                <Menus.Button icon={<DeleteIcon />}>Delete</Menus.Button>
-              </Modal.Open>
-            </Menus.List>
+                <Modal.Open opens="delete">
+                  <Menus.Button icon={<DeleteIcon />}>Delete</Menus.Button>
+                </Modal.Open>
+              </Menus.List>
 
-            <Modal.Window name="edit">
-              <CreateCabinForm cabinToEdit={cabin} />
-            </Modal.Window>
+              <Modal.Window name="edit">
+                <CreateCabinForm cabinToEdit={cabin} />
+              </Modal.Window>
 
-            <Modal.Window name="delete">
-              <ConfirmDelete
-                resourceName="cabin"
-                disabled={isDeleting}
-                onConfirm={() => deleteCabin(cabinId)}
-              />
-            </Modal.Window>
-          </Menus.Menu>
-        </Modal>
+              <Modal.Window name="delete">
+                <ConfirmDelete
+                  resourceName="cabin"
+                  disabled={isDeleting}
+                  onConfirm={() => deleteCabin(cabinId)}
+                />
+              </Modal.Window>
+            </Menus.Menu>
+          </Modal>
+        </Can>
       </div>
     </Table.Row>
   );

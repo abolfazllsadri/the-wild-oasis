@@ -6,6 +6,7 @@ import FormSkeleton from '@/ui/FormSkeleton';
 import { Input } from '@/ui/input';
 import { useSettings } from './useSettings';
 import { useUpdateSetting } from './useUpdateSetting';
+import { usePermissions } from '@/features/authentication/useRole';
 
 export default function UpdateSettingsForm() {
   const [prevSettings, setPrevSettings] = useState({});
@@ -17,6 +18,11 @@ export default function UpdateSettingsForm() {
     breakfastPrice,
   } = settings || {};
   const { isUpdating, updateSetting } = useUpdateSetting();
+
+  const { can } = usePermissions();
+
+  // Only owners may change hotel settings; everyone else sees the values
+  const canEdit = can('manageSettings');
 
   useEffect(() => setPrevSettings(settings), [settings]);
 
@@ -36,13 +42,15 @@ export default function UpdateSettingsForm() {
 
   return (
     <Form>
+      {!canEdit && <p role="note">Only owners can change these settings.</p>}
+
       <FormRow label="Minimum nights/booking">
         <Input
           type="number"
           id="min-nights"
           defaultValue={minBookingLength}
           onBlur={(e) => handleUpdate(e, 'minBookingLength')}
-          disabled={isUpdating}
+          disabled={isUpdating || !canEdit}
         />
       </FormRow>
 
@@ -52,7 +60,7 @@ export default function UpdateSettingsForm() {
           id="max-nights"
           defaultValue={maxBookingLength}
           onBlur={(e) => handleUpdate(e, 'maxBookingLength')}
-          disabled={isUpdating}
+          disabled={isUpdating || !canEdit}
         />
       </FormRow>
 
@@ -62,7 +70,7 @@ export default function UpdateSettingsForm() {
           id="max-guests"
           defaultValue={maxGuestsPerBooking}
           onBlur={(e) => handleUpdate(e, 'maxGuestsPerBooking')}
-          disabled={isUpdating}
+          disabled={isUpdating || !canEdit}
         />
       </FormRow>
 
@@ -72,7 +80,7 @@ export default function UpdateSettingsForm() {
           id="breakfast-price"
           defaultValue={breakfastPrice}
           onBlur={(e) => handleUpdate(e, 'breakfastPrice')}
-          disabled={isUpdating}
+          disabled={isUpdating || !canEdit}
         />
       </FormRow>
     </Form>
