@@ -9,6 +9,7 @@ import {
 import { IoRestaurantOutline as RestaurantIcon } from 'react-icons/io5';
 import { NavLink } from 'react-router-dom';
 import styled from 'styled-components';
+import { usePermissions } from '@/features/authentication/useRole';
 
 const NavList = styled.ul`
   display: flex;
@@ -102,6 +103,8 @@ const StyledNavLink = styled(NavLink)`
 `;
 
 export default function MainNav() {
+  const { can } = usePermissions();
+
   return (
     <nav>
       <NavList>
@@ -133,19 +136,23 @@ export default function MainNav() {
           </StyledNavLink>
         </li>
 
-        <li>
-          <StyledNavLink to="/users">
-            <UsersIcon />
-            <span>Users</span>
-          </StyledNavLink>
-        </li>
+        {can('manageUsers') && (
+          <li>
+            <StyledNavLink to="/users">
+              <UsersIcon />
+              <span>Users</span>
+            </StyledNavLink>
+          </li>
+        )}
 
-        <li>
-          <StyledNavLink to="/restaurant">
-            <RestaurantIcon />
-            <span>Restaurant</span>
-          </StyledNavLink>
-        </li>
+        {can('write') && (
+          <li>
+            <StyledNavLink to="/restaurant">
+              <RestaurantIcon />
+              <span>Restaurant</span>
+            </StyledNavLink>
+          </li>
+        )}
 
         <li>
           <StyledNavLink to="/settings">

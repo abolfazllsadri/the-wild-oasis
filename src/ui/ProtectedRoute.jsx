@@ -1,8 +1,11 @@
+import { useRole } from '@/features/authentication/useRole';
+import { useUser } from '@/features/authentication/useUser';
+import ErrorState from '@/ui/ErrorState';
+import NoAccess from '@/ui/NoAccess';
+import Spinner from '@/ui/Spinner';
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useUser } from '@/features/authentication/useUser';
 import styled from 'styled-components';
-import Spinner from './Spinner';
 
 const FullPage = styled.div`
   height: 100vh;
@@ -12,11 +15,18 @@ const FullPage = styled.div`
   justify-content: center;
 `;
 
-function ProtectedRoute({ children }) {
+export default function ProtectedRoute({ children }) {
   const navigate = useNavigate();
 
   // 1. Load the authenticated user
   const { isLoading, isAuthenticated } = useUser();
+
+  const {
+    role,
+    isLoading: isLoadingRole,
+    isError: roleFailed,
+    refetch,
+  } = useRole();
 
   // 2. If there is NO authenticated user, redirect to the /login
   useEffect(() => {
@@ -24,15 +34,24 @@ function ProtectedRoute({ children }) {
   }, [isAuthenticated, isLoading, navigate]);
 
   // 3. While loading, show a spinner
-  if (isLoading)
+  if (isLoading || (isAuthenticated && isLoadingRole))
     return (
       <FullPage>
         <Spinner />
       </FullPage>
     );
 
-  // 4. If there IS a user, render the app
+  // 4. A failed lookup is not the same as "no role": let them retry
+  if (isAuthenticated && roleFailed)
+    return (
+      <FullPage>
+        <ErrorState resourceName="your permissions" onRetry={refetch} />
+      </FullPage>
+    );
+
+  // 5. Signed in but without a role
+  if (isAuthenticated && !role) return <NoAccess />;
+
+  // 6. Signed in with a role: render the app
   if (isAuthenticated) return children;
 }
-
-export default ProtectedRoute;

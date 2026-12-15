@@ -31,7 +31,21 @@ const StyledConfirmDelete = styled.div`
   }
 `;
 
-function ConfirmDelete({ resourceName, onConfirm, disabled, onCloseModal }) {
+/**
+ * `onCloseModal` is added by Modal.Window.
+ * @param {{
+ *   resourceName: string,
+ *   onConfirm: () => void,
+ *   disabled?: boolean,
+ *   onCloseModal?: () => void,
+ * }} props
+ */
+export default function ConfirmDelete({
+  resourceName,
+  onConfirm,
+  disabled,
+  onCloseModal,
+}) {
   return (
     <StyledConfirmDelete>
       <Heading as="h3">Delete {resourceName}</Heading>
@@ -56,5 +70,3 @@ function ConfirmDelete({ resourceName, onConfirm, disabled, onCloseModal }) {
     </StyledConfirmDelete>
   );
 }
-
-export default ConfirmDelete;

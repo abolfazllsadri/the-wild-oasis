@@ -77,7 +77,7 @@ const StyledButton = styled.button`
 
 const MenusContext = createContext();
 
-function Menus({ children }) {
+export default function Menus({ children }) {
   const [openId, setOpenId] = useState('');
   const [position, setPosition] = useState(null);
 
@@ -137,6 +137,14 @@ function List({ id, children }) {
   );
 }
 
+/**
+ * @param {{
+ *   icon?: import('react').ReactNode,
+ *   onClick?: () => void,
+ *   disabled?: boolean,
+ *   children: import('react').ReactNode,
+ * }} props
+ */
 function Button({ disabled, icon, onClick, children }) {
   const { close } = useContext(MenusContext);
 
@@ -159,5 +167,3 @@ Menus.Menu = Menu;
 Menus.Toggle = Toggle;
 Menus.List = List;
 Menus.Button = Button;
-
-export default Menus;

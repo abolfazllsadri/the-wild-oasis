@@ -8,6 +8,7 @@ import { DarkModeProvider } from '@/context/DarkModeContext';
 import GlobalStyles from '@/styles/GlobalStyles';
 import AppLayout from '@/ui/AppLayout';
 import ProtectedRoute from '@/ui/ProtectedRoute';
+import RequirePermission from '@/ui/RequirePermission';
 
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import Login from '@/pages/Login';
@@ -53,11 +54,32 @@ export default function App() {
               <Route path="dashboard" element={<Dashboard />} />
               <Route path="bookings" element={<Bookings />} />
               <Route path="bookings/:bookingId" element={<Booking />} />
-              <Route path="restaurant" element={<Restaurant />} />
-              <Route path="checkin/:bookingId" element={<Checkin />} />
+              <Route
+                path="restaurant"
+                element={
+                  <RequirePermission permission="write">
+                    <Restaurant />
+                  </RequirePermission>
+                }
+              />
+              <Route
+                path="checkin/:bookingId"
+                element={
+                  <RequirePermission permission="write">
+                    <Checkin />
+                  </RequirePermission>
+                }
+              />
               <Route path="cabins" element={<Cabins />} />
               <Route path="guests" element={<Guests />} />
-              <Route path="users" element={<Users />} />
+              <Route
+                path="users"
+                element={
+                  <RequirePermission permission="manageUsers">
+                    <Users />
+                  </RequirePermission>
+                }
+              />
               <Route path="settings" element={<Settings />} />
               <Route path="account" element={<Account />} />
             </Route>
