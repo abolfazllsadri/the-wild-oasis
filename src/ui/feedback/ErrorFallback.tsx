@@ -3,6 +3,7 @@ import styled from 'styled-components';
 import GlobalStyles from '@/styles/GlobalStyles';
 import { Button } from '@/ui/primitives/Button';
 import Heading from '@/ui/primitives/Heading';
+import type { FallbackProps } from 'react-error-boundary';
 
 const StyledErrorFallback = styled.main`
   height: 100dvh;
@@ -42,7 +43,10 @@ const Box = styled.div`
   }
 `;
 
-export default function ErrorFallback({ error, resetErrorBoundary }) {
+export default function ErrorFallback({
+  error,
+  resetErrorBoundary,
+}: FallbackProps) {
   return (
     <>
       <GlobalStyles />

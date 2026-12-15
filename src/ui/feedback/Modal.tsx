@@ -5,6 +5,74 @@ import { createPortal } from 'react-dom';
 import { HiXMark as CloseIcon } from 'react-icons/hi2';
 import styled from 'styled-components';
 
+interface ModalContextValue {
+  openName: string;
+  close: () => void;
+  open: (name: string) => void;
+}
+
+const ModalContext = createContext<ModalContextValue | null>(null);
+
+function useModal() {
+  const context = useContext(ModalContext);
+  if (!context) throw new Error('Modal parts must be used inside <Modal>');
+  return context;
+}
+
+export default function Modal({ children }: { children: React.ReactNode }) {
+  const [openName, setOpenName] = useState('');
+
+  const close = () => setOpenName('');
+  const open = setOpenName;
+
+  return (
+    <ModalContext.Provider value={{ openName, close, open }}>
+      {children}
+    </ModalContext.Provider>
+  );
+}
+
+interface OpenProps {
+  /** The trigger element; it receives an onClick that opens the window */
+  children: React.ReactElement<{ onClick?: () => void }>;
+  /** Must match the `name` of a Modal.Window */
+  opens: string;
+}
+
+function Open({ children, opens: opensWindowName }: OpenProps) {
+  const { open } = useModal();
+
+  return cloneElement(children, { onClick: () => open(opensWindowName) });
+}
+
+interface WindowProps {
+  /** The content; it receives `onCloseModal` so it can close the window */
+  children: React.ReactElement<{ onCloseModal?: () => void }>;
+  name: string;
+}
+
+function Window({ children, name }: WindowProps) {
+  const { openName, close } = useModal();
+  const ref = useClose<HTMLDivElement>(close);
+
+  if (name !== openName) return null;
+
+  return createPortal(
+    <Overlay>
+      <StyledModal ref={ref} role="dialog" aria-modal="true">
+        <Button onClick={close} aria-label="Close">
+          <CloseIcon />
+        </Button>
+
+        <ModalContent>
+          {cloneElement(children, { onCloseModal: close })}
+        </ModalContent>
+      </StyledModal>
+    </Overlay>,
+    document.body,
+  );
+}
+
 const StyledModal = styled.div`
   position: relative;
   width: max-content;
@@ -90,50 +158,5 @@ const Button = styled.button`
   }
 `;
 
-const ModalContext = createContext();
-
-function Modal({ children }) {
-  const [openName, setOpenName] = useState('');
-
-  const close = () => setOpenName('');
-  const open = setOpenName;
-
-  return (
-    <ModalContext.Provider value={{ openName, close, open }}>
-      {children}
-    </ModalContext.Provider>
-  );
-}
-
-function Open({ children, opens: opensWindowName }) {
-  const { open } = useContext(ModalContext);
-
-  return cloneElement(children, { onClick: () => open(opensWindowName) });
-}
-
-function Window({ children, name }) {
-  const { openName, close } = useContext(ModalContext);
-  const ref = useClose(close);
-
-  if (name !== openName) return null;
-
-  return createPortal(
-    <Overlay>
-      <StyledModal ref={ref} role="dialog" aria-modal="true">
-        <Button onClick={close} aria-label="Close">
-          <CloseIcon />
-        </Button>
-
-        <ModalContent>
-          {cloneElement(children, { onCloseModal: close })}
-        </ModalContent>
-      </StyledModal>
-    </Overlay>,
-    document.body,
-  );
-}
-
 Modal.Open = Open;
 Modal.Window = Window;
-
-export default Modal;

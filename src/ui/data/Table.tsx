@@ -3,7 +3,136 @@ import { Skeleton } from '@/ui/primitives/Skeleton';
 import { createContext, useContext } from 'react';
 import styled, { css } from 'styled-components';
 
-const StyledTable = styled.div`
+export interface MobileLayout {
+  /** grid-template-columns for the card */
+  columns: string;
+  /** grid-template-areas, one string per line */
+  areas: string[];
+  /** Grid area name of the i-th cell */
+  slots: string[];
+}
+
+interface TableContextValue {
+  /** grid-template-columns shared by the header and every row */
+  columns: string;
+  mobile?: MobileLayout;
+}
+
+const TableContext = createContext<TableContextValue | null>(null);
+
+function useTable() {
+  const context = useContext(TableContext);
+  if (!context) throw new Error('Table parts must be used inside <Table>');
+  return context;
+}
+
+interface TableProps extends TableContextValue {
+  /** Dims the table while the next page loads */
+  busy?: boolean;
+  children: React.ReactNode;
+}
+
+/**
+ * `mobile` (optional) switches the table to cards on phones:
+ * `{ columns, areas, slots }` where `slots[i]` names the grid area of the
+ * i-th cell and `areas` is the CSS grid-template-areas, one string per line.
+ */
+export default function Table({
+  columns,
+  mobile,
+  busy = false,
+  children,
+}: TableProps) {
+  return (
+    <TableContext.Provider value={{ columns, mobile }}>
+      <TableWrapper>
+        <StyledTable role="table" aria-busy={busy} $cards={Boolean(mobile)}>
+          {children}
+        </StyledTable>
+      </TableWrapper>
+    </TableContext.Provider>
+  );
+}
+
+function Header({ children }: { children: React.ReactNode }) {
+  const { columns, mobile } = useTable();
+
+  return (
+    <StyledHeader role="row" $columns={columns} $mobile={mobile} as="header">
+      {children}
+    </StyledHeader>
+  );
+}
+
+function Row({ children }: { children: React.ReactNode }) {
+  const { columns, mobile } = useTable();
+
+  return (
+    <StyledRow role="row" $columns={columns} $mobile={mobile}>
+      {children}
+    </StyledRow>
+  );
+}
+
+interface BodyProps<T> {
+  data?: T[] | null;
+  render: (item: T, index: number) => React.ReactNode;
+}
+
+function Body<T>({ data, render }: BodyProps<T>) {
+  if (!data?.length) return <Empty resourceName="data" />;
+
+  return <StyledBody>{data.map(render)}</StyledBody>;
+}
+
+const BAR_WIDTHS = ['60%', '85%', '70%', '50%'];
+
+interface SkeletonRowsProps {
+  rows?: number;
+  /** Height of a real row, e.g. "6.8rem", so the layout doesn't shift */
+  rowHeight: string;
+  /** Height on small screens, when it differs */
+  compactRowHeight?: string;
+}
+
+function SkeletonRows({
+  rows = 6,
+  rowHeight,
+  compactRowHeight,
+}: SkeletonRowsProps) {
+  const { columns, mobile } = useTable();
+  const columnCount = columns.trim().split(/\s+/).length;
+
+  return (
+    <StyledBody aria-busy="true" aria-label="Loading">
+      {Array.from({ length: rows }, (_, row) => (
+        <SkeletonRow
+          key={row}
+          $mobile={mobile}
+          $columns={columns}
+          style={
+            {
+              '--row-h': rowHeight,
+              '--row-h-sm': compactRowHeight ?? rowHeight,
+            } as React.CSSProperties
+          }
+        >
+          {Array.from({ length: columnCount }, (_, col) => (
+            <Skeleton
+              key={col}
+              $w={
+                col === columnCount - 1 ? '2.4rem' : BAR_WIDTHS[(row + col) % 4]
+              }
+              $h={col === columnCount - 1 ? '2.4rem' : '1.6rem'}
+            />
+          ))}
+        </SkeletonRow>
+      ))}
+    </StyledBody>
+  );
+}
+
+const StyledTable = styled.div<{ $cards: boolean }>`
   min-width: 68rem;
   border: 1px solid var(--color-grey-200);
 
@@ -34,7 +163,7 @@ const TableWrapper = styled.div`
   -webkit-overflow-scrolling: touch;
 `;
 
-const CommonRow = styled.div`
+const CommonRow = styled.div<{ $columns: string; $mobile?: MobileLayout }>`
   display: grid;
   grid-template-columns: ${(props) => props.$columns};
   column-gap: 2.4rem;
@@ -144,88 +273,6 @@ const Footer = styled.footer`
     display: none;
   }
 `;
-
-const TableContext = createContext();
-
-/**
- * `mobile` (optional) switches the table to cards on phones:
- * `{ columns, areas, slots }` where `slots[i]` names the grid area of the
- * i-th cell and `areas` is the CSS grid-template-areas, one string per line.
- */
-export default function Table({ columns, mobile, busy = false, children }) {
-  return (
-    <TableContext.Provider value={{ columns, mobile }}>
-      <TableWrapper>
-        <StyledTable role="table" aria-busy={busy} $cards={Boolean(mobile)}>
-          {children}
-        </StyledTable>
-      </TableWrapper>
-    </TableContext.Provider>
-  );
-}
-
-function Header({ children }) {
-  const { columns, mobile } = useContext(TableContext);
-
-  return (
-    <StyledHeader role="row" $columns={columns} $mobile={mobile} as="header">
-      {children}
-    </StyledHeader>
-  );
-}
-
-function Row({ children }) {
-  const { columns, mobile } = useContext(TableContext);
-
-  return (
-    <StyledRow role="row" $columns={columns} $mobile={mobile}>
-      {children}
-    </StyledRow>
-  );
-}
-
-function Body({ data, render }) {
-  if (!data?.length) return <Empty resourceName="data" />;
-
-  return <StyledBody>{data?.map(render)}</StyledBody>;
-}
-
-const BAR_WIDTHS = ['60%', '85%', '70%', '50%'];
-
-function SkeletonRows({
-  rows = 6,
-  rowHeight = '6.6rem',
-  compactRowHeight = '',
-}) {
-  const { columns, mobile } = useContext(TableContext);
-  const columnCount = columns.trim().split(/\s+/).length;
-
-  return (
-    <StyledBody aria-busy="true" aria-label="Loading">
-      {Array.from({ length: rows }, (_, row) => (
-        <SkeletonRow
-          key={row}
-          $mobile={mobile}
-          $columns={columns}
-          style={{
-            '--row-h': rowHeight,
-            '--row-h-sm': compactRowHeight ?? rowHeight,
-          }}
-        >
-          {Array.from({ length: columnCount }, (_, col) => (
-            <Skeleton
-              key={col}
-              $w={
-                col === columnCount - 1 ? '2.4rem' : BAR_WIDTHS[(row + col) % 4]
-              }
-              $h={col === columnCount - 1 ? '2.4rem' : '1.6rem'}
-            />
-          ))}
-        </SkeletonRow>
-      ))}
-    </StyledBody>
-  );
-}
 
 Table.Header = Header;
 Table.Body = Body;

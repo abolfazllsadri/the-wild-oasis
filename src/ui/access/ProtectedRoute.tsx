@@ -15,7 +15,11 @@ const FullPage = styled.div`
   justify-content: center;
 `;
 
-export default function ProtectedRoute({ children }) {
+interface Props {
+  children: React.ReactNode;
+}
+
+export default function ProtectedRoute({ children }: Props) {
   const navigate = useNavigate();
 
   // 1. Load the authenticated user

@@ -1,11 +1,14 @@
 import { useEffect, useRef } from 'react';
 
-export function useClose(close, listenCapturing = true) {
-  const ref = useRef();
+export function useClose<T extends HTMLElement = HTMLElement>(
+  close: () => void,
+  listenCapturing = true,
+) {
+  const ref = useRef<T>(null);
 
   // Escape key handler
   useEffect(() => {
-    function handleClose(e) {
+    function handleClose(e: KeyboardEvent) {
       if (ref.current && e.key === 'Escape') close();
     }
 
@@ -15,10 +18,10 @@ export function useClose(close, listenCapturing = true) {
       document.removeEventListener('keydown', handleClose, listenCapturing);
   }, [ref, close, listenCapturing]);
 
-  // Outside key handler
+  // Outside click handler
   useEffect(() => {
-    function handleClick(e) {
-      if (ref.current && !ref.current.contains(e.target)) close();
+    function handleClick(e: MouseEvent) {
+      if (ref.current && !ref.current.contains(e.target as Node)) close();
     }
 
     document.addEventListener('click', handleClick, listenCapturing);

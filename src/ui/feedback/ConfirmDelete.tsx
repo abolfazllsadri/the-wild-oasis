@@ -1,6 +1,6 @@
 import { Button } from '@/ui/primitives/Button';
+import Heading from '@/ui/primitives/Heading';
 import styled from 'styled-components';
-import Heading from '../primitives/Heading';
 
 const StyledConfirmDelete = styled.div`
   width: 40rem;
@@ -31,21 +31,20 @@ const StyledConfirmDelete = styled.div`
   }
 `;
 
-/**
- * `onCloseModal` is added by Modal.Window.
- * @param {{
- *   resourceName: string,
- *   onConfirm: () => void,
- *   disabled?: boolean,
- *   onCloseModal?: () => void,
- * }} props
- */
+interface ConfirmDeleteProps {
+  resourceName: string;
+  onConfirm: () => void;
+  disabled?: boolean;
+  /** Added by Modal.Window */
+  onCloseModal?: () => void;
+}
+
 export default function ConfirmDelete({
   resourceName,
   onConfirm,
   disabled,
   onCloseModal,
-}) {
+}: ConfirmDeleteProps) {
   return (
     <StyledConfirmDelete>
       <Heading as="h3">Delete {resourceName}</Heading>

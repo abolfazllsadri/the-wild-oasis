@@ -1,11 +1,16 @@
 import { useQueryParams } from '@/hooks/useQueryParams';
-import Select from '../form/Select';
+import Select from '@/ui/form/Select';
 
-function SortBy({ options }) {
+interface SortByProps {
+  /** `value` is a "field-direction" string, e.g. "startDate-desc" */
+  options: { value: string; label: string }[];
+}
+
+export default function SortBy({ options }: SortByProps) {
   const { getParam, setParam } = useQueryParams();
   const sortBy = getParam('sortBy') || '';
 
-  function handleChange(e) {
+  function handleChange(e: React.ChangeEvent<HTMLSelectElement>) {
     setParam('sortBy', e.target.value);
   }
 
@@ -18,5 +23,3 @@ function SortBy({ options }) {
     />
   );
 }
-
-export default SortBy;

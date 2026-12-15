@@ -34,9 +34,8 @@ const Buttons = styled.div`
 `;
 
 const PaginationButton = styled.button`
-  background-color: ${(props) =>
-    props.$active ? ' var(--color-brand-600)' : 'var(--color-grey-50)'};
-  color: ${(props) => (props.$active ? ' var(--color-brand-50)' : 'inherit')};
+  background-color: var(--color-grey-50);
+  color: inherit;
   border: none;
   border-radius: var(--border-radius-sm);
   font-weight: 500;
@@ -68,7 +67,7 @@ const PaginationButton = styled.button`
   }
 `;
 
-export default function Pagination({ count }) {
+export default function Pagination({ count }: { count: number }) {
   const { getParam, setParam } = useQueryParams();
   const currentPage = !getParam('page') ? 1 : Number(getParam('page'));
 

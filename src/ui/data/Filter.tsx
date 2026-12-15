@@ -16,7 +16,7 @@ const StyledFilter = styled.div`
   }
 `;
 
-const FilterButton = styled.button`
+const FilterButton = styled.button<{ $active?: boolean }>`
   background-color: var(--color-grey-0);
   border: none;
 
@@ -47,18 +47,25 @@ const FilterButton = styled.button`
   }
 `;
 
-function Filter({ filterField, options }) {
-  const { getParam, setParam } = useQueryParams();
-  const currentFilter = getParam(filterField) || options.at(0).value;
+interface FilterProps {
+  /** URL query param that stores the selected value */
+  filterField: string;
+  /** The first option is the default when the param is missing */
+  options: { value: string; label: string }[];
+}
 
-  function handleClick(value) {
+export default function Filter({ filterField, options }: FilterProps) {
+  const { getParam, setParam } = useQueryParams();
+  const currentFilter = getParam(filterField) || options[0]?.value;
+
+  function handleClick(value: string) {
     setParam(filterField, value);
     if (getParam('page')) setParam('page', 1);
   }
 
   return (
     <StyledFilter>
-      {options?.map((option) => (
+      {options.map((option) => (
         <FilterButton
           key={option.value}
           onClick={() => handleClick(option.value)}
@@ -71,5 +78,3 @@ function Filter({ filterField, options }) {
     </StyledFilter>
   );
 }
-
-export default Filter;
