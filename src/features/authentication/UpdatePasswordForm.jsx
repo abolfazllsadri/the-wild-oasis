@@ -28,6 +28,7 @@ export default function UpdatePasswordForm() {
           id="password"
           type="password"
           autoComplete="new-password"
+          placeholder="At least 8 characters"
           disabled={isUpdating}
           {...register('password', {
             required: 'This field is required',
@@ -44,6 +45,7 @@ export default function UpdatePasswordForm() {
           type="password"
           autoComplete="new-password"
           id="passwordConfirm"
+          placeholder="Type the password again"
           disabled={isUpdating}
           {...register('passwordConfirm', {
             required: 'This field is required',

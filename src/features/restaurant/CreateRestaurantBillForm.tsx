@@ -89,10 +89,11 @@ export default function CreateRestaurantBillForm() {
         label={`Amount ($${!amountValue ? '' : amountValue})`}
       >
         <Input
-          type="number"
           id="amount"
+          type="number"
           step="0.01"
           inputMode="decimal"
+          placeholder="e.g. 24.50"
           disabled={isCreating}
           {...register('amount', {
             required: 'This field is required',

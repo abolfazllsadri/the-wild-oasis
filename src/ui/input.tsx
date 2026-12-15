@@ -17,7 +17,7 @@ const StyledInput = styled.input`
   }
 
   &::placeholder {
-    color: var(--color-grey-400);
+    color: var(--color-grey-500);
   }
 
   @media (max-width: 576px) {

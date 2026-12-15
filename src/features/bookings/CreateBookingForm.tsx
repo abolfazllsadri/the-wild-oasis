@@ -139,6 +139,7 @@ export default function CreateBookingForm({
         <Input
           type="number"
           id="numGuests"
+          placeholder="e.g. 2"
           disabled={isSaving}
           {...register('numGuests', {
             required: 'This field is required',
@@ -169,6 +170,7 @@ export default function CreateBookingForm({
       <FormRow label="Observations">
         <Textarea
           id="observations"
+          placeholder="Allergies, late arrival, special requests (optional)"
           disabled={isSaving}
           {...register('observations')}
         />

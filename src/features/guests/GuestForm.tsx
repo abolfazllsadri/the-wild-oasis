@@ -72,6 +72,7 @@ export default function GuestForm({ guestToEdit, onCloseModal }: Props) {
         <Input
           type="text"
           id="fullName"
+          placeholder="e.g. Maria Schneider"
           disabled={isSaving}
           {...register('fullName', { required: 'This field is required' })}
         />
@@ -79,8 +80,9 @@ export default function GuestForm({ guestToEdit, onCloseModal }: Props) {
 
       <FormRow label="Email address" error={errors.email?.message}>
         <Input
-          type="email"
           id="email"
+          type="email"
+          placeholder="name@example.com"
           disabled={isSaving}
           {...register('email', {
             required: 'This field is required',
@@ -96,6 +98,7 @@ export default function GuestForm({ guestToEdit, onCloseModal }: Props) {
         <Input
           type="text"
           id="nationalID"
+          placeholder="Passport or ID number (optional)"
           disabled={isSaving}
           {...register('nationalID')}
         />

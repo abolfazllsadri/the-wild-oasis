@@ -44,6 +44,7 @@ export default function CreateUserForm({ onCloseModal }: Props) {
         <Input
           type="text"
           id="fullName"
+          placeholder="e.g. Sara Ahmadi"
           autoComplete="off"
           disabled={isPending}
           {...register('fullName', { required: 'This field is required' })}
@@ -52,9 +53,10 @@ export default function CreateUserForm({ onCloseModal }: Props) {
 
       <FormRow label="Email address" error={errors.email?.message}>
         <Input
-          type="email"
           id="email"
+          type="email"
           autoComplete="off"
+          placeholder="name@example.com"
           disabled={isPending}
           {...register('email', {
             required: 'This field is required',
@@ -88,13 +90,14 @@ export default function CreateUserForm({ onCloseModal }: Props) {
       </FormRow>
 
       <FormRow
-        label="Temporary password (min 8 characters)"
         error={errors.password?.message}
+        label="Temporary password (min 8 characters)"
       >
         <Input
-          type="password"
           id="password"
+          type="password"
           autoComplete="new-password"
+          placeholder="At least 8 characters"
           disabled={isPending}
           {...register('password', {
             required: 'This field is required',
@@ -111,6 +114,7 @@ export default function CreateUserForm({ onCloseModal }: Props) {
           type="password"
           id="passwordConfirm"
           autoComplete="new-password"
+          placeholder="Type the password again"
           disabled={isPending}
           {...register('passwordConfirm', {
             required: 'This field is required',

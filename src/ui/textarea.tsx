@@ -13,6 +13,10 @@ const StyledTextarea = styled.textarea`
   height: 8rem;
   resize: vertical;
 
+  &::placeholder {
+    color: var(--color-grey-500);
+  }
+
   @media (max-width: 576px) {
     min-height: 4rem;
   }

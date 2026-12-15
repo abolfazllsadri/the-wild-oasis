@@ -29,13 +29,14 @@ export default function ResetPasswordForm({ userId, onCloseModal }: Props) {
   return (
     <Form onSubmit={handleSubmit(onSubmit)} $type="modal">
       <FormRow
-        label="New password (min 8 characters)"
         error={errors.password?.message}
+        label="New password (min 8 characters)"
       >
         <Input
           type="password"
           id="password"
           autoComplete="new-password"
+          placeholder="At least 8 characters"
           disabled={isPending}
           {...register('password', {
             required: 'This field is required',
@@ -52,6 +53,7 @@ export default function ResetPasswordForm({ userId, onCloseModal }: Props) {
           type="password"
           id="passwordConfirm"
           autoComplete="new-password"
+          placeholder="Type the password again"
           disabled={isPending}
           {...register('passwordConfirm', {
             required: 'This field is required',

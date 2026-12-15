@@ -43,9 +43,10 @@ export default function LoginForm() {
     <Form method="POST" onSubmit={handleSubmit}>
       <FormRowVertical label="Email address">
         <Input
-          type="email"
           id="email"
+          type="email"
           autoComplete="username"
+          placeholder="name@example.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           disabled={isPending}
@@ -56,6 +57,7 @@ export default function LoginForm() {
         <Input
           type="password"
           id="password"
+          placeholder="Your password"
           autoComplete="current-password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}

@@ -48,6 +48,7 @@ export default function UpdateSettingsForm() {
         <Input
           type="number"
           id="min-nights"
+          placeholder="e.g. 3"
           defaultValue={minBookingLength}
           onBlur={(e) => handleUpdate(e, 'minBookingLength')}
           disabled={isUpdating || !canEdit}
@@ -58,6 +59,7 @@ export default function UpdateSettingsForm() {
         <Input
           type="number"
           id="max-nights"
+          placeholder="e.g. 90"
           defaultValue={maxBookingLength}
           onBlur={(e) => handleUpdate(e, 'maxBookingLength')}
           disabled={isUpdating || !canEdit}
@@ -68,6 +70,7 @@ export default function UpdateSettingsForm() {
         <Input
           type="number"
           id="max-guests"
+          placeholder="e.g. 8"
           defaultValue={maxGuestsPerBooking}
           onBlur={(e) => handleUpdate(e, 'maxGuestsPerBooking')}
           disabled={isUpdating || !canEdit}
@@ -78,6 +81,7 @@ export default function UpdateSettingsForm() {
         <Input
           type="number"
           id="breakfast-price"
+          placeholder="e.g. 15"
           defaultValue={breakfastPrice}
           onBlur={(e) => handleUpdate(e, 'breakfastPrice')}
           disabled={isUpdating || !canEdit}

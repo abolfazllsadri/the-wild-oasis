@@ -92,6 +92,7 @@ export function DateField({
             onChange={(date: Date | null) => field.onChange(date)}
             minDate={minDate}
             dateFormat="dd/MM/yyyy"
+            placeholderText="dd/mm/yyyy"
             autoComplete="off"
             disabled={disabled}
           />

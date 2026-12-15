@@ -54,6 +54,7 @@ export default function UpdateUserDataForm() {
           value={fullName}
           onChange={(e) => setFullName(e.target.value)}
           id="fullName"
+          placeholder="Your name"
           disabled={isUpdating}
         />
       </FormRow>

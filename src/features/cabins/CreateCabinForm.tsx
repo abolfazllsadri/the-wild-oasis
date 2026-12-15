@@ -45,9 +45,10 @@ export default function CreateCabinForm({ cabinToEdit, onCloseModal }: Props) {
     >
       <FormRow label="Cabin name" error={errors.name?.message}>
         <Input
-          type="text"
           id="name"
+          type="text"
           disabled={isSaving}
+          placeholder="e.g. 001 or Pine Lodge"
           {...register('name', { required: REQUIRED })}
         />
       </FormRow>
@@ -56,6 +57,7 @@ export default function CreateCabinForm({ cabinToEdit, onCloseModal }: Props) {
         <Input
           type="number"
           id="maxCapacity"
+          placeholder="e.g. 4"
           disabled={isSaving}
           {...register('maxCapacity', {
             valueAsNumber: true,
@@ -72,6 +74,7 @@ export default function CreateCabinForm({ cabinToEdit, onCloseModal }: Props) {
         <Input
           type="number"
           id="regularPrice"
+          placeholder="e.g. 250"
           disabled={isSaving}
           {...register('regularPrice', {
             valueAsNumber: true,
@@ -88,6 +91,7 @@ export default function CreateCabinForm({ cabinToEdit, onCloseModal }: Props) {
         <Input
           type="number"
           id="discount"
+          placeholder="0 for no discount"
           disabled={isSaving}
           {...register('discount', {
             valueAsNumber: true,
@@ -110,6 +114,7 @@ export default function CreateCabinForm({ cabinToEdit, onCloseModal }: Props) {
       >
         <Textarea
           id="description"
+          placeholder="Shown on the guest website: views, layout, what makes this cabin special"
           disabled={isSaving}
           {...register('description', { required: REQUIRED })}
         />
