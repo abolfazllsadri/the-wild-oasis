@@ -2,11 +2,11 @@ import { Controller, useForm } from 'react-hook-form';
 
 import { useSettings } from '@/features/settings/useSettings';
 import type { Booking } from '@/types';
-import { Button } from '@/ui/button';
-import Checkbox from '@/ui/Checkbox';
-import FormRow from '@/ui/FormRow';
-import { Input } from '@/ui/input';
-import { Textarea } from '@/ui/textarea';
+import Checkbox from '@/ui/form/Checkbox';
+import FormRow from '@/ui/form/FormRow';
+import { Input } from '@/ui/form/Input';
+import { Textarea } from '@/ui/form/Textarea';
+import { Button } from '@/ui/primitives/Button';
 import { formatCurrency } from '@/utils/helpers';
 import { StyledBookingForm } from './BookingForm.styles';
 import type { BookingFormValues } from './bookingForm.types';
@@ -20,7 +20,7 @@ import { getBookingQuote } from './bookingPricing';
 
 import { DateField, SelectField } from '@/features/bookings/BookingFields';
 import PriceSummary from '@/features/bookings/PriceSummary';
-import FormSkeleton from '@/ui/FormSkeleton';
+import FormSkeleton from '@/ui/form/FormSkeleton';
 import { getMaxGuests, validateStay } from './bookingRules';
 
 interface Props {

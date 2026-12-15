@@ -1,8 +1,8 @@
 import styled from 'styled-components';
 
-import Heading from '@/ui/Heading';
-import Row from '@/ui/Row';
-import { Skeleton } from '@/ui/skeleton';
+import Heading from '@/ui/primitives/Heading';
+import Row from '@/ui/primitives/Row';
+import { Skeleton } from '@/ui/primitives/Skeleton';
 import TodayItem from './TodayItem';
 import { useTodayActivity } from './useTodayActivity';
 

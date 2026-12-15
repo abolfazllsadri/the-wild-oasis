@@ -1,6 +1,6 @@
 import { useLogout } from '@/features/authentication/useLogout';
-import ButtonIcon from '@/ui/ButtonIcon';
-import SpinnerMini from '@/ui/SpinnerMini';
+import ButtonIcon from '@/ui/primitives/ButtonIcon';
+import SpinnerMini from '@/ui/primitives/SpinnerMini';
 import { HiArrowRightOnRectangle as LogoutIcon } from 'react-icons/hi2';
 
 export default function Logout() {

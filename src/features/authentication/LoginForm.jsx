@@ -3,11 +3,11 @@ import { useDemoLogin } from '@/features/authentication/useDemoLogin';
 import { useLogin } from '@/features/authentication/useLogin';
 import { useState } from 'react';
 
-import { Button } from '@/ui/button';
-import { Form } from '@/ui/form';
-import FormRowVertical from '@/ui/FormRowVertical';
-import { Input } from '@/ui/input';
-import SpinnerMini from '@/ui/SpinnerMini';
+import { Form } from '@/ui/form/Form';
+import FormRowVertical from '@/ui/form/FormRowVertical';
+import { Input } from '@/ui/form/Input';
+import { Button } from '@/ui/primitives/Button';
+import SpinnerMini from '@/ui/primitives/SpinnerMini';
 
 export default function LoginForm() {
   const [email, setEmail] = useState('');

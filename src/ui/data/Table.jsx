@@ -1,5 +1,5 @@
-import Empty from '@/ui/Empty';
-import { Skeleton } from '@/ui/skeleton';
+import Empty from '@/ui/primitives/Empty';
+import { Skeleton } from '@/ui/primitives/Skeleton';
 import { createContext, useContext } from 'react';
 import styled, { css } from 'styled-components';
 

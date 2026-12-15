@@ -10,12 +10,12 @@ import { useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
 
 import { usePermissions } from '@/features/authentication/useRole';
-import Can from '@/ui/Can';
-import ConfirmDelete from '@/ui/ConfirmDelete';
-import Menus from '@/ui/Menus';
-import Modal from '@/ui/Modal';
-import Table from '@/ui/Table';
-import Tag from '@/ui/Tag';
+import Can from '@/ui/access/Can';
+import Menus from '@/ui/data/Menus';
+import Table from '@/ui/data/Table';
+import ConfirmDelete from '@/ui/feedback/ConfirmDelete';
+import Modal from '@/ui/feedback/Modal';
+import Tag from '@/ui/primitives/Tag';
 import { formatCurrency, formatDistanceFromNow } from '@/utils/helpers';
 import CreateBookingForm from './CreateBookingForm';
 import { useDeleteBooking } from './useDeleteBooking';

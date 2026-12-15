@@ -3,8 +3,8 @@ import styled from 'styled-components';
 import { ROLES, ROLE_DESCRIPTIONS, ROLE_LABELS } from '@/config/permissions';
 import AddUser from '@/features/users/AddUser';
 import UserTable from '@/features/users/UserTable';
-import Heading from '@/ui/Heading';
-import Row from '@/ui/Row';
+import Heading from '@/ui/primitives/Heading';
+import Row from '@/ui/primitives/Row';
 
 const Roles = styled.dl`
   display: grid;

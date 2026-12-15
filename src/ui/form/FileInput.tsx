@@ -1,7 +1,7 @@
 import { forwardRef, type InputHTMLAttributes } from 'react';
 import styled from 'styled-components';
 
-import { useFieldA11y } from './formField';
+import { useFieldA11y } from '@/ui/form/formField';
 
 const StyledFileInput = styled.input`
   font-size: 1.4rem;

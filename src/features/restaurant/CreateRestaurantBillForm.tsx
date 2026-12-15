@@ -1,11 +1,11 @@
 import { Controller, useForm } from 'react-hook-form';
 
-import { Button } from '@/ui/button';
-import { Form } from '@/ui/form';
-import FormRow from '@/ui/FormRow';
-import FormSkeleton from '@/ui/FormSkeleton';
-import { Input } from '@/ui/input';
-import Select from '@/ui/Select';
+import { Form } from '@/ui/form/Form';
+import FormRow from '@/ui/form/FormRow';
+import FormSkeleton from '@/ui/form/FormSkeleton';
+import { Input } from '@/ui/form/Input';
+import Select from '@/ui/form/Select';
+import { Button } from '@/ui/primitives/Button';
 import { useCreateRestaurantBill } from './useCreateRestaurantBill';
 import { useRestaurantGuests } from './useRestaurantGuests';
 

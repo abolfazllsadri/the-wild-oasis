@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 
-import { Form } from '@/ui/form';
-import FormRow from '@/ui/FormRow';
-import FormSkeleton from '@/ui/FormSkeleton';
-import { Input } from '@/ui/input';
+import { usePermissions } from '@/features/authentication/useRole';
+import { Form } from '@/ui/form/Form';
+import FormRow from '@/ui/form/FormRow';
+import FormSkeleton from '@/ui/form/FormSkeleton';
+import { Input } from '@/ui/form/Input';
 import { useSettings } from './useSettings';
 import { useUpdateSetting } from './useUpdateSetting';
-import { usePermissions } from '@/features/authentication/useRole';
 
 export default function UpdateSettingsForm() {
   const [prevSettings, setPrevSettings] = useState({});

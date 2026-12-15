@@ -1,6 +1,6 @@
-import { Button } from '@/ui/button';
-import Can from '@/ui/Can';
-import Modal from '@/ui/Modal';
+import Can from '@/ui/access/Can';
+import Modal from '@/ui/feedback/Modal';
+import { Button } from '@/ui/primitives/Button';
 import CreateCabinForm from './CreateCabinForm';
 
 export default function AddCabin() {

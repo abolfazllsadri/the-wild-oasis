@@ -1,6 +1,6 @@
-import { Button } from '@/ui/button';
+import { Button } from '@/ui/primitives/Button';
 import styled from 'styled-components';
-import Heading from './Heading';
+import Heading from '../primitives/Heading';
 
 const StyledConfirmDelete = styled.div`
   width: 40rem;

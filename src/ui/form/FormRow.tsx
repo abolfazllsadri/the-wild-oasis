@@ -1,5 +1,5 @@
-import { Button } from '@/ui/button';
-import { FormFieldContext } from '@/ui/formField';
+import { FormFieldContext } from '@/ui/form/formField';
+import { Button } from '@/ui/primitives/Button';
 import { isValidElement } from 'react';
 import styled from 'styled-components';
 

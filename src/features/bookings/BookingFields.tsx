@@ -5,9 +5,9 @@ import 'react-datepicker/dist/react-datepicker.css';
 
 import type { BookingFormValues } from './bookingForm.types';
 
-import FormRow from '@/ui/FormRow';
-import { Input } from '@/ui/input';
-import Select from '@/ui/Select';
+import FormRow from '@/ui/form/FormRow';
+import { Input } from '@/ui/form/Input';
+import Select from '@/ui/form/Select';
 
 // Props for the reusable select component
 interface SelectFieldProps {

@@ -6,9 +6,9 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 
 import { DarkModeProvider } from '@/context/DarkModeContext';
 import GlobalStyles from '@/styles/GlobalStyles';
-import AppLayout from '@/ui/AppLayout';
-import ProtectedRoute from '@/ui/ProtectedRoute';
-import RequirePermission from '@/ui/RequirePermission';
+import ProtectedRoute from '@/ui/access/ProtectedRoute';
+import RequirePermission from '@/ui/access/RequirePermission';
+import AppLayout from '@/ui/layout/AppLayout';
 
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import Login from '@/pages/Login';

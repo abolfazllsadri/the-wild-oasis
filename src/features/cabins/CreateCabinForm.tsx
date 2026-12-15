@@ -1,12 +1,12 @@
 import { useForm } from 'react-hook-form';
 
 import type { Cabin } from '@/types';
-import { Button } from '@/ui/button';
-import FileInput from '@/ui/FileInput';
-import { Form } from '@/ui/form';
-import FormRow from '@/ui/FormRow';
-import { Input } from '@/ui/input';
-import { Textarea } from '@/ui/textarea';
+import FileInput from '@/ui/form/FileInput';
+import { Form } from '@/ui/form/Form';
+import FormRow from '@/ui/form/FormRow';
+import { Input } from '@/ui/form/Input';
+import { Textarea } from '@/ui/form/Textarea';
+import { Button } from '@/ui/primitives/Button';
 import { toCabinInput, toFormValues, type CabinFormValues } from './cabinForm';
 import { useSaveCabin } from './useSaveCabin';
 

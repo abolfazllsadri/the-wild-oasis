@@ -1,8 +1,8 @@
 import { useRole } from '@/features/authentication/useRole';
 import { useUser } from '@/features/authentication/useUser';
-import ErrorState from '@/ui/ErrorState';
-import NoAccess from '@/ui/NoAccess';
-import Spinner from '@/ui/Spinner';
+import ErrorState from '@/ui/feedback/ErrorState';
+import NoAccess from '@/ui/feedback/NoAccess';
+import Spinner from '@/ui/primitives/Spinner';
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import styled from 'styled-components';

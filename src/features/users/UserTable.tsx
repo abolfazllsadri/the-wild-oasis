@@ -1,6 +1,6 @@
-import ErrorState from '@/ui/ErrorState';
-import Menus from '@/ui/Menus';
-import Table from '@/ui/Table';
+import Menus from '@/ui/data/Menus';
+import Table from '@/ui/data/Table';
+import ErrorState from '@/ui/feedback/ErrorState';
 import UserRow from './UserRow';
 import { useUsers } from './useUsers';
 

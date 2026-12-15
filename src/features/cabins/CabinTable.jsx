@@ -1,10 +1,10 @@
 import CabinRow from '@/features/cabins/CabinRow';
 import { useCabins } from '@/features/cabins/useCabins';
 import { useQueryParams } from '@/hooks/useQueryParams';
-import Empty from '@/ui/Empty';
-import ErrorState from '@/ui/ErrorState';
-import Menus from '@/ui/Menus';
-import Table from '@/ui/Table';
+import Menus from '@/ui/data/Menus';
+import Table from '@/ui/data/Table';
+import ErrorState from '@/ui/feedback/ErrorState';
+import Empty from '@/ui/primitives/Empty';
 
 // Phone layout: photo on the left, details on the right
 const CABIN_CARD = {

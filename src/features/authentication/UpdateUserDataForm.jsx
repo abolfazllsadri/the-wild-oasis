@@ -1,10 +1,10 @@
 import { useState } from 'react';
 
-import { Button } from '@/ui/button';
-import FileInput from '@/ui/FileInput';
-import { Form } from '@/ui/form';
-import FormRow from '@/ui/FormRow';
-import { Input } from '@/ui/input';
+import FileInput from '@/ui/form/FileInput';
+import { Form } from '@/ui/form/Form';
+import FormRow from '@/ui/form/FormRow';
+import { Input } from '@/ui/form/Input';
+import { Button } from '@/ui/primitives/Button';
 import { useUpdateUser } from './useUpdateUser';
 import { useUser } from './useUser';
 
@@ -73,12 +73,14 @@ export default function UpdateUserDataForm() {
           type="reset"
           $variation="secondary"
           onClick={handleCancel}
-          disabled={isUpdating}
+          disabled={isUpdating || currentFullName === fullName}
         >
           Cancel
         </Button>
 
-        <Button disabled={isUpdating}>Update account</Button>
+        <Button disabled={isUpdating || currentFullName === fullName}>
+          Update account
+        </Button>
       </FormRow>
     </Form>
   );

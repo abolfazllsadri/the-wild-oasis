@@ -1,5 +1,5 @@
-import Row from '@/ui/Row';
-import { Skeleton } from '@/ui/skeleton';
+import Row from '@/ui/primitives/Row';
+import { Skeleton } from '@/ui/primitives/Skeleton';
 import styled from 'styled-components';
 
 const DataBox = styled(Skeleton)`

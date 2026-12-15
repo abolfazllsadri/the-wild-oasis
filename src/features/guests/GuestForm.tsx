@@ -1,11 +1,11 @@
 import { Controller, useForm } from 'react-hook-form';
 
 import type { Guest } from '@/types';
-import { Button } from '@/ui/button';
-import { Form } from '@/ui/form';
-import FormRow from '@/ui/FormRow';
-import { Input } from '@/ui/input';
-import Select from '@/ui/Select';
+import { Form } from '@/ui/form/Form';
+import FormRow from '@/ui/form/FormRow';
+import { Input } from '@/ui/form/Input';
+import Select from '@/ui/form/Select';
+import { Button } from '@/ui/primitives/Button';
 import { COUNTRY_NAMES, getFlagUrl } from '@/utils/countries';
 import { useSaveGuest } from './useSaveGuest';
 

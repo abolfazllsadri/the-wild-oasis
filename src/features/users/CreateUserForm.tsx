@@ -6,11 +6,11 @@ import {
   ROLES,
   type Role,
 } from '@/config/permissions';
-import { Button } from '@/ui/button';
-import { Form } from '@/ui/form';
-import FormRow from '@/ui/FormRow';
-import { Input } from '@/ui/input';
-import Select from '@/ui/Select';
+import { Form } from '@/ui/form/Form';
+import FormRow from '@/ui/form/FormRow';
+import { Input } from '@/ui/form/Input';
+import Select from '@/ui/form/Select';
+import { Button } from '@/ui/primitives/Button';
 import { useCreateUser } from './useUserActions';
 
 interface FormValues {

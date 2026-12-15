@@ -2,8 +2,8 @@ import styled, { keyframes } from 'styled-components';
 
 import { useMoveBack } from '@/hooks/useMoveBack';
 import { popIn } from '@/styles/animations';
-import { Button } from '@/ui/button';
-import Heading from '@/ui/Heading';
+import { Button } from '@/ui/primitives/Button';
+import Heading from '@/ui/primitives/Heading';
 import { Link } from 'react-router-dom';
 
 const float = keyframes`

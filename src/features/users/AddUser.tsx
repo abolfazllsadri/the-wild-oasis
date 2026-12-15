@@ -1,6 +1,6 @@
 import CreateUserForm from '@/features/users/CreateUserForm';
-import { Button } from '@/ui/button';
-import Modal from '@/ui/Modal';
+import Modal from '@/ui/feedback/Modal';
+import { Button } from '@/ui/primitives/Button';
 
 export default function AddUser() {
   return (

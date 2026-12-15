@@ -1,7 +1,7 @@
 import { riseIn } from '@/styles/animations';
-import Header from '@/ui/Header';
-import Sidebar from '@/ui/Sidebar';
-import { Skeleton } from '@/ui/skeleton';
+import Header from '@/ui/layout/Header';
+import Sidebar from '@/ui/layout/Sidebar';
+import { Skeleton } from '@/ui/primitives/Skeleton';
 import { Suspense } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import styled from 'styled-components';

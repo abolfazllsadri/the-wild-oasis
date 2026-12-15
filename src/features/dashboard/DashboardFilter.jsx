@@ -1,4 +1,4 @@
-import Filter from '@/ui/Filter';
+import Filter from '@/ui/data/Filter';
 
 function DashboardFilter() {
   return (

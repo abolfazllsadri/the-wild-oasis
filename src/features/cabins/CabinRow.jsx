@@ -5,11 +5,11 @@ import {
 } from 'react-icons/hi2';
 import styled from 'styled-components';
 
-import Can from '@/ui/Can';
-import ConfirmDelete from '@/ui/ConfirmDelete';
-import Menus from '@/ui/Menus';
-import Modal from '@/ui/Modal';
-import Table from '@/ui/Table';
+import Can from '@/ui/access/Can';
+import Menus from '@/ui/data/Menus';
+import Table from '@/ui/data/Table';
+import ConfirmDelete from '@/ui/feedback/ConfirmDelete';
+import Modal from '@/ui/feedback/Modal';
 import { formatCurrency } from '@/utils/helpers';
 import CreateCabinForm from './CreateCabinForm';
 import { useDeleteCabin } from './useDeleteCabin';

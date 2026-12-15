@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 
-import Flag from '@/ui/Flag';
-import Tag from '@/ui/Tag';
-import { Button } from '@/ui/button';
+import { Button } from '@/ui/primitives/Button';
+import Flag from '@/ui/primitives/Flag';
+import Tag from '@/ui/primitives/Tag';
 import CheckoutButton from './CheckoutButton';
 
 const StyledTodayItem = styled.li`

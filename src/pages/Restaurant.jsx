@@ -1,6 +1,6 @@
-import Heading from '@/ui/Heading';
-import Row from '@/ui/Row';
 import CreateRestaurantBillForm from '@/features/restaurant/CreateRestaurantBillForm';
+import Heading from '@/ui/primitives/Heading';
+import Row from '@/ui/primitives/Row';
 
 function Restaurant() {
   return (

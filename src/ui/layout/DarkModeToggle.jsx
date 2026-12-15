@@ -1,5 +1,5 @@
 import { useDarkMode } from '@/context/DarkModeContext';
-import ButtonIcon from '@/ui/ButtonIcon';
+import ButtonIcon from '@/ui/primitives/ButtonIcon';
 import {
   HiOutlineMoon as MoonIcon,
   HiOutlineSun as SunIcon,

@@ -2,8 +2,8 @@ import { HiOutlineLockClosed as LockIcon } from 'react-icons/hi2';
 import styled from 'styled-components';
 
 import { useLogout } from '@/features/authentication/useLogout';
-import { Button } from '@/ui/button';
-import Heading from '@/ui/Heading';
+import { Button } from '@/ui/primitives/Button';
+import Heading from '@/ui/primitives/Heading';
 
 const FullPage = styled.main`
   min-height: 100vh;

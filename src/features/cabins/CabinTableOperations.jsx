@@ -1,6 +1,6 @@
-import Filter from '@/ui/Filter';
-import SortBy from '@/ui/SortBy';
-import TableOperations from '@/ui/TableOperations';
+import Filter from '@/ui/data/Filter';
+import SortBy from '@/ui/data/SortBy';
+import TableOperations from '@/ui/data/TableOperations';
 
 function CabinTableOperations() {
   return (

@@ -3,9 +3,9 @@ import styled from 'styled-components';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 
 import { useDarkMode } from '@/context/DarkModeContext';
-import Empty from '@/ui/Empty';
-import Heading from '@/ui/Heading';
-import { Skeleton } from '@/ui/skeleton';
+import Empty from '@/ui/primitives/Empty';
+import Heading from '@/ui/primitives/Heading';
+import { Skeleton } from '@/ui/primitives/Skeleton';
 import {
   Cell,
   Legend,

@@ -1,9 +1,9 @@
 import { useForm } from 'react-hook-form';
 
-import { Button } from '@/ui/button';
-import { Form } from '@/ui/form';
-import FormRow from '@/ui/FormRow';
-import { Input } from '@/ui/input';
+import { Form } from '@/ui/form/Form';
+import FormRow from '@/ui/form/FormRow';
+import { Input } from '@/ui/form/Input';
+import { Button } from '@/ui/primitives/Button';
 import { useResetPassword } from './useUserActions';
 
 interface FormValues {

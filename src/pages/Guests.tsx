@@ -1,9 +1,9 @@
 import AddGuest from '@/features/guests/AddGuest';
 import GuestTable from '@/features/guests/GuestTable';
-import Heading from '@/ui/Heading';
-import Row from '@/ui/Row';
-import SearchInput from '@/ui/SearchInput';
-import TableOperations from '@/ui/TableOperations';
+import TableOperations from '@/ui/data/TableOperations';
+import SearchInput from '@/ui/form/SearchInput';
+import Heading from '@/ui/primitives/Heading';
+import Row from '@/ui/primitives/Row';
 
 export default function Guests() {
   return (

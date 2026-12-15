@@ -11,8 +11,8 @@ import {
 import styled from 'styled-components';
 
 import { useDarkMode } from '@/context/DarkModeContext';
-import Heading from '@/ui/Heading';
-import { Skeleton } from '@/ui/skeleton';
+import Heading from '@/ui/primitives/Heading';
+import { Skeleton } from '@/ui/primitives/Skeleton';
 import DashboardBox from './DashboardBox';
 
 const StyledSalesChart = styled(DashboardBox)`

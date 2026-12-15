@@ -1,4 +1,4 @@
-import { Form } from '@/ui/form';
+import { Form } from '@/ui/form/Form';
 import styled from 'styled-components';
 
 export const StyledBookingForm = styled(Form)`

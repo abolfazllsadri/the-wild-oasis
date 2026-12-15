@@ -1,7 +1,7 @@
 import { HiOutlineExclamationTriangle as WarningIcon } from 'react-icons/hi2';
 import styled from 'styled-components';
 
-import { Button } from '@/ui/button';
+import { Button } from '@/ui/primitives/Button';
 
 const Box = styled.div`
   display: flex;

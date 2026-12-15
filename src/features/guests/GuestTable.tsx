@@ -2,11 +2,11 @@ import { useEffect } from 'react';
 
 import { useQueryParams } from '@/hooks/useQueryParams';
 import { Guest } from '@/types';
-import Empty from '@/ui/Empty';
-import ErrorState from '@/ui/ErrorState';
-import Menus from '@/ui/Menus';
-import Pagination, { PaginationSkeleton } from '@/ui/Pagination';
-import Table from '@/ui/Table';
+import Menus from '@/ui/data/Menus';
+import Pagination, { PaginationSkeleton } from '@/ui/data/Pagination';
+import Table from '@/ui/data/Table';
+import ErrorState from '@/ui/feedback/ErrorState';
+import Empty from '@/ui/primitives/Empty';
 import { PAGE_SIZE } from '@/utils/constants';
 import GuestRow from './GuestRow';
 import { useGuests } from './useGuests';

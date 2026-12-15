@@ -1,5 +1,5 @@
 import { useQueryParams } from '@/hooks/useQueryParams';
-import { Skeleton } from '@/ui/skeleton';
+import { Skeleton } from '@/ui/primitives/Skeleton';
 import { PAGE_SIZE } from '@/utils/constants';
 import {
   HiChevronRight as NextIcon,

@@ -7,8 +7,8 @@ import {
 } from 'react-icons/hi2';
 import { RiRestaurant2Line as RestaurantIcon } from 'react-icons/ri';
 
-import DataItem from '@/ui/DataItem';
-import Flag from '@/ui/Flag';
+import DataItem from '@/ui/primitives/DataItem';
+import Flag from '@/ui/primitives/Flag';
 import {
   calcRestaurantTotal,
   formatCurrency,

@@ -1,5 +1,5 @@
 import { useQueryParams } from '@/hooks/useQueryParams';
-import Select from './Select';
+import Select from '../form/Select';
 
 function SortBy({ options }) {
   const { getParam, setParam } = useQueryParams();

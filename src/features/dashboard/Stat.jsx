@@ -1,4 +1,4 @@
-import { Skeleton } from '@/ui/skeleton';
+import { Skeleton } from '@/ui/primitives/Skeleton';
 import styled from 'styled-components';
 
 const StyledStat = styled.div`

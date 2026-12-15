@@ -1,6 +1,6 @@
-import { Form } from '@/ui/form';
-import FormRow from '@/ui/FormRow';
-import { Skeleton } from '@/ui/skeleton';
+import { Form } from '@/ui/form/Form';
+import FormRow from '@/ui/form/FormRow';
+import { Skeleton } from '@/ui/primitives/Skeleton';
 import styled from 'styled-components';
 
 const InputBar = styled(Skeleton)`

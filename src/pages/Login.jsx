@@ -1,8 +1,8 @@
-import LoginForm from '@/features/authentication/LoginForm';
-import Heading from '@/ui/Heading';
-import Logo from '@/ui/Logo';
-import styled from 'styled-components';
 import { IS_DEMO } from '@/config/demo';
+import LoginForm from '@/features/authentication/LoginForm';
+import Logo from '@/ui/layout/Logo';
+import Heading from '@/ui/primitives/Heading';
+import styled from 'styled-components';
 
 const LoginLayout = styled.main`
   min-height: 100vh;

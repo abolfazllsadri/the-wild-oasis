@@ -1,8 +1,8 @@
-import Heading from '@/ui/Heading';
-import Row from '@/ui/Row';
+import AddBooking from '@/features/bookings/AddBooking';
 import BookingTable from '@/features/bookings/BookingTable';
 import BookingTableOperations from '@/features/bookings/BookingTableOperations';
-import AddBooking from '@/features/bookings/AddBooking';
+import Heading from '@/ui/primitives/Heading';
+import Row from '@/ui/primitives/Row';
 
 function Bookings() {
   return (

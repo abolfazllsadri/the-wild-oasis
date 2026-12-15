@@ -1,19 +1,19 @@
 import { useEffect, useState } from 'react';
 import styled from 'styled-components';
 
-import Empty from '@/ui/Empty';
+import Empty from '@/ui/primitives/Empty';
 
 import BookingDataBox from '@/features/bookings/BookingDataBox';
 import BookingDetailSkeleton from '@/features/bookings/BookingDetailSkeleton';
 import { useBooking } from '@/features/bookings/useBooking';
 import { useSettings } from '@/features/settings/useSettings';
 import { useMoveBack } from '@/hooks/useMoveBack';
-import { Button } from '@/ui/button';
-import ButtonGroup from '@/ui/ButtonGroup';
-import ButtonText from '@/ui/ButtonText';
-import Checkbox from '@/ui/Checkbox';
-import Heading from '@/ui/Heading';
-import Row from '@/ui/Row';
+import Checkbox from '@/ui/form/Checkbox';
+import { Button } from '@/ui/primitives/Button';
+import ButtonGroup from '@/ui/primitives/ButtonGroup';
+import ButtonText from '@/ui/primitives/ButtonText';
+import Heading from '@/ui/primitives/Heading';
+import Row from '@/ui/primitives/Row';
 import { formatCurrency } from '@/utils/helpers';
 import { Navigate } from 'react-router-dom';
 import { useCheckin } from './useCheckin';

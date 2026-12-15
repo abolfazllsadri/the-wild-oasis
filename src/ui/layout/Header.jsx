@@ -1,5 +1,5 @@
 import UserAvatar from '@/features/authentication/UserAvatar';
-import HeaderMenu from '@/ui/HeaderMenu';
+import HeaderMenu from '@/ui/layout/HeaderMenu';
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 

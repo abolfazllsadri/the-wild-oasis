@@ -6,12 +6,12 @@ import styled from 'styled-components';
 
 import { ROLES, ROLE_LABELS, type Role } from '@/config/permissions';
 import type { StaffUser } from '@/services/apiUsers';
-import ConfirmDelete from '@/ui/ConfirmDelete';
-import Menus from '@/ui/Menus';
-import Modal from '@/ui/Modal';
-import Select from '@/ui/Select';
-import Table from '@/ui/Table';
-import Tag from '@/ui/Tag';
+import Menus from '@/ui/data/Menus';
+import Table from '@/ui/data/Table';
+import ConfirmDelete from '@/ui/feedback/ConfirmDelete';
+import Modal from '@/ui/feedback/Modal';
+import Select from '@/ui/form/Select';
+import Tag from '@/ui/primitives/Tag';
 import { formatDistanceFromNow } from '@/utils/helpers';
 import ResetPasswordForm from './ResetPasswordForm';
 import { useChangeRole, useRemoveUser } from './useUserActions';

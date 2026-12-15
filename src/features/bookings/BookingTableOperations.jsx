@@ -1,7 +1,7 @@
-import Filter from '@/ui/Filter';
-import SearchInput from '@/ui/SearchInput';
-import SortBy from '@/ui/SortBy';
-import TableOperations from '@/ui/TableOperations';
+import Filter from '@/ui/data/Filter';
+import SortBy from '@/ui/data/SortBy';
+import TableOperations from '@/ui/data/TableOperations';
+import SearchInput from '@/ui/form/SearchInput';
 
 export default function BookingTableOperations() {
   return (
