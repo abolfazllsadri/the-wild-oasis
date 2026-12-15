@@ -32,6 +32,7 @@ const readOnlyFetch: typeof fetch = (input, init) => {
     method !== 'HEAD' &&
     (pathname.startsWith('/rest/v1/') ||
       pathname.startsWith('/storage/v1/') ||
+      pathname.startsWith('/functions/v1/') ||
       // updateUser(): name, avatar, password
       pathname === '/auth/v1/user');
 
