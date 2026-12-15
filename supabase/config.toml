@@ -1,0 +1,6 @@
+# Only the part this repo needs. If you run `supabase init`, keep its generated
+# file and add this block to it.
+[functions.admin-users]
+# The platform checks the JWT first, and the function checks it again and
+# requires the "owner" role. Keep this on.
+verify_jwt = true

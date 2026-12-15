@@ -45,23 +45,50 @@ A modern hotel management application built with React and Supabase. The applica
 
 ### Login Page
 
-![Login Page](./screenshots/login-page.png)
+![Login Page](./docs/screenshots/login-page.png)
 
 ### Dashboard (Light Mode)
 
-![Dashboard Light Mode](./screenshots/light-mode.png)
+![Dashboard Light Mode](./docs/screenshots/light-mode.png)
 
 ### Dashboard (Dark Mode)
 
-![Dashboard Dark Mode](./screenshots/dark-mode.png)
+![Dashboard Dark Mode](./docs/screenshots/dark-mode.png)
 
 ### Cabins
 
-![Cabins](./screenshots/cabins-page.png)
+![Cabins](./docs/screenshots/cabins-page.png)
 
 ### Bookings
 
-![Bookings](./screenshots/bookings-page.png)
+![Bookings](./docs/screenshots/bookings-page.png)
+
+## 🔐 Roles and user management
+
+Three roles control what a signed-in person can do:
+
+| Role   | Can do                                                                                  |
+| ------ | --------------------------------------------------------------------------------------- |
+| owner  | Everything: users, roles, hotel settings, plus all staff actions                        |
+| staff  | Create, edit and delete bookings, cabins, guests and restaurant charges. Settings: read |
+| viewer | Read only                                                                               |
+
+A person who can sign in but has no role sees "You don't have access yet".
+
+How it is enforced (the interface only hides buttons, it is not the protection):
+
+- **Database:** the `staff_roles` table holds each user's role. Nobody can write it through the API. Row Level Security policies on every table call `current_app_role()`, which reads the role on each request, so a changed role applies at once. Storage uploads are covered the same way.
+- **Edge Function `admin-users`:** the only code that uses the `service_role` key (from the function's own environment, never in the browser or in any `VITE_` variable). It checks on the server that the caller is an owner, and it refuses to change, reset or remove the caller's own account.
+- **Demo site:** a separate Supabase project with no `staff_roles` table. In demo mode the app treats everyone as a viewer and the demo database stays `SELECT` only.
+
+Setup (once, on the real project):
+
+1. SQL editor: run `supabase/roles/00_inspect_first.sql` and read the results.
+2. Put your sign-in email in `supabase/roles/01_roles_and_policies.sql` (line marked `EDIT ME`) and run it.
+3. Deploy the function: `supabase functions deploy admin-users` (needs the Supabase CLI, `supabase login` and `supabase link`).
+4. Optional: `supabase secrets set ALLOWED_ORIGIN=https://your-admin-site.com` to accept calls only from your site.
+
+New users are created by an owner on the Users page with a temporary password that the owner shares. They can change it on the Account page.
 
 ## Getting Started
 
