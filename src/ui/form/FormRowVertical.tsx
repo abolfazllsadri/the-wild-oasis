@@ -21,7 +21,18 @@ const Error = styled.span`
   color: var(--color-red-text);
 `;
 
-export default function FormRowVertical({ label, error, children }) {
+interface FormRowVerticalProps {
+  label?: string;
+  error?: string;
+  /** A single field; its `id` links the label and the error message */
+  children: React.ReactElement<{ id?: string }>;
+}
+
+export default function FormRowVertical({
+  label,
+  error,
+  children,
+}: FormRowVerticalProps) {
   const id = children.props.id;
   const errorId = id ? `${id}-error` : undefined;
 

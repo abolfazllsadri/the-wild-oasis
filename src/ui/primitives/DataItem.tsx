@@ -27,7 +27,13 @@ const Label = styled.span`
   }
 `;
 
-function DataItem({ icon, label, children }) {
+interface DataItemProps {
+  icon: React.ReactNode;
+  label: string;
+  children?: React.ReactNode;
+}
+
+export default function DataItem({ icon, label, children }: DataItemProps) {
   return (
     <StyledDataItem>
       <Label>
@@ -38,5 +44,3 @@ function DataItem({ icon, label, children }) {
     </StyledDataItem>
   );
 }
-
-export default DataItem;

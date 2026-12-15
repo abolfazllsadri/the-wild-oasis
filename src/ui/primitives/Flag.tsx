@@ -20,11 +20,17 @@ const NoFlag = styled.span`
   background-color: var(--color-grey-200);
 `;
 
-export default function Flag({ src }) {
+interface FlagProps {
+  src?: string | null;
+}
+
+export default function Flag({ src }: FlagProps) {
   // Not a default parameter: the database sends null, not undefined
   if (!src) return <NoFlag aria-hidden="true" />;
 
-  const countryCode = src.split('/').pop().replace('.svg', '').toUpperCase();
+  const countryCode = (src.split('/').pop() ?? '')
+    .replace('.svg', '')
+    .toUpperCase();
   const country = getName(countryCode, 'en') || 'Unknown';
 
   return <StyledFlag src={src} alt={`Flag of ${country}`} />;

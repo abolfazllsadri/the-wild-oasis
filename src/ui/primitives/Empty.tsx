@@ -21,7 +21,7 @@ const StyledEmpty = styled.div`
   }
 `;
 
-export default function Empty({ resourceName }) {
+export default function Empty({ resourceName = 'data' }) {
   return (
     <StyledEmpty>
       <InboxIcon aria-hidden="true" />
