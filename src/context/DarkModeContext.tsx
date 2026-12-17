@@ -1,10 +1,16 @@
-import { createContext, useContext, useEffect } from 'react';
 import { useLocalStorageState } from '@/hooks/useLocalStorageState';
+import { createContext, useContext, useEffect, type ReactNode } from 'react';
 
-const DarkModeContext = createContext();
+interface DarkModeContextValue {
+  isDarkMode: boolean;
+  toggleDarkMode: () => void;
+  setDarkMode: (value: boolean) => void;
+}
 
-function DarkModeProvider({ children }) {
-  const [isDarkMode, setIsDarkMode] = useLocalStorageState(
+const DarkModeContext = createContext<DarkModeContextValue | null>(null);
+
+function DarkModeProvider({ children }: { children: ReactNode }) {
+  const [isDarkMode, setIsDarkMode] = useLocalStorageState<boolean>(
     window.matchMedia('(prefers-color-scheme: dark)').matches,
     'isDarkMode',
   );
@@ -13,7 +19,7 @@ function DarkModeProvider({ children }) {
     setIsDarkMode((isDark) => !isDark);
   }
 
-  function setDarkMode(value) {
+  function setDarkMode(value: boolean) {
     setIsDarkMode(value);
   }
 
