@@ -8,13 +8,14 @@ export function useLogin() {
   const navigate = useNavigate();
 
   const { mutate: login, isPending } = useMutation({
-    mutationFn: ({ email, password }) => loginApi({ email, password }),
+    mutationFn: ({ email, password }: { email: string; password: string }) =>
+      loginApi({ email, password }),
     onSuccess: (user) => {
       queryClient.setQueryData(['user'], user.user);
       navigate('/dashboard', { replace: true });
       toast.success('Your login was successfully');
     },
-    onError: (error) => {
+    onError: (error: Error) => {
       console.log(error.message);
       toast.error('Provided email or password are incorrect');
     },

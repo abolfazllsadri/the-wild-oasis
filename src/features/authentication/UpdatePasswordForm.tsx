@@ -6,15 +6,20 @@ import FormRow from '@/ui/form/FormRow';
 import { Input } from '@/ui/form/Input';
 import { Button } from '@/ui/primitives/Button';
 
+interface FormValues {
+  password: string;
+  passwordConfirm: string;
+}
+
 export default function UpdatePasswordForm() {
   const { register, handleSubmit, formState, getValues, reset, watch } =
-    useForm();
+    useForm<FormValues>();
   const { errors } = formState;
   const { password = '', passwordConfirm = '' } = watch();
 
   const { updateUser, isUpdating } = useUpdateUser();
 
-  function onSubmit({ password }) {
+  function onSubmit({ password }: FormValues) {
     updateUser({ password }, { onSuccess: () => reset() });
   }
 

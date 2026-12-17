@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type SubmitEvent } from 'react';
 
 import FileInput from '@/ui/form/FileInput';
 import { Form } from '@/ui/form/Form';
@@ -9,20 +9,22 @@ import { useUpdateUser } from './useUpdateUser';
 import { useUser } from './useUser';
 
 export default function UpdateUserDataForm() {
-  const {
-    user: { email, user_metadata },
-  } = useUser();
+  const { user } = useUser();
+  const email = user?.email ?? '';
+  const user_metadata = user?.user_metadata;
 
   // Accounts made by hand in the Supabase dashboard have no name yet
   const currentFullName = user_metadata?.fullName ?? '';
 
   const { updateUser, isUpdating } = useUpdateUser();
 
+  const [avatar, setAvatar] = useState<File | null>(null);
   const [fullName, setFullName] = useState(currentFullName);
-  const [avatar, setAvatar] = useState(null);
 
-  function handleSubmit(e) {
+  function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
+
+    const form = e.currentTarget;
 
     if (!fullName || currentFullName === fullName) return;
 
@@ -31,7 +33,7 @@ export default function UpdateUserDataForm() {
       {
         onSuccess: () => {
           setAvatar(null);
-          e.target.reset();
+          form.reset();
         },
       },
     );
@@ -63,7 +65,7 @@ export default function UpdateUserDataForm() {
         <FileInput
           id="avatar"
           accept="image/*"
-          onChange={(e) => setAvatar(e.target.files[0])}
+          onChange={(e) => setAvatar(e.target.files?.[0] ?? null)}
           disabled={isUpdating}
         />
       </FormRow>

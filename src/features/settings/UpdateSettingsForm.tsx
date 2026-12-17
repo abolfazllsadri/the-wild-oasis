@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type FocusEvent } from 'react';
 
 import { usePermissions } from '@/features/authentication/useRole';
+import type { Settings } from '@/types';
 import { Form } from '@/ui/form/Form';
 import FormRow from '@/ui/form/FormRow';
 import FormSkeleton from '@/ui/form/FormSkeleton';
@@ -8,8 +9,16 @@ import { Input } from '@/ui/form/Input';
 import { useSettings } from './useSettings';
 import { useUpdateSetting } from './useUpdateSetting';
 
+type SettingField =
+  | 'minBookingLength'
+  | 'maxBookingLength'
+  | 'maxGuestsPerBooking'
+  | 'breakfastPrice';
+
 export default function UpdateSettingsForm() {
-  const [prevSettings, setPrevSettings] = useState({});
+  // Last saved values, to skip requests when nothing changed
+  const [prevSettings, setPrevSettings] = useState<Partial<Settings>>({});
+
   const { isLoading, settings } = useSettings();
   const {
     minBookingLength,
@@ -24,9 +33,9 @@ export default function UpdateSettingsForm() {
   // Only owners may change hotel settings; everyone else sees the values
   const canEdit = can('manageSettings');
 
-  useEffect(() => setPrevSettings(settings), [settings]);
+  useEffect(() => setPrevSettings(settings ?? {}), [settings]);
 
-  function handleUpdate(e, field) {
+  function handleUpdate(e: FocusEvent<HTMLInputElement>, field: SettingField) {
     const value = +e.target.value;
     if (!value) return;
 
@@ -34,7 +43,7 @@ export default function UpdateSettingsForm() {
 
     if (value !== prevValue) {
       updateSetting({ [field]: value });
-      setPrevSettings((settings) => ({ ...settings, [field]: value }));
+      setPrevSettings((previous) => ({ ...previous, [field]: value }));
     }
   }
 
@@ -49,7 +58,7 @@ export default function UpdateSettingsForm() {
           type="number"
           id="min-nights"
           placeholder="e.g. 3"
-          defaultValue={minBookingLength}
+          defaultValue={minBookingLength ?? ''}
           onBlur={(e) => handleUpdate(e, 'minBookingLength')}
           disabled={isUpdating || !canEdit}
         />
@@ -60,7 +69,7 @@ export default function UpdateSettingsForm() {
           type="number"
           id="max-nights"
           placeholder="e.g. 90"
-          defaultValue={maxBookingLength}
+          defaultValue={maxBookingLength ?? ''}
           onBlur={(e) => handleUpdate(e, 'maxBookingLength')}
           disabled={isUpdating || !canEdit}
         />
@@ -71,7 +80,7 @@ export default function UpdateSettingsForm() {
           type="number"
           id="max-guests"
           placeholder="e.g. 8"
-          defaultValue={maxGuestsPerBooking}
+          defaultValue={maxGuestsPerBooking ?? ''}
           onBlur={(e) => handleUpdate(e, 'maxGuestsPerBooking')}
           disabled={isUpdating || !canEdit}
         />
@@ -82,7 +91,7 @@ export default function UpdateSettingsForm() {
           type="number"
           id="breakfast-price"
           placeholder="e.g. 15"
-          defaultValue={breakfastPrice}
+          defaultValue={breakfastPrice ?? ''}
           onBlur={(e) => handleUpdate(e, 'breakfastPrice')}
           disabled={isUpdating || !canEdit}
         />

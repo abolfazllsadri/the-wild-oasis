@@ -37,6 +37,9 @@ const Avatar = styled.img`
 
 export default function UserAvatar() {
   const { user } = useUser();
+
+  if (!user) return null;
+
   const { fullName, avatar } = user.user_metadata ?? {};
   const displayName = fullName || user.email;
 

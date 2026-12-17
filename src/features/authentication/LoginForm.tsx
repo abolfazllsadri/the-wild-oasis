@@ -1,7 +1,7 @@
 import { IS_DEMO } from '@/config/demo';
 import { useDemoLogin } from '@/features/authentication/useDemoLogin';
 import { useLogin } from '@/features/authentication/useLogin';
-import { useState } from 'react';
+import { useState, type SubmitEvent } from 'react';
 
 import { Form } from '@/ui/form/Form';
 import FormRowVertical from '@/ui/form/FormRowVertical';
@@ -16,7 +16,7 @@ export default function LoginForm() {
   const { login, isPending } = useLogin();
   const { startDemo, isPending: isStartingDemo } = useDemoLogin();
 
-  function handleSubmit(e) {
+  function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!email || !password) return;
 

@@ -11,7 +11,7 @@ export function useUpdateUser() {
       toast.success('User account successfully updated');
       queryClient.setQueryData(['user'], user);
     },
-    onError: (error) => toast.error(error.message),
+    onError: (error: Error) => toast.error(error.message),
   });
 
   return { updateUser, isUpdating };

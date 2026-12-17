@@ -8,10 +8,10 @@ export default function Logout() {
 
   return (
     <ButtonIcon
-      onClick={logout}
-      disabled={isPending}
       title="Log out"
       aria-label="Log out"
+      disabled={isPending}
+      onClick={() => logout()}
     >
       {!isPending ? <LogoutIcon /> : <SpinnerMini />}
     </ButtonIcon>

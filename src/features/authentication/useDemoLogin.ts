@@ -13,7 +13,7 @@ export function useDemoLogin() {
       queryClient.setQueryData(['user'], user);
       navigate('/dashboard', { replace: true });
     },
-    onError: (error) => {
+    onError: (error: Error) => {
       console.error(error.message);
       toast.error('The demo could not be started. Please try again.');
     },
