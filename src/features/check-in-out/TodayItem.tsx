@@ -1,10 +1,45 @@
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 
+import type { getStaysTodayActivity } from '@/services/apiBookings';
 import { Button } from '@/ui/primitives/Button';
 import Flag from '@/ui/primitives/Flag';
 import Tag from '@/ui/primitives/Tag';
 import CheckoutButton from './CheckoutButton';
+
+type Activity = Awaited<ReturnType<typeof getStaysTodayActivity>>[number];
+
+interface Props {
+  activity: Activity;
+}
+
+export default function TodayItem({ activity }: Props) {
+  const { id, status, guests, numNights } = activity;
+
+  return (
+    <StyledTodayItem>
+      {status === 'unconfirmed' && <Tag $type="green">Arriving</Tag>}
+      {status === 'checked-in' && <Tag $type="blue">Departing</Tag>}
+
+      <Flag src={guests?.countryFlag} />
+      <Guest>{guests?.fullName ?? 'Unknown guest'}</Guest>
+      <Nights>{numNights} nights</Nights>
+
+      {status === 'unconfirmed' && (
+        <Button
+          $size="small"
+          $variation="primary"
+          as={Link}
+          to={`/checkin/${id}`}
+        >
+          Check in
+        </Button>
+      )}
+
+      {status === 'checked-in' && <CheckoutButton bookingId={id} />}
+    </StyledTodayItem>
+  );
+}
 
 const StyledTodayItem = styled.li`
   display: grid;
@@ -48,31 +83,3 @@ const Nights = styled.div`
     color: var(--color-grey-500);
   }
 `;
-
-export default function TodayItem({ activity }) {
-  const { id, status, guests, numNights } = activity;
-
-  return (
-    <StyledTodayItem>
-      {status === 'unconfirmed' && <Tag $type="green">Arriving</Tag>}
-      {status === 'checked-in' && <Tag $type="blue">Departing</Tag>}
-
-      <Flag src={guests.countryFlag} />
-      <Guest>{guests.fullName}</Guest>
-      <Nights>{numNights} nights</Nights>
-
-      {status === 'unconfirmed' && (
-        <Button
-          $size="small"
-          $variation="primary"
-          as={Link}
-          to={`/checkin/${id}`}
-        >
-          Check in
-        </Button>
-      )}
-
-      {status === 'checked-in' && <CheckoutButton bookingId={id} />}
-    </StyledTodayItem>
-  );
-}

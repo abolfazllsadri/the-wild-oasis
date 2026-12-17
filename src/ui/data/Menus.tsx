@@ -13,10 +13,13 @@ interface Position {
   bottom?: string;
 }
 
+/** Row ids are numbers (database ids) or strings */
+type MenuId = string | number;
+
 interface MenusContextValue {
-  openId: string;
+  openId: MenuId;
   close: () => void;
-  open: (id: string) => void;
+  open: (id: MenuId) => void;
   position: Position | null;
   setPosition: (position: Position) => void;
 }
@@ -30,7 +33,7 @@ function useMenus() {
 }
 
 export default function Menus({ children }: { children: React.ReactNode }) {
-  const [openId, setOpenId] = useState('');
+  const [openId, setOpenId] = useState<MenuId>('');
   const [position, setPosition] = useState<Position | null>(null);
 
   const close = () => setOpenId('');
@@ -45,7 +48,7 @@ export default function Menus({ children }: { children: React.ReactNode }) {
   );
 }
 
-function Toggle({ id }: { id: string }) {
+function Toggle({ id }: { id: MenuId }) {
   const { openId, close, open, setPosition } = useMenus();
 
   function handleClick(e: React.MouseEvent<HTMLButtonElement>) {
@@ -75,7 +78,7 @@ function Toggle({ id }: { id: string }) {
   );
 }
 
-function List({ id, children }: { id: string; children: React.ReactNode }) {
+function List({ id, children }: { id: MenuId; children: React.ReactNode }) {
   const { openId, position, close } = useMenus();
   const ref = useClose<HTMLUListElement>(close, false);
 

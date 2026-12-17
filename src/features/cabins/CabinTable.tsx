@@ -5,9 +5,11 @@ import Menus from '@/ui/data/Menus';
 import Table from '@/ui/data/Table';
 import ErrorState from '@/ui/feedback/ErrorState';
 import Empty from '@/ui/primitives/Empty';
+import type { MobileLayout } from '@/ui/data/Table';
+import type { Cabin } from '@/types';
 
 // Phone layout: photo on the left, details on the right
-const CABIN_CARD = {
+const CABIN_CARD: MobileLayout = {
   columns: '9.6rem minmax(0, 1fr) auto',
   slots: ['photo', 'name', 'capacity', 'price', 'discount', 'menu'],
   areas: ['photo name menu', 'photo capacity capacity', 'photo price discount'],
@@ -26,12 +28,12 @@ export default function CabinTable() {
   // 1) FILTER
   const filterValue = getParam('discount') || 'all';
 
-  let filteredCabins;
-  if (filterValue === 'all') filteredCabins = allCabins;
+  let filteredCabins = allCabins;
+
   if (filterValue === 'no-discount')
-    filteredCabins = allCabins.filter((cabin) => cabin.discount === 0);
+    filteredCabins = allCabins.filter((cabin) => !cabin.discount);
   if (filterValue === 'with-discount')
-    filteredCabins = allCabins.filter((cabin) => cabin.discount > 0);
+    filteredCabins = allCabins.filter((cabin) => (cabin.discount ?? 0) > 0);
 
   // 2) SORT
   const sortBy = getParam('sortBy') || 'name-asc';
@@ -40,9 +42,11 @@ export default function CabinTable() {
   const modifier = direction === 'asc' ? 1 : -1;
   const sortedCabins = [...filteredCabins].sort(
     (a, b) =>
-      String(a[field]).localeCompare(String(b[field]), undefined, {
-        numeric: true,
-      }) * modifier,
+      String(a[field as keyof Cabin]).localeCompare(
+        String(b[field as keyof Cabin]),
+        undefined,
+        { numeric: true },
+      ) * modifier,
   );
 
   return (

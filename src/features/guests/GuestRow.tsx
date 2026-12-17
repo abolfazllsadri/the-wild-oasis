@@ -1,6 +1,7 @@
 import { HiTrash as DeleteIcon, HiPencil as EditIcon } from 'react-icons/hi2';
 import styled from 'styled-components';
 
+import type { Guest } from '@/types';
 import Can from '@/ui/access/Can';
 import Menus from '@/ui/data/Menus';
 import Table from '@/ui/data/Table';
@@ -10,38 +11,11 @@ import Flag from '@/ui/primitives/Flag';
 import GuestForm from './GuestForm';
 import { useDeleteGuest } from './useDeleteGuest';
 
-const Name = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 1.2rem;
-  min-width: 0;
-  font-weight: 500;
+interface Props {
+  guest: Guest;
+}
 
-  & span {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-`;
-
-const Muted = styled.div`
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--color-grey-500);
-`;
-
-/** Names a value on the phone card layout; the desktop table has headers. */
-const MobileLabel = styled.span`
-  display: none;
-  color: var(--color-grey-500);
-
-  @media (max-width: 768px) {
-    display: inline;
-  }
-`;
-
-export default function GuestRow({ guest }) {
+export default function GuestRow({ guest }: Props) {
   const { id, fullName, email, nationalID, nationality, countryFlag } = guest;
   const { deleteGuest, isDeleting } = useDeleteGuest();
 
@@ -92,3 +66,34 @@ export default function GuestRow({ guest }) {
     </Table.Row>
   );
 }
+
+const Name = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  min-width: 0;
+  font-weight: 500;
+
+  & span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+`;
+
+const Muted = styled.div`
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-grey-500);
+`;
+
+/** Names a value on the phone card layout; the desktop table has headers. */
+const MobileLabel = styled.span`
+  display: none;
+  color: var(--color-grey-500);
+
+  @media (max-width: 768px) {
+    display: inline;
+  }
+`;

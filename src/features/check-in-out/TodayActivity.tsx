@@ -6,6 +6,36 @@ import { Skeleton } from '@/ui/primitives/Skeleton';
 import TodayItem from './TodayItem';
 import { useTodayActivity } from './useTodayActivity';
 
+export default function TodayActivity() {
+  const { activities, isLoading } = useTodayActivity();
+
+  return (
+    <StyledToday>
+      <Row $type="horizontal">
+        <Heading as="h2">Today</Heading>
+      </Row>
+
+      {!isLoading ? (
+        activities && activities.length > 0 ? (
+          <TodayList>
+            {activities.map((activity) => (
+              <TodayItem activity={activity} key={activity.id} />
+            ))}
+          </TodayList>
+        ) : (
+          <NoActivity>No activity today...</NoActivity>
+        )
+      ) : (
+        <SkeletonList aria-busy="true" aria-label="Loading">
+          {[0, 1, 2].map((i) => (
+            <SkeletonItem key={i} $h="4.4rem" />
+          ))}
+        </SkeletonList>
+      )}
+    </StyledToday>
+  );
+}
+
 const StyledToday = styled.div`
   /* Box */
   background-color: var(--color-grey-0);
@@ -65,33 +95,3 @@ const SkeletonItem = styled(Skeleton)`
     height: 6.2rem;
   }
 `;
-
-export default function TodayActivity() {
-  const { activities, isLoading } = useTodayActivity();
-
-  return (
-    <StyledToday>
-      <Row $type="horizontal">
-        <Heading as="h2">Today</Heading>
-      </Row>
-
-      {!isLoading ? (
-        activities?.length > 0 ? (
-          <TodayList>
-            {activities.map((activity) => (
-              <TodayItem activity={activity} key={activity.id} />
-            ))}
-          </TodayList>
-        ) : (
-          <NoActivity>No activity today...</NoActivity>
-        )
-      ) : (
-        <SkeletonList aria-busy="true" aria-label="Loading">
-          {[0, 1, 2].map((i) => (
-            <SkeletonItem key={i} $h="4.4rem" />
-          ))}
-        </SkeletonList>
-      )}
-    </StyledToday>
-  );
-}

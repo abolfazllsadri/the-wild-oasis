@@ -13,7 +13,7 @@ export function useDeleteCabin() {
         queryKey: ['cabins'],
       });
     },
-    onError: (error) => toast.error(error.message),
+    onError: (error: Error) => toast.error(error.message),
   });
 
   return { isDeleting, deleteCabin };

@@ -5,6 +5,7 @@ import {
 } from 'react-icons/hi2';
 import styled from 'styled-components';
 
+import type { Cabin as CabinRecord } from '@/types';
 import Can from '@/ui/access/Can';
 import Menus from '@/ui/data/Menus';
 import Table from '@/ui/data/Table';
@@ -59,7 +60,11 @@ const MobileLabel = styled.span`
   }
 `;
 
-export default function CabinRow({ cabin }) {
+interface Props {
+  cabin: CabinRecord;
+}
+
+export default function CabinRow({ cabin }: Props) {
   const { isDeleting, deleteCabin } = useDeleteCabin();
   const { isSaving: isCreating, saveCabin } = useSaveCabin();
 
@@ -88,9 +93,12 @@ export default function CabinRow({ cabin }) {
 
   return (
     <Table.Row>
-      <Img src={image} alt={`Cabin ${name} image`} />
+      <Img src={image ?? undefined} alt={`Cabin ${name} image`} />
+
       <Cabin>{name}</Cabin>
+
       <div>Fits up to {maxCapacity} guests</div>
+
       <Price>{formatCurrency(regularPrice)}</Price>
       {discount ? (
         <Discount>
