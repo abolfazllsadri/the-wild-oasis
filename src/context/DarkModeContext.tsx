@@ -7,7 +7,9 @@ interface DarkModeContextValue {
   setDarkMode: (value: boolean) => void;
 }
 
-const DarkModeContext = createContext<DarkModeContextValue | null>(null);
+const DarkModeContext = createContext<DarkModeContextValue | undefined>(
+  undefined,
+);
 
 function DarkModeProvider({ children }: { children: ReactNode }) {
   const [isDarkMode, setIsDarkMode] = useLocalStorageState<boolean>(
