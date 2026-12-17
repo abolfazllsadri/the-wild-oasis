@@ -1,5 +1,5 @@
 import type { Role } from '@/config/permissions';
-import supabase from './supabase';
+import supabase from '@/services/supabase';
 
 /**
  * The signed-in user's role, or null if they have none yet.

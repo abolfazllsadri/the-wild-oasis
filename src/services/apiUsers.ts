@@ -1,7 +1,7 @@
 import { FunctionsHttpError } from '@supabase/supabase-js';
 
 import type { Role } from '@/config/permissions';
-import supabase from './supabase';
+import supabase from '@/services/supabase';
 
 export interface StaffUser {
   id: string;

@@ -1,7 +1,7 @@
 import type { BookingInsert, BookingStatus, BookingUpdate } from '@/types';
 import { PAGE_SIZE } from '@/utils/constants';
 import { getToday } from '@/utils/helpers';
-import supabase from './supabase';
+import supabase from '@/services/supabase';
 
 interface GetBookingsOptions {
   filter?: { field: 'status'; value: BookingStatus } | null;
