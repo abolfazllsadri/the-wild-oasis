@@ -1,5 +1,4 @@
-import { format, formatDistance, parseISO } from 'date-fns';
-import { differenceInDays } from 'date-fns/esm';
+import { differenceInDays, format, formatDistance, parseISO } from 'date-fns';
 
 /** This function work for both Date objects and strings (which come from Supabase) */
 export const subtractDates = (
