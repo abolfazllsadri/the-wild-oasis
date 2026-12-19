@@ -1,6 +1,6 @@
 import Menus from '@/ui/data/Menus';
 import Pagination, { PaginationSkeleton } from '@/ui/data/Pagination';
-import Table from '@/ui/data/Table';
+import Table, { MobileLayout } from '@/ui/data/Table';
 import ErrorState from '@/ui/feedback/ErrorState';
 import Empty from '@/ui/primitives/Empty';
 import { PAGE_SIZE } from '@/utils/constants';
@@ -8,7 +8,7 @@ import BookingRow from './BookingRow';
 import { useBookings } from './useBookings';
 
 // Phone layout: one card per booking
-const BOOKING_CARD = {
+const BOOKING_CARD: MobileLayout = {
   columns: 'auto minmax(0, 1fr) auto',
   slots: ['cabin', 'guest', 'dates', 'tag', 'amount', 'menu'],
   areas: ['cabin guest menu', 'dates dates dates', 'tag tag amount'],

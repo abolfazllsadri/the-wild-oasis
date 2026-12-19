@@ -1,4 +1,4 @@
-import { format, isToday } from 'date-fns';
+import { isToday } from 'date-fns';
 import {
   HiArrowDownOnSquare as CheckInIcon,
   HiArrowUpOnSquare as CheckOutIcon,
@@ -16,8 +16,14 @@ import Table from '@/ui/data/Table';
 import ConfirmDelete from '@/ui/feedback/ConfirmDelete';
 import Modal from '@/ui/feedback/Modal';
 import Tag from '@/ui/primitives/Tag';
-import { formatCurrency, formatDistanceFromNow } from '@/utils/helpers';
+import {
+  formatCurrency,
+  formatDate,
+  formatDistanceFromNow,
+} from '@/utils/helpers';
 import CreateBookingForm from './CreateBookingForm';
+import { asStatus, STATUS_TAG } from './bookingUtils';
+import type { BookingListItem } from './bookings.types';
 import { useDeleteBooking } from './useDeleteBooking';
 
 const Cabin = styled.div`
@@ -47,7 +53,11 @@ const Amount = styled.div`
   font-weight: 500;
 `;
 
-export default function BookingRow({ booking }) {
+interface Props {
+  booking: BookingListItem;
+}
+
+export default function BookingRow({ booking }: Props) {
   const navigate = useNavigate();
   const { deleteBooking, isDeleting } = useDeleteBooking();
   const { can } = usePermissions();
@@ -58,16 +68,14 @@ export default function BookingRow({ booking }) {
     endDate,
     numNights,
     totalPrice,
-    status,
-    guests: { fullName: guestName, email },
-    cabins: { name: cabinName },
-  } = booking || {};
+    guests,
+    cabins,
+  } = booking;
 
-  const statusToTagName = {
-    unconfirmed: 'blue',
-    'checked-in': 'green',
-    'checked-out': 'silver',
-  };
+  const status = asStatus(booking.status);
+  const guestName = guests?.fullName;
+  const email = guests?.email;
+  const cabinName = cabins?.name;
 
   return (
     <Table.Row>
@@ -80,19 +88,19 @@ export default function BookingRow({ booking }) {
 
       <Stacked>
         <span>
-          {isToday(new Date(startDate))
+          {startDate && isToday(new Date(startDate))
             ? 'Today'
             : formatDistanceFromNow(startDate)}{' '}
           &rarr; {numNights} night stay
         </span>
 
         <span>
-          {format(new Date(startDate), 'MMM dd yyyy')} &mdash;{' '}
-          {format(new Date(endDate), 'MMM dd yyyy')}
+          {formatDate(startDate, 'MMM dd yyyy')} &mdash;{' '}
+          {formatDate(endDate, 'MMM dd yyyy')}
         </span>
       </Stacked>
 
-      <Tag $type={statusToTagName[status]}>{status.replace('-', ' ')}</Tag>
+      <Tag $type={STATUS_TAG[status]}>{status.replace('-', ' ')}</Tag>
 
       <Amount>{formatCurrency(totalPrice)}</Amount>
 

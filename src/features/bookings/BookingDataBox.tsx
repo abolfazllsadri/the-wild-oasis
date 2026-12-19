@@ -1,4 +1,5 @@
-import { format, isToday } from 'date-fns';
+import type { RestaurantBill } from '@/types';
+import { isToday } from 'date-fns';
 import {
   HiOutlineHomeModern as CabinIcon,
   HiOutlineCheckCircle as CheckIcon,
@@ -6,17 +7,30 @@ import {
   HiOutlineChatBubbleBottomCenterText as ObservationsIcon,
 } from 'react-icons/hi2';
 import { RiRestaurant2Line as RestaurantIcon } from 'react-icons/ri';
+import type { BookingDetailData } from './bookings.types';
 
 import DataItem from '@/ui/primitives/DataItem';
 import Flag from '@/ui/primitives/Flag';
 import {
   calcRestaurantTotal,
   formatCurrency,
+  formatDate,
   formatDistanceFromNow,
 } from '@/utils/helpers';
 import styled from 'styled-components';
 
-export default function BookingDataBox({ booking, bills = [], onDeleteBill }) {
+interface Props {
+  booking: BookingDetailData;
+  bills?: RestaurantBill[];
+  /** Pass it to show a remove button next to each restaurant bill */
+  onDeleteBill?: (billId: number) => void;
+}
+
+export default function BookingDataBox({
+  booking,
+  bills = [],
+  onDeleteBill,
+}: Props) {
   const {
     created_at,
     startDate,
@@ -30,17 +44,22 @@ export default function BookingDataBox({ booking, bills = [], onDeleteBill }) {
     observations,
     isPaid,
     status,
-    guests: { fullName: guestName, email, countryFlag, nationalID },
-    cabins: { name: cabinName },
+    guests,
+    cabins,
   } = booking;
+
+  const { fullName: guestName, email, countryFlag, nationalID } = guests ?? {};
+
+  const cabinName = cabins?.name;
 
   const restaurantTotal = calcRestaurantTotal(bills);
 
-  const total = totalPrice + restaurantTotal;
+  const total = (totalPrice ?? 0) + restaurantTotal;
 
   // isPaid covers the stay only; restaurant charges are settled at check-out
   const hasOpenCharges = restaurantTotal > 0 && status !== 'checked-out';
-  const isSettled = isPaid && !hasOpenCharges;
+
+  const isSettled = Boolean(isPaid) && !hasOpenCharges;
 
   const breakdown = [
     `${formatCurrency(cabinPrice)} cabin`,
@@ -67,11 +86,11 @@ export default function BookingDataBox({ booking, bills = [], onDeleteBill }) {
         </div>
 
         <p>
-          {format(new Date(startDate), 'EEE, MMM dd yyyy')} (
-          {isToday(new Date(startDate))
+          {formatDate(startDate, 'EEE, MMM dd yyyy')} (
+          {startDate && isToday(new Date(startDate))
             ? 'Today'
             : formatDistanceFromNow(startDate)}
-          ) &mdash; {format(new Date(endDate), 'EEE, MMM dd yyyy')}
+          ) &mdash; {formatDate(endDate, 'EEE, MMM dd yyyy')}
         </p>
       </Header>
 
@@ -80,7 +99,8 @@ export default function BookingDataBox({ booking, bills = [], onDeleteBill }) {
           {countryFlag && <Flag src={countryFlag} />}
 
           <p>
-            {guestName} {numGuests > 1 ? `+ ${numGuests - 1} guests` : ''}
+            {guestName}{' '}
+            {numGuests && numGuests > 1 ? `+ ${numGuests - 1} guests` : ''}
           </p>
 
           <span>&bull;</span>
@@ -106,15 +126,15 @@ export default function BookingDataBox({ booking, bills = [], onDeleteBill }) {
               <span>Restaurant charges</span>
             </RestaurantLabel>
 
-            {bills?.map((bill) => (
+            {bills.map((bill) => (
               <RestaurantItem key={bill.id}>
                 <span>
                   {formatCurrency(bill.amount)}
                   {onDeleteBill && (
                     <RemoveButton
                       type="button"
-                      onClick={() => onDeleteBill(bill.id)}
                       aria-label={`Remove ${bill.item}`}
+                      onClick={() => onDeleteBill(bill.id)}
                     >
                       &times;
                     </RemoveButton>
@@ -140,7 +160,7 @@ export default function BookingDataBox({ booking, bills = [], onDeleteBill }) {
       </Section>
 
       <Footer>
-        <p>Booked {format(new Date(created_at), 'EEE, MMM dd yyyy, p')}</p>
+        <p>Booked {formatDate(created_at, 'EEE, MMM dd yyyy')}</p>
       </Footer>
     </StyledBookingDataBox>
   );
@@ -236,7 +256,7 @@ const Guest = styled.div`
   }
 `;
 
-const Price = styled.div`
+const Price = styled.div<{ $isPaid: boolean }>`
   display: flex;
   align-items: center;
   justify-content: space-between;

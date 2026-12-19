@@ -14,7 +14,7 @@ export function useDeleteBooking() {
         queryKey: ['bookings'],
       });
     },
-    onError: (error) => toast.error(error.message),
+    onError: (error: Error) => toast.error(error.message),
   });
 
   return { isDeleting, deleteBooking };

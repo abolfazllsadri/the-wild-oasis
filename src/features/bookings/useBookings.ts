@@ -1,5 +1,6 @@
 import { useQueryParams } from '@/hooks/useQueryParams';
 import { getBookings } from '@/services/apiBookings';
+import type { BookingStatus } from '@/types';
 import { PAGE_SIZE } from '@/utils/constants';
 import {
   keepPreviousData,
@@ -16,12 +17,15 @@ export function useBookings() {
   const filter =
     !filterValue || filterValue === 'all'
       ? null
-      : { field: 'status', value: filterValue };
+      : { field: 'status' as const, value: filterValue as BookingStatus };
 
   // SORT
   const sortByRaw = getParam('sortBy') || 'startDate-desc';
   const [field, direction] = sortByRaw.split('-');
-  const sortBy = { field, direction };
+  const sortBy = {
+    field: field as 'startDate' | 'totalPrice',
+    direction: direction ?? 'desc',
+  };
 
   // SEARCH
   const search = getParam('search') ?? '';
@@ -43,16 +47,16 @@ export function useBookings() {
   });
 
   // PRE-FETCHING
-  const pageCount = Math.ceil(count / PAGE_SIZE);
+  const pageCount = Math.ceil((count ?? 0) / PAGE_SIZE);
 
   if (page < pageCount)
-    queryClient.prefetchQuery({
+    queryClient.query({
       queryKey: ['bookings', filter, sortBy, page + 1, search],
       queryFn: () => getBookings({ filter, sortBy, page: page + 1, search }),
     });
 
   if (page > 1)
-    queryClient.prefetchQuery({
+    queryClient.query({
       queryKey: ['bookings', filter, sortBy, page - 1, search],
       queryFn: () => getBookings({ filter, sortBy, page: page - 1, search }),
     });
@@ -62,7 +66,7 @@ export function useBookings() {
     isPlaceholderData,
     error,
     bookings,
-    count,
+    count: count ?? 0,
     refetch,
     search,
   };

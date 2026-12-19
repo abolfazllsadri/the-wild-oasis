@@ -1,3 +1,4 @@
+import type { BookingStatus } from '@/types';
 import { differenceInCalendarDays, format, parseISO } from 'date-fns';
 
 /**
@@ -33,3 +34,14 @@ export function calcBookingPrice({
 
   return { cabinPrice, extrasPrice, totalPrice: cabinPrice + extrasPrice };
 }
+
+/** Tag color for each booking status */
+export const STATUS_TAG: Record<BookingStatus, string> = {
+  unconfirmed: 'blue',
+  'checked-in': 'green',
+  'checked-out': 'silver',
+};
+
+/** The column is plain text in the database; unknown values count as new */
+export const asStatus = (status: string | null): BookingStatus =>
+  status === 'checked-in' || status === 'checked-out' ? status : 'unconfirmed';

@@ -25,6 +25,7 @@ import { calcRestaurantTotal, formatCurrency } from '@/utils/helpers';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { downloadInvoice } from './downloadInvoice';
+import { asStatus, STATUS_TAG } from './bookingUtils';
 
 const ConfirmBox = styled.div`
   background-color: var(--color-grey-0);
@@ -62,9 +63,13 @@ export default function BookingDetail() {
   if (isLoading || isBillsLoading) return <BookingDetailSkeleton />;
   if (!booking) return <Empty resourceName="booking" />;
 
-  const { status, id: bookingId, isPaid, totalPrice, guests } = booking;
+  const { id: bookingId, isPaid, totalPrice, guests } = booking;
+
+  const status = asStatus(booking.status);
+
   const amountDue =
     calcRestaurantTotal(bills) + (isPaid ? 0 : (totalPrice ?? 0));
+
   const needsPayment = status === 'checked-in' && amountDue > 0;
 
   async function handleInvoice() {
@@ -76,18 +81,12 @@ export default function BookingDetail() {
     }
   }
 
-  const statusToTagName = {
-    unconfirmed: 'blue',
-    'checked-in': 'green',
-    'checked-out': 'silver',
-  };
-
   return (
     <>
       <Row $type="horizontal">
         <HeadingGroup>
           <Heading as="h1">Booking #{bookingId}</Heading>
-          <Tag $type={statusToTagName[status]}>{status.replace('-', ' ')}</Tag>
+          <Tag $type={STATUS_TAG[status]}>{status.replace('-', ' ')}</Tag>
         </HeadingGroup>
 
         <ButtonText onClick={moveBack}>&larr; Back</ButtonText>
@@ -98,7 +97,7 @@ export default function BookingDetail() {
         booking={booking}
         onDeleteBill={
           canWrite && status === 'checked-in'
-            ? (billId) => {
+            ? (billId: number) => {
                 deleteBill(billId);
                 setConfirmPaid(false);
               }
@@ -113,8 +112,8 @@ export default function BookingDetail() {
             checked={confirmPaid}
             onChange={() => setConfirmPaid((value) => !value)}
           >
-            I confirm that {guests.fullName} has paid the remaining{' '}
-            {formatCurrency(amountDue)}
+            I confirm that {guests?.fullName ?? 'the guest'} has paid the
+            remaining {formatCurrency(amountDue)}
           </Checkbox>
         </ConfirmBox>
       )}
