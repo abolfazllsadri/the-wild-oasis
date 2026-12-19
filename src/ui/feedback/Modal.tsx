@@ -77,8 +77,10 @@ const StyledModal = styled.div`
   position: relative;
   width: max-content;
   max-width: 100%;
-  max-height: 90dvh;
-  overflow-y: hidden;
+  /* Never taller than the screen minus the overlay padding, so the last buttons stay reachable by scrolling */
+  max-height: calc(100dvh - 3.2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 
   background-color: var(--color-grey-0);
   border-radius: var(--border-radius-lg);
@@ -88,6 +90,8 @@ const StyledModal = styled.div`
 
   @media (max-width: 768px) {
     width: 100%;
+    max-height: calc(100vh - 1.6rem);
+    max-height: calc(100dvh - 1.6rem);
     padding: 4.8rem 2.4rem 2.4rem;
   }
 
@@ -117,7 +121,10 @@ const Overlay = styled.div`
   position: fixed;
   inset: 0;
   display: grid;
-  place-items: center;
+  /* "safe" keeps the top edge reachable if the content is ever taller than the screen */
+  align-items: safe center;
+  justify-items: center;
+  overflow-y: auto;
   /* One column that may shrink, so wide forms never overflow the screen */
   grid-template-columns: minmax(0, max-content);
   justify-content: center;
