@@ -47,6 +47,8 @@ export default function ErrorFallback({
   error,
   resetErrorBoundary,
 }: FallbackProps) {
+  const message = error instanceof Error ? error.message : String(error);
+
   return (
     <>
       <GlobalStyles />
@@ -54,7 +56,7 @@ export default function ErrorFallback({
       <StyledErrorFallback>
         <Box>
           <Heading as="h1">Something went wrong...</Heading>
-          <p>{error.message}</p>
+          <p>{message}</p>
 
           <Button $size="large" onClick={resetErrorBoundary}>
             Try again

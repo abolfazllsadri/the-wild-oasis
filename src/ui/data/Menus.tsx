@@ -64,7 +64,9 @@ function Toggle({ id }: { id: MenuId }) {
       bottom: openUp ? `${window.innerHeight - rect.top + 8}px` : undefined,
     });
 
-    openId === '' || openId !== id ? open(id) : close();
+    // Clicking the open menu's toggle closes it
+    if (openId !== id) open(id);
+    else close();
   }
 
   return (
