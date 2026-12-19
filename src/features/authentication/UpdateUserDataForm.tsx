@@ -13,7 +13,6 @@ export default function UpdateUserDataForm() {
   const email = user?.email ?? '';
   const user_metadata = user?.user_metadata;
 
-  // Accounts made by hand in the Supabase dashboard have no name yet
   const currentFullName = user_metadata?.fullName ?? '';
 
   const { updateUser, isUpdating } = useUpdateUser();
@@ -21,15 +20,20 @@ export default function UpdateUserDataForm() {
   const [avatar, setAvatar] = useState<File | null>(null);
   const [fullName, setFullName] = useState(currentFullName);
 
+  const hasChanges = fullName.trim() !== currentFullName || avatar !== null;
+
   function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
 
     const form = e.currentTarget;
 
-    if (!fullName || currentFullName === fullName) return;
+    const name = fullName.trim();
+    if (!name) return;
+
+    if (!hasChanges) return;
 
     updateUser(
-      { fullName, avatar },
+      { fullName: name, avatar },
       {
         onSuccess: () => {
           setAvatar(null);
@@ -75,14 +79,12 @@ export default function UpdateUserDataForm() {
           type="reset"
           $variation="secondary"
           onClick={handleCancel}
-          disabled={isUpdating || currentFullName === fullName}
+          disabled={isUpdating || !hasChanges}
         >
           Cancel
         </Button>
 
-        <Button disabled={isUpdating || currentFullName === fullName}>
-          Update account
-        </Button>
+        <Button disabled={isUpdating || !hasChanges}>Update account</Button>
       </FormRow>
     </Form>
   );
