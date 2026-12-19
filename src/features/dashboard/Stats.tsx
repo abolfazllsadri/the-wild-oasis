@@ -7,6 +7,15 @@ import {
 
 import { formatCurrency } from '@/utils/helpers';
 import Stat from './Stat';
+import type { RecentBooking, RecentStay } from './dashboard.types';
+
+interface StatsProps {
+  bookings?: RecentBooking[];
+  confirmedStays?: RecentStay[];
+  numDays: number;
+  cabinCount?: number;
+  isLoading: boolean;
+}
 
 export default function Stats({
   bookings,
@@ -14,7 +23,7 @@ export default function Stats({
   numDays,
   cabinCount,
   isLoading,
-}) {
+}: StatsProps) {
   const safeBookings = bookings ?? [];
   const safeConfirmedStays = confirmedStays ?? [];
 
@@ -22,16 +31,19 @@ export default function Stats({
   const numBookings = safeBookings?.length;
 
   // 2.
-  const sales = safeBookings?.reduce((acc, cur) => acc + cur.totalPrice, 0);
+  const sales = bookings?.reduce((acc, cur) => acc + (cur.totalPrice ?? 0), 0);
 
   // 3.
   const checkins = safeConfirmedStays?.length;
 
   // 4.
   // num checked in nights / all available nights (num days * num cabins)
-  const occupation =
-    safeConfirmedStays?.reduce((acc, cur) => acc + cur.numNights, 0) /
-    (numDays * cabinCount);
+  const availableNights = numDays * (cabinCount ?? 0);
+
+  const occupation = availableNights
+    ? (confirmedStays?.reduce((acc, cur) => acc + (cur.numNights ?? 0), 0) ??
+        0) / availableNights
+    : 0;
 
   return (
     <>

@@ -14,6 +14,7 @@ import { useDarkMode } from '@/context/DarkModeContext';
 import Heading from '@/ui/primitives/Heading';
 import { Skeleton } from '@/ui/primitives/Skeleton';
 import DashboardBox from './DashboardBox';
+import type { RecentBooking } from './dashboard.types';
 
 const StyledSalesChart = styled(DashboardBox)`
   grid-column: 1 / -1;
@@ -25,7 +26,13 @@ const StyledSalesChart = styled(DashboardBox)`
   }
 `;
 
-export default function SalesChart({ bookings, numDays, isLoading }) {
+interface Props {
+  bookings?: RecentBooking[];
+  numDays: number;
+  isLoading: boolean;
+}
+
+export default function SalesChart({ bookings, numDays, isLoading }: Props) {
   const { isDarkMode } = useDarkMode();
 
   const allDates = eachDayOfInterval({
@@ -38,10 +45,10 @@ export default function SalesChart({ bookings, numDays, isLoading }) {
       label: format(date, 'MMM dd'),
       totalSales: (bookings ?? [])
         .filter((booking) => isSameDay(date, new Date(booking.created_at)))
-        .reduce((acc, cur) => acc + cur.totalPrice, 0),
+        .reduce((acc, cur) => acc + (cur.totalPrice ?? 0), 0),
       extrasSales: (bookings ?? [])
         .filter((booking) => isSameDay(date, new Date(booking.created_at)))
-        .reduce((acc, cur) => acc + cur.extrasPrice, 0),
+        .reduce((acc, cur) => acc + (cur.extrasPrice ?? 0), 0),
     };
   });
 
@@ -62,8 +69,8 @@ export default function SalesChart({ bookings, numDays, isLoading }) {
   return (
     <StyledSalesChart>
       <Heading as="h2">
-        Sales from {format(allDates.at(0), 'MMM dd yyyy')} &mdash;{' '}
-        {format(allDates.at(-1), 'MMM dd yyyy')}{' '}
+        Sales from {format(allDates[0], 'MMM dd yyyy')} &mdash;{' '}
+        {format(allDates[allDates.length - 1], 'MMM dd yyyy')}{' '}
       </Heading>
 
       {isLoading ? (

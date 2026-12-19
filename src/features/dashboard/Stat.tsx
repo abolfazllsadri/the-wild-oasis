@@ -1,5 +1,36 @@
 import { Skeleton } from '@/ui/primitives/Skeleton';
+import type { ReactNode } from 'react';
 import styled from 'styled-components';
+
+interface StatProps {
+  icon: ReactNode;
+  title: string;
+  value: ReactNode;
+  /** Name of a color scale in the theme, e.g. "green" */
+  color?: string;
+  isLoading: boolean;
+}
+
+export default function Stat({
+  icon,
+  title,
+  value,
+  color,
+  isLoading,
+}: StatProps) {
+  return (
+    <StyledStat>
+      <Icon $color={color}>{icon}</Icon>
+      <Title>{title}</Title>
+
+      {isLoading ? (
+        <ValueSkeleton $w="8rem" $h="2.4rem" />
+      ) : (
+        <Value>{value}</Value>
+      )}
+    </StyledStat>
+  );
+}
 
 const StyledStat = styled.div`
   /* Box */
@@ -23,7 +54,7 @@ const StyledStat = styled.div`
   }
 `;
 
-const Icon = styled.div`
+const Icon = styled.div<{ $color?: string }>`
   grid-row: 1 / -1;
   aspect-ratio: 1;
   border-radius: 50%;
@@ -31,13 +62,14 @@ const Icon = styled.div`
   align-items: center;
   justify-content: center;
 
-  /* Make these dynamic, based on the received prop */
-  background-color: var(--color-${(props) => props.color}-100);
+  /* Tinted only when a color name (e.g. "green") is given */
+  ${(props) =>
+    props.$color && `background-color: var(--color-${props.$color}-100);`}
 
   & svg {
     width: 3.2rem;
     height: 3.2rem;
-    color: var(--color-${(props) => props.color}-700);
+    ${(props) => props.$color && `color: var(--color-${props.$color}-700);`}
   }
 
   @media (max-width: 576px) {
@@ -72,18 +104,3 @@ const ValueSkeleton = styled(Skeleton)`
     height: 1.6rem;
   }
 `;
-
-export default function Stat({ icon, title, value, color, isLoading }) {
-  return (
-    <StyledStat>
-      <Icon color={color}>{icon}</Icon>
-      <Title>{title}</Title>
-
-      {isLoading ? (
-        <ValueSkeleton $w="8rem" $h="2.4rem" />
-      ) : (
-        <Value>{value}</Value>
-      )}
-    </StyledStat>
-  );
-}

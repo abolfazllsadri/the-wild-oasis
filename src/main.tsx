@@ -1,10 +1,13 @@
+import App from '@/App';
+import ErrorFallback from '@/ui/feedback/ErrorFallback';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { ErrorBoundary } from 'react-error-boundary';
-import App from './App';
-import ErrorFallback from './ui/feedback/ErrorFallback';
 
-ReactDOM.createRoot(document.getElementById('root')).render(
+const root = document.getElementById('root');
+if (!root) throw new Error('Missing #root element in index.html');
+
+ReactDOM.createRoot(root).render(
   <React.StrictMode>
     <ErrorBoundary
       FallbackComponent={ErrorFallback}
