@@ -17,6 +17,7 @@ const GUEST_CARD: MobileLayout = {
   columns: 'minmax(0, 1fr) auto',
   slots: ['name', 'email', 'id', 'nationality', 'menu'],
   areas: ['name menu', 'email email', 'id nationality'],
+  breakpoint: 680,
 };
 
 export default function GuestTable() {

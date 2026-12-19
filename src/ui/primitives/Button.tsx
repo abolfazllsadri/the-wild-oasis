@@ -67,7 +67,10 @@ export interface ButtonProps {
   $variation?: keyof typeof variations;
 }
 
-export const Button = styled.button<ButtonProps>`
+export const Button = styled.button.attrs<ButtonProps>((props) => ({
+  $size: props.$size ?? 'medium',
+  $variation: props.$variation ?? 'primary',
+}))<ButtonProps>`
   border: none;
   border-radius: var(--border-radius-sm);
   box-shadow: var(--shadow-sm);
@@ -76,8 +79,8 @@ export const Button = styled.button<ButtonProps>`
     background-color 0.15s ease,
     opacity 0.15s ease;
 
-  ${(props) => sizes[props.$size ?? 'medium']}
-  ${(props) => variations[props.$variation ?? 'primary']}
+  ${(props) => props.$size && sizes[props.$size]}
+  ${(props) => props.$variation && variations[props.$variation]}
 
   &:disabled,
   &[aria-disabled='true'] {

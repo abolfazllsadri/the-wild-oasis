@@ -12,6 +12,7 @@ const BOOKING_CARD: MobileLayout = {
   columns: 'auto minmax(0, 1fr) auto',
   slots: ['cabin', 'guest', 'dates', 'tag', 'amount', 'menu'],
   areas: ['cabin guest menu', 'dates dates dates', 'tag tag amount'],
+  breakpoint: 800,
 };
 
 export default function BookingTable() {

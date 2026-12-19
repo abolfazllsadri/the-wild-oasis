@@ -10,7 +10,17 @@ export interface MobileLayout {
   areas: string[];
   /** Grid area name of the i-th cell */
   slots: string[];
+
+  /**
+   * The table turns into cards when the space the table itself gets (not the
+   * screen) is narrower than this, in px. It depends on how many columns the
+   * table has, so each table sets its own. Default: 768.
+   */
+  breakpoint?: number;
 }
+
+/** Container width, in px, below which a table shows cards instead of columns */
+const cardsBelow = (mobile?: MobileLayout) => mobile?.breakpoint ?? 768;
 
 interface TableContextValue {
   /** grid-template-columns shared by the header and every row */
@@ -133,7 +143,9 @@ function SkeletonRows({
 }
 
 const StyledTable = styled.div<{ $cards: boolean }>`
-  min-width: 68rem;
+  /* Tables without a card layout scroll sideways instead of squashing columns;
+   tables with one switch to cards (see cardsBelow) so they never scroll */
+  min-width: ${(props) => (props.$cards ? '0' : '68rem')};
   border: 1px solid var(--color-grey-200);
 
   font-size: 1.4rem;
@@ -142,11 +154,6 @@ const StyledTable = styled.div<{ $cards: boolean }>`
   overflow: clip;
 
   transition: opacity 0.2s;
-
-  /* Tables with a mobile layout turn into cards, so nothing scrolls */
-  @media (max-width: 768px) {
-    min-width: ${(props) => (props.$cards ? '0' : '68rem')};
-  }
 
   &[aria-busy='true'] {
     opacity: 0.55;
@@ -171,20 +178,24 @@ const CommonRow = styled.div<{ $columns: string; $mobile?: MobileLayout }>`
   transition: none;
 
   /* Keeps the row actions reachable while the table is scrolled */
-  @media (max-width: 1000px) {
-    & > :last-child {
-      position: sticky;
-      right: 0.8rem;
-      background-color: inherit;
-      border-radius: var(--border-radius-sm);
-    }
-  }
+  ${(props) =>
+    !props.$mobile &&
+    css`
+      @media (max-width: 1000px) {
+        & > :last-child {
+          position: sticky;
+          right: 0.8rem;
+          background-color: inherit;
+          border-radius: var(--border-radius-sm);
+        }
+      }
+    `}
 
   /* Card layout: each row becomes a small grid with named areas */
   ${(props) =>
     props.$mobile &&
     css`
-      @media (max-width: 768px) {
+      @container (max-width: ${cardsBelow(props.$mobile)}px) {
         grid-template-columns: ${props.$mobile.columns};
         grid-template-areas: ${props.$mobile.areas
           .map((area) => `"${area}"`)
@@ -218,9 +229,13 @@ const StyledHeader = styled(CommonRow)`
   color: var(--color-grey-500);
 
   /* Cards carry their own labels, so the column titles are not needed */
-  @media (max-width: 768px) {
-    display: ${(props) => (props.$mobile ? 'none' : 'grid')};
-  }
+  ${(props) =>
+    props.$mobile &&
+    css`
+      @container (max-width: ${cardsBelow(props.$mobile)}px) {
+        display: none;
+      }
+    `}
 
   @media (max-width: 576px) {
     padding: 1.2rem 1.6rem;
@@ -236,9 +251,13 @@ const StyledRow = styled(CommonRow)`
     border-bottom: 1px solid var(--color-grey-100);
   }
 
-  @media (max-width: 768px) {
-    ${(props) => props.$mobile && 'padding: 1.4rem 1.6rem;'}
-  }
+  ${(props) =>
+    props.$mobile &&
+    css`
+      @container (max-width: ${cardsBelow(props.$mobile)}px) {
+        padding: 1.4rem 1.6rem;
+      }
+    `}
 
   @media (max-width: 576px) {
     padding: 1rem 1.6rem;
@@ -249,9 +268,13 @@ const StyledRow = styled(CommonRow)`
 const SkeletonRow = styled(StyledRow)`
   min-height: var(--row-h);
 
-  @media (max-width: 768px) {
-    min-height: var(--row-h-sm);
-  }
+  ${(props) =>
+    props.$mobile &&
+    css`
+      @container (max-width: ${cardsBelow(props.$mobile)}px) {
+        min-height: var(--row-h-sm);
+      }
+    `}
 `;
 
 const StyledBody = styled.section`

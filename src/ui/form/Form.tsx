@@ -4,8 +4,11 @@ interface FormProps {
   $type?: 'regular' | 'modal';
 }
 
-export const Form = styled.form<FormProps>`
-  overflow: hidden;
+export const Form = styled.form.attrs<FormProps>((props) => ({
+  $type: props.$type ?? 'regular',
+}))<FormProps>`
+  /* Clip only the regular box (rounded corners); a modal form must not clip its own buttons */
+  overflow: ${(props) => (props.$type === 'regular' ? 'hidden' : 'visible')};
   font-size: 1.4rem;
 
   ${(props) =>

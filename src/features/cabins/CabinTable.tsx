@@ -13,6 +13,7 @@ const CABIN_CARD: MobileLayout = {
   columns: '9.6rem minmax(0, 1fr) auto',
   slots: ['photo', 'name', 'capacity', 'price', 'discount', 'menu'],
   areas: ['photo name menu', 'photo capacity capacity', 'photo price discount'],
+  breakpoint: 620,
 };
 
 export default function CabinTable() {

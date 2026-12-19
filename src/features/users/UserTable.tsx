@@ -9,6 +9,7 @@ const USER_CARD = {
   columns: 'minmax(0, 1fr) auto',
   slots: ['person', 'role', 'last', 'menu'],
   areas: ['person menu', 'role last'],
+  breakpoint: 600,
 };
 
 export default function UserTable() {
