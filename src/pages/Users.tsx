@@ -3,6 +3,7 @@ import styled from 'styled-components';
 import { ROLES, ROLE_DESCRIPTIONS, ROLE_LABELS } from '@/config/permissions';
 import AddUser from '@/features/users/AddUser';
 import UserTable from '@/features/users/UserTable';
+import PageTitle from '@/ui/layout/PageTitle';
 import Heading from '@/ui/primitives/Heading';
 import Row from '@/ui/primitives/Row';
 
@@ -31,6 +32,8 @@ const Roles = styled.dl`
 export default function Users() {
   return (
     <>
+      <PageTitle title="Users" />
+
       <Heading as="h1">Users</Heading>
 
       <Roles>

@@ -1,7 +1,11 @@
 import BookingDetail from '@/features/bookings/BookingDetail';
+import PageTitle from '@/ui/layout/PageTitle';
 
-function Booking() {
-  return <BookingDetail />;
+export default function Booking() {
+  return (
+    <>
+      <PageTitle title="Booking" />
+      <BookingDetail />
+    </>
+  );
 }
-
-export default Booking;

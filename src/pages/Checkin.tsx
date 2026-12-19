@@ -1,7 +1,11 @@
 import CheckinBooking from '@/features/check-in-out/CheckinBooking';
+import PageTitle from '@/ui/layout/PageTitle';
 
-function Checkin() {
-  return <CheckinBooking />;
+export default function Checkin() {
+  return (
+    <>
+      <PageTitle title="Check in" />
+      <CheckinBooking />
+    </>
+  );
 }
-
-export default Checkin;

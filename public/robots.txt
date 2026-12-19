@@ -1,0 +1,3 @@
+# Private staff app: nothing here should be indexed
+User-agent: *
+Disallow: /
