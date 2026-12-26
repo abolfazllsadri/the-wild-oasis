@@ -60,8 +60,10 @@ export default function CreateBookingForm({
   });
 
   function onSubmit(data: BookingFormValues) {
-    const { startDate, endDate } = data;
+    // Editing without changing anything: just close, no request
+    if (booking && !formState.isDirty) return onCloseModal?.();
 
+    const { startDate, endDate } = data;
     if (!startDate || !endDate || !price) return;
 
     saveBooking(

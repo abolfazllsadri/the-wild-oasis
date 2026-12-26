@@ -43,6 +43,9 @@ export default function GuestForm({ guestToEdit, onCloseModal }: Props) {
       : COUNTRY_NAMES;
 
   function onSubmit(data: FormValues) {
+    // Editing without changing anything: just close, no request
+    if (guestToEdit && !formState.isDirty) return onCloseModal?.();
+
     const nationality = data.nationality || null;
 
     saveGuest(

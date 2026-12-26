@@ -29,6 +29,9 @@ export default function CreateCabinForm({ cabinToEdit, onCloseModal }: Props) {
   const { errors } = formState;
 
   function onSubmit(data: CabinFormValues) {
+    // Editing without changing anything: just close, no request
+    if (isEditSession && !formState.isDirty) return onCloseModal?.();
+
     saveCabin(
       {
         id: cabinToEdit?.id,
