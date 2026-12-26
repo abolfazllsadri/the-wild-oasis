@@ -2,7 +2,7 @@ import Filter from '@/ui/data/Filter';
 import SortBy from '@/ui/data/SortBy';
 import TableOperations from '@/ui/data/TableOperations';
 
-function CabinTableOperations() {
+export default function CabinTableOperations() {
   return (
     <TableOperations>
       <Filter
@@ -27,5 +27,3 @@ function CabinTableOperations() {
     </TableOperations>
   );
 }
-
-export default CabinTableOperations;

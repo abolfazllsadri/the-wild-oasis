@@ -61,6 +61,11 @@ const PaginationButton = styled.button`
     width: 1.8rem;
   }
 
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+
   &:hover:not(:disabled) {
     background-color: var(--color-brand-600);
     color: var(--color-brand-50);
