@@ -30,6 +30,17 @@ export const Skeleton = styled.div.attrs({
   background-size: 200% 100%;
   animation: ${shimmer} 1.4s linear infinite;
 
+  /* Dark surfaces are close to grey-100, so use a brighter pair to stay visible */
+  .dark-mode & {
+    background: linear-gradient(
+      90deg,
+      var(--color-grey-200) 25%,
+      var(--color-grey-300) 50%,
+      var(--color-grey-200) 75%
+    );
+    background-size: 200% 100%;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }

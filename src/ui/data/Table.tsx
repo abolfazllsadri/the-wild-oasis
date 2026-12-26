@@ -103,12 +103,16 @@ interface SkeletonRowsProps {
   rowHeight: string;
   /** Height on small screens, when it differs */
   compactRowHeight?: string;
+
+  /** First column holds a thumbnail (e.g. a cabin photo): draw a picture-sized block */
+  thumbnail?: boolean;
 }
 
 function SkeletonRows({
   rows = 6,
   rowHeight,
   compactRowHeight,
+  thumbnail = false,
 }: SkeletonRowsProps) {
   const { columns, mobile } = useTable();
   const columnCount = columns.trim().split(/\s+/).length;
@@ -131,9 +135,19 @@ function SkeletonRows({
             <Skeleton
               key={col}
               $w={
-                col === columnCount - 1 ? '2.4rem' : BAR_WIDTHS[(row + col) % 4]
+                col === columnCount - 1
+                  ? '2.4rem'
+                  : thumbnail && col === 0
+                    ? '100%'
+                    : BAR_WIDTHS[(row + col) % 4]
               }
-              $h={col === columnCount - 1 ? '2.4rem' : '1.6rem'}
+              $h={
+                col === columnCount - 1
+                  ? '2.4rem'
+                  : thumbnail && col === 0
+                    ? '4.8rem'
+                    : '1.6rem'
+              }
             />
           ))}
         </SkeletonRow>

@@ -1,12 +1,12 @@
 import CabinRow from '@/features/cabins/CabinRow';
 import { useCabins } from '@/features/cabins/useCabins';
 import { useQueryParams } from '@/hooks/useQueryParams';
+import type { Cabin } from '@/types';
 import Menus from '@/ui/data/Menus';
+import type { MobileLayout } from '@/ui/data/Table';
 import Table from '@/ui/data/Table';
 import ErrorState from '@/ui/feedback/ErrorState';
 import Empty from '@/ui/primitives/Empty';
-import type { MobileLayout } from '@/ui/data/Table';
-import type { Cabin } from '@/types';
 
 // Phone layout: photo on the left, details on the right
 const CABIN_CARD: MobileLayout = {
@@ -67,6 +67,7 @@ export default function CabinTable() {
             rows={6}
             rowHeight="6.8rem"
             compactRowHeight="11.9rem"
+            thumbnail={true}
           />
         ) : (
           <Table.Body
