@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import styled from 'styled-components';
 
 import Empty from '@/ui/primitives/Empty';
@@ -15,7 +15,7 @@ import ButtonText from '@/ui/primitives/ButtonText';
 import Heading from '@/ui/primitives/Heading';
 import Row from '@/ui/primitives/Row';
 import { formatCurrency } from '@/utils/helpers';
-import { Navigate } from 'react-router-dom';
+import { Navigate } from 'react-router';
 import { useCheckin } from './useCheckin';
 
 const Box = styled.div`
@@ -35,11 +35,12 @@ const Box = styled.div`
 `;
 
 export default function CheckinBooking() {
-  const [confirmPaid, setConfirmPaid] = useState(false);
+  const [paidChoice, setPaidChoice] = useState<boolean | null>(null);
   const [addBreakfast, setAddBreakfast] = useState(false);
   const { booking, isLoading } = useBooking();
 
-  useEffect(() => setConfirmPaid(booking?.isPaid ?? false), [booking]);
+  const confirmPaid = paidChoice ?? booking?.isPaid ?? false;
+  const setConfirmPaid = setPaidChoice;
 
   const moveBack = useMoveBack();
   const { checkin, isCheckingIn } = useCheckin();
@@ -107,7 +108,7 @@ export default function CheckinBooking() {
       <Box>
         <Checkbox
           checked={confirmPaid}
-          onChange={() => setConfirmPaid((confirm) => !confirm)}
+          onChange={() => setConfirmPaid(!confirmPaid)}
           disabled={confirmPaid || isCheckingIn}
           id="confirm"
         >

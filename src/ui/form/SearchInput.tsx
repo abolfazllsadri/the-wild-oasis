@@ -53,7 +53,12 @@ export default function SearchInput({ placeholder, delay = 350 }: Props) {
   const [value, setValue] = useState(urlValue);
 
   // Follow the URL when it changes elsewhere (back button, shared link)
-  useEffect(() => setValue(urlValue), [urlValue]);
+  const [seenUrlValue, setSeenUrlValue] = useState(urlValue);
+
+  if (urlValue !== seenUrlValue) {
+    setSeenUrlValue(urlValue);
+    setValue(urlValue);
+  }
 
   useEffect(() => {
     if (value === urlValue) return;

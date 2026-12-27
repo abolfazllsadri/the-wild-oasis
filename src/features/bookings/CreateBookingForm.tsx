@@ -1,4 +1,4 @@
-import { Controller, useForm } from 'react-hook-form';
+import { Controller, useForm, useWatch } from 'react-hook-form';
 
 import { useSettings } from '@/features/settings/useSettings';
 import type { Booking } from '@/types';
@@ -37,13 +37,13 @@ export default function CreateBookingForm({
   const { guests = [], isLoading: isLoadingGuests } = useBookingGuests();
   const { settings, isLoading: isLoadingSettings } = useSettings();
 
-  const { register, handleSubmit, control, watch, getValues, formState } =
+  const { register, handleSubmit, control, getValues, formState } =
     useForm<BookingFormValues>({
       defaultValues: toFormValues(booking),
     });
 
   const { errors } = formState;
-  const values = watch();
+  const values = useWatch({ control }) as BookingFormValues;
 
   if (isLoadingCabins || isLoadingGuests || isLoadingSettings || !settings)
     return <FormSkeleton rows={7} type="modal" />;

@@ -1,4 +1,4 @@
-import { useEffect, useState, type FocusEvent } from 'react';
+import { useState, type FocusEvent } from 'react';
 
 import { usePermissions } from '@/features/authentication/useRole';
 import type { Settings } from '@/types';
@@ -16,8 +16,7 @@ type SettingField =
   | 'breakfastPrice';
 
 export default function UpdateSettingsForm() {
-  // Last saved values, to skip requests when nothing changed
-  const [prevSettings, setPrevSettings] = useState<Partial<Settings>>({});
+  const [saved, setSaved] = useState<Partial<Settings>>({});
 
   const { isLoading, settings } = useSettings();
   const {
@@ -28,12 +27,12 @@ export default function UpdateSettingsForm() {
   } = settings || {};
   const { isUpdating, updateSetting } = useUpdateSetting();
 
+  const prevSettings: Partial<Settings> = { ...settings, ...saved };
+
   const { can } = usePermissions();
 
   // Only owners may change hotel settings; everyone else sees the values
   const canEdit = can('manageSettings');
-
-  useEffect(() => setPrevSettings(settings ?? {}), [settings]);
 
   function handleUpdate(e: FocusEvent<HTMLInputElement>, field: SettingField) {
     const value = +e.target.value;
@@ -43,7 +42,7 @@ export default function UpdateSettingsForm() {
 
     if (value !== prevValue) {
       updateSetting({ [field]: value });
-      setPrevSettings((previous) => ({ ...previous, [field]: value }));
+      setSaved((previous) => ({ ...previous, [field]: value }));
     }
   }
 
