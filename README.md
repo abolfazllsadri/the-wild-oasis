@@ -1,71 +1,37 @@
 # The Wild Oasis
 
-A modern hotel management application built with React and Supabase. The application allows hotel staff to manage cabins, guests, bookings, check-ins/check-outs, restaurant bills, and hotel settings through an intuitive dashboard.
+An admin dashboard for a small cabin hotel: bookings, cabins, guests, check-ins, restaurant charges and staff accounts, with role-based access that is enforced in the database.
 
-## 🔗 Live Demo
+## 🔗 Live demo
 
-👉 **[View Live Site](https://wild-oasis-asadri.netlify.app/)**
+👉 **[the-wild-oasis-demo-as.netlify.app](https://the-wild-oasis-demo-as.netlify.app)**
+
+Click **Explore the demo**. It runs on a separate Supabase project that holds only invented data, and every write is refused by the database, so you can click freely.
+
+## 💡 Why this project
+
+A hotel team needs one place to run the day: who arrives, which cabin is free, who has paid. This app is built the way a real internal tool should be:
+
+- **Security lives in the database.** Roles are checked by Row Level Security policies on every request. Hidden buttons are only a convenience.
+- **The demo can never touch real data.** It is a second Supabase project with `SELECT`-only privileges.
+- **No secret in the browser.** Creating users needs the `service_role` key, so that code runs only inside a Supabase Edge Function, after it checks that the caller is an owner.
+- **Typed end to end.** The whole codebase is TypeScript (strict), with types generated from the database schema.
 
 ## ✨ Features
 
-- Authentication & Authorization
-- Dashboard Analytics
-- Cabin Management
-- Guest Management
-- Booking Management
-- Check-in / Check-out
-- Restaurant Billing
-- PDF Invoice Generation
-- Application Settings
-- Dark Mode
+- **Dashboard:** sales, check-ins, occupancy, stay-length chart and today's arrivals and departures (last 7, 30 or 90 days)
+- **Bookings:** search by guest, email, cabin or number; filter by status; sort; pagination with prefetch; booking details; create and edit
+- **Check-in / check-out:** breakfast add-on, payment confirmation
+- **Cabins:** photos, capacity, price and discount
+- **Guests:** guest list, nationality with flag, create and edit
+- **Restaurant charges** and **PDF invoices**
+- **Users and roles:** owners create users and change roles (owner, staff, viewer)
+- **Settings:** stay limits and breakfast price
+- **Account:** change name, avatar and password; "Forgot your password?" by email
+- **Interface:** dark mode, responsive tables that become cards on small widths, skeleton loading, per-page browser titles, friendly error and 404 pages
+- **Demo mode:** a read-only public deployment
 
-## 🏗️ Architecture Highlights
-
-- Feature-based folder structure
-- Custom Hooks
-- Compound Components Pattern
-- Reusable UI Components
-- Protected Routes
-
-## 🛠️ Tech Stack
-
-- React
-- React Router
-- React Hook Form
-- TanStack Query
-- Supabase
-- Styled Components
-- Recharts
-- React Context API
-- React Hot Toast
-- React Icons
-- Vite
-
-## 📸 Screenshots
-
-### Login Page
-
-![Login Page](./docs/screenshots/login-page.png)
-
-### Dashboard (Light Mode)
-
-![Dashboard Light Mode](./docs/screenshots/light-mode.png)
-
-### Dashboard (Dark Mode)
-
-![Dashboard Dark Mode](./docs/screenshots/dark-mode.png)
-
-### Cabins
-
-![Cabins](./docs/screenshots/cabins-page.png)
-
-### Bookings
-
-![Bookings](./docs/screenshots/bookings-page.png)
-
-## 🔐 Roles and user management
-
-Three roles control what a signed-in person can do:
+## 🔐 Roles
 
 | Role   | Can do                                                                                  |
 | ------ | --------------------------------------------------------------------------------------- |
@@ -75,72 +41,129 @@ Three roles control what a signed-in person can do:
 
 A person who can sign in but has no role sees "You don't have access yet".
 
-How it is enforced (the interface only hides buttons, it is not the protection):
+How it is enforced:
 
-- **Database:** the `staff_roles` table holds each user's role. Nobody can write it through the API. Row Level Security policies on every table call `current_app_role()`, which reads the role on each request, so a changed role applies at once. Storage uploads are covered the same way.
-- **Edge Function `admin-users`:** the only code that uses the `service_role` key (from the function's own environment, never in the browser or in any `VITE_` variable). It checks on the server that the caller is an owner, and it refuses to change, reset or remove the caller's own account.
-- **Demo site:** a separate Supabase project with no `staff_roles` table. In demo mode the app treats everyone as a viewer and the demo database stays `SELECT` only.
+- **Database:** the `staff_roles` table holds each user's role and cannot be written through the API. Row Level Security policies on every table (and on Storage) call `current_app_role()`, which reads the role on each request, so a changed role applies at once.
+- **Edge Function `admin-users`:** the only code that uses the `service_role` key, taken from the function's own environment. It checks on the server that the caller is an owner and refuses to change, reset or remove the caller's own account.
+- **Interface:** buttons and pages you may not use are hidden. This is for comfort, not protection.
 
-Setup (once, on the real project):
+## 🛠️ Tech stack
 
-1. SQL editor: run `supabase/roles/00_inspect_first.sql` and read the results.
-2. Put your sign-in email in `supabase/roles/01_roles_and_policies.sql` (line marked `EDIT ME`) and run it.
-3. Deploy the function: `supabase functions deploy admin-users` (needs the Supabase CLI, `supabase login` and `supabase link`).
-4. Optional: `supabase secrets set ALLOWED_ORIGIN=https://your-admin-site.com` to accept calls only from your site.
+| Area         | Tools                                                 |
+| ------------ | ----------------------------------------------------- |
+| UI           | React 19 with React Compiler, TypeScript 5.9 (strict) |
+| Build        | Vite 8                                                |
+| Routing      | React Router 7                                        |
+| Server state | TanStack Query 5                                      |
+| Forms        | React Hook Form 7                                     |
+| Styling      | styled-components 6                                   |
+| Charts       | Recharts 3                                            |
+| Backend      | Supabase (Postgres, Auth, Storage, Edge Functions)    |
+| Other        | date-fns 4, jsPDF 4, react-hot-toast, react-icons     |
+| Code quality | ESLint 10 (with React Compiler rules), GitHub Actions |
+
+## 🏗️ Project structure
+
+```
+src/
+  features/     one folder per area: bookings, cabins, guests, users, ...
+                (components, hooks and the table/form of that area together)
+  ui/
+    primitives/ Button, Heading, Row, Spinner, Skeleton
+    form/       Input, Select, FormRow, SearchInput, ...
+    layout/     AppLayout, Sidebar, Header, AuthLayout, PageHeader
+    data/       Table (compound component), Menus, Filter, SortBy, Pagination
+    feedback/   Modal, ConfirmDelete, ErrorFallback, NoAccess
+    access/     ProtectedRoute, RequirePermission, Can
+  services/     all calls to Supabase (api*.ts)
+  hooks/        shared hooks
+  context/      dark mode
+  config/       roles and permissions, demo mode, route titles
+  types/        database types and shared types
+supabase/       SQL for roles and policies, Edge Function
+supabase-demo/  SQL for the separate demo project
+docs/           DEPLOY.md
+```
+
+Patterns used: compound components (Table, Modal, Menus), custom hooks per query or mutation, React Query cache keys per list, container queries so tables decide card or table layout by their own width.
+
+## 📸 Screenshots
+
+### Login
+
+![Login](./docs/screenshots/login-page.png)
+
+### Dashboard (light and dark)
+
+![Dashboard, light mode](./docs/screenshots/light-mode.png)
+![Dashboard, dark mode](./docs/screenshots/dark-mode.png)
+
+### Cabins
+
+![Cabins](./docs/screenshots/cabins-page.png)
+
+### Bookings
+
+![Bookings](./docs/screenshots/bookings-page.png)
+
+## 🚀 Getting started
+
+Requires Node.js 22 or newer (see `.nvmrc`).
+
+```bash
+git clone https://github.com/abolfazllsadri/the-wild-oasis.git
+cd the-wild-oasis
+npm install
+cp .env.example .env.local
+```
+
+Open `.env.local` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_KEY` (your project URL and its **publishable** key).
+Never put the secret / service key in a `VITE_` variable: those values are bundled into the public JavaScript.
+
+```bash
+npm run dev        # development server (http://localhost:5173)
+npm run typecheck  # TypeScript check
+npm run lint       # ESLint
+npm run build      # production build
+```
+
+### Environment variables
+
+| Variable            | Meaning                                                           |
+| ------------------- | ----------------------------------------------------------------- |
+| `VITE_SUPABASE_URL` | Supabase project URL                                              |
+| `VITE_SUPABASE_KEY` | Publishable key (`sb_publishable_...`) only                       |
+| `VITE_PAGE_SIZE`    | Rows per page, optional (default 10)                              |
+| `VITE_DEMO_MODE`    | `true` only on the public demo site, pointing at the demo project |
+
+## 🗄️ Supabase setup (real project)
+
+1. Authentication: turn **off** "Allow new users to sign up" and anonymous sign-ins (staff accounts are created by an owner).
+2. Keep Row Level Security on for every table.
+3. SQL editor: run `supabase/roles/00_inspect_first.sql` and read it, then put your sign-in email in `supabase/roles/01_roles_and_policies.sql` (line marked `EDIT ME`) and run the whole file.
+4. Deploy the Edge Function: `supabase functions deploy admin-users` (needs the Supabase CLI, `supabase login` and `supabase link`). Optionally `supabase secrets set ALLOWED_ORIGIN=https://your-admin-site.com`.
+5. Authentication > URL Configuration: set the **Site URL** to your production address and add `http://localhost:5173/set-password` and `https://your-admin-site.com/set-password` to **Redirect URLs** (used by "Forgot your password?").
+6. Optional: `supabase/guests_unique_email.sql` stops two guests sharing one email.
 
 New users are created by an owner on the Users page with a temporary password that the owner shares. They can change it on the Account page.
 
-## Getting Started
-
-### 1. Requirements
-
-- Node.js 22
-- npm
-
-### 2. Install dependencies
-
-```bash
-npm install
-```
-
-### 3. Environment Variables
-
-Open `.env` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_KEY` (your project URL and its **publishable** key).
-Never put the secret / service key in a `VITE_` variable: those values are bundled into the public JavaScript.
-
-Configure the following variables:
-
-```env
-VITE_PAGE_SIZE=10
-VITE_SUPABASE_URL=https://your-project-ref.supabase.co
-VITE_SUPABASE_KEY=your_supabase_anon_or_publishable_key
-```
-
-**Security warning:**
-
-- Never expose your Supabase `service_role` key or any other secret key through a variable prefixed with `VITE_`.
-- Vite exposes `VITE_` variables to client-side code. Only public client keys intended for browser use should be placed there.
-- Turn off "Allow new users to sign up" and anonymous sign-ins (staff accounts are created by an admin).
-- Keep Row Level Security on for every table.
-- Keep the shared database policies in sync with the guest website that uses the same project.
-
 ## 🧪 Demo site (read-only)
 
-The public demo runs on a **separate Supabase project** that holds only invented data, so it can never touch the real hotel data. Visitors click "Explore the demo" and get their own anonymous account that can only read.
+The public demo runs on a **separate Supabase project** with invented data, so it can never reach the real hotel data. Visitors click "Explore the demo" and get their own anonymous account that can only read.
 
-Read-only is enforced in the database, not only in the interface (see `supabase-demo/`):
+Read-only is enforced in the database (see `supabase-demo/`):
 
-- Table privileges: signed-in visitors have `SELECT` only. `INSERT`, `UPDATE`, `DELETE` and `TRUNCATE` are revoked.
-- Row Level Security: only `SELECT` policies exist. Signed-out requests read nothing.
-- Storage: no upload policies, so nothing can be uploaded.
-- The app also blocks writes in the browser (`src/services/supabase.ts`) to show a clear message. This is for convenience only.
+- Table privileges: signed-in visitors have `SELECT` only; `INSERT`, `UPDATE`, `DELETE` and `TRUNCATE` are revoked.
+- Row Level Security: only `SELECT` policies exist; signed-out requests read nothing.
+- Storage: no upload policies.
+- The app also blocks writes in the browser to show a clear message. This is for convenience only.
 
 Setup:
 
 1. Create a new Supabase project (not the real one).
 2. SQL Editor: run `supabase-demo/01_schema_and_security.sql`, then `supabase-demo/02_seed_demo_data.sql`.
-3. Authentication > Sign In / Providers: turn on **Allow anonymous sign-ins**. If sign-in says that sign-ups are not allowed, also turn on "Allow new users to sign up" (in this demo project only). Enabling CAPTCHA (Turnstile) is recommended.
-4. Deploy a second site (for example on Netlify) with these environment variables:
+3. Authentication > Sign In / Providers: turn on **Allow anonymous sign-ins**. If sign-in says sign-ups are not allowed, also turn on "Allow new users to sign up" (in this demo project only). CAPTCHA (Turnstile) is recommended.
+4. Deploy a second site with:
 
 ```
 VITE_DEMO_MODE=true
@@ -148,18 +171,12 @@ VITE_SUPABASE_URL=<demo project URL>
 VITE_SUPABASE_KEY=<demo project publishable key>
 ```
 
-The seed dates are relative to the day it runs. Run `select public.seed_demo_data();` again every month or so to keep the dashboard populated (or schedule it with `pg_cron`).
+Seed dates are relative to the day it runs. Run `select public.seed_demo_data();` again about once a month, or schedule it with `pg_cron`.
 
-### 4. Start the development server
+## 🌐 Deployment
 
-```bash
-npm run dev
-```
+Two sites from the same repository: the admin site (real project, `VITE_DEMO_MODE=false`) and the demo site (demo project, `VITE_DEMO_MODE=true`). `netlify.toml` sets the build, cache and security headers. Step by step and a checklist for after the first deploy: [docs/DEPLOY.md](./docs/DEPLOY.md).
 
-### 5. Build for production
+## 📄 License
 
-```bash
-npm run build
-```
-
-Open [http://localhost:5173](http://localhost:5173) with your browser to see the result.
+Personal portfolio project. Feel free to read the code and learn from it.
