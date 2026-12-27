@@ -6,7 +6,7 @@
  * key comes from the function's environment and is never sent to the browser.
  *
  * Deploy:  supabase functions deploy admin-users
- * Optional secret: supabase secrets set ALLOWED_ORIGIN=https://your-admin-site.com
+ * Optional:   supabase secrets set ALLOWED_ORIGIN=https://your-admin-site.com
  */
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { createHandler, type AdminClient } from './handler.ts';

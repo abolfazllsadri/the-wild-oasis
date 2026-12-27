@@ -38,6 +38,7 @@ export type AdminClient = {
       }): Result<{ users: AuthUser[] }>;
       getUserById(id: string): Result<{ user: AuthUser | null }>;
       createUser(p: Record<string, unknown>): Result<{ user: AuthUser | null }>;
+
       updateUserById(id: string, p: Record<string, unknown>): Result<unknown>;
       deleteUser(id: string): Result<unknown>;
     };
