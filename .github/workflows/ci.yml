@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - name: Build
+        run: npm run build
+        env:
+          # Fake values: the build only needs them to exist
+          VITE_SUPABASE_URL: https://example.supabase.co
+          VITE_SUPABASE_KEY: sb_publishable_ci
+          VITE_DEMO_MODE: 'false'
