@@ -2,10 +2,9 @@ import styled, { keyframes } from 'styled-components';
 
 import { useMoveBack } from '@/hooks/useMoveBack';
 import { popIn } from '@/styles/animations';
-import PageTitle from '@/ui/layout/PageTitle';
 import { Button } from '@/ui/primitives/Button';
 import Heading from '@/ui/primitives/Heading';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 const float = keyframes`
   50% {
@@ -69,8 +68,6 @@ export default function PageNotFound() {
 
   return (
     <StyledPageNotFound>
-      <PageTitle title="Page not found" />
-
       <Box>
         <Mark src="/favicon.svg" alt="" />
         <Code>404</Code>

@@ -1,24 +1,16 @@
 import { useEffect } from 'react';
 
+import { GUEST_CARD } from '@/features/guests/guestCard';
 import { useQueryParams } from '@/hooks/useQueryParams';
 import { Guest } from '@/types';
 import Menus from '@/ui/data/Menus';
 import Pagination, { PaginationSkeleton } from '@/ui/data/Pagination';
-import type { MobileLayout } from '@/ui/data/Table';
 import Table from '@/ui/data/Table';
 import ErrorState from '@/ui/feedback/ErrorState';
 import Empty from '@/ui/primitives/Empty';
 import { PAGE_SIZE } from '@/utils/constants';
 import GuestRow from './GuestRow';
 import { useGuests } from './useGuests';
-
-// Phone layout: name and menu on top, details below
-const GUEST_CARD: MobileLayout = {
-  columns: 'minmax(0, 1fr) auto',
-  slots: ['name', 'email', 'id', 'nationality', 'menu'],
-  areas: ['name menu', 'email email', 'id nationality'],
-  breakpoint: 680,
-};
 
 export default function GuestTable() {
   const {

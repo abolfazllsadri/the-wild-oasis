@@ -13,7 +13,7 @@ import Empty from '@/ui/primitives/Empty';
 import Heading from '@/ui/primitives/Heading';
 import Row from '@/ui/primitives/Row';
 import Tag from '@/ui/primitives/Tag';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import BookingDataBox from './BookingDataBox';
 import { useBooking } from './useBooking';
 import { useDeleteBooking } from './useDeleteBooking';
@@ -24,8 +24,8 @@ import Checkbox from '@/ui/form/Checkbox';
 import { calcRestaurantTotal, formatCurrency } from '@/utils/helpers';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
-import { downloadInvoice } from './downloadInvoice';
 import { asStatus, STATUS_TAG } from './bookingUtils';
+import { downloadInvoice } from './downloadInvoice';
 
 const ConfirmBox = styled.div`
   background-color: var(--color-grey-0);

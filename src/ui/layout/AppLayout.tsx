@@ -3,7 +3,7 @@ import Header from '@/ui/layout/Header';
 import Sidebar from '@/ui/layout/Sidebar';
 import { Skeleton } from '@/ui/primitives/Skeleton';
 import { Suspense } from 'react';
-import { Outlet, useLocation } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router';
 import styled from 'styled-components';
 import DemoBanner from './DemoBanner';
 

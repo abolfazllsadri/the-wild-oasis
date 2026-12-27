@@ -1,3 +1,4 @@
+import { usePermissions } from '@/features/authentication/useRole';
 import {
   HiOutlineCalendarDays as BookingsIcon,
   HiOutlineHomeModern as CabinsIcon,
@@ -7,9 +8,8 @@ import {
   HiOutlineUsers as UsersIcon,
 } from 'react-icons/hi2';
 import { IoRestaurantOutline as RestaurantIcon } from 'react-icons/io5';
-import { NavLink } from 'react-router-dom';
+import { NavLink } from 'react-router';
 import styled from 'styled-components';
-import { usePermissions } from '@/features/authentication/useRole';
 
 const NavList = styled.ul`
   display: flex;

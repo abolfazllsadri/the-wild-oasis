@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { lazy } from 'react';
 import { Toaster } from 'react-hot-toast';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 
 import { DarkModeProvider } from '@/context/DarkModeContext';
 import GlobalStyles from '@/styles/GlobalStyles';
@@ -13,6 +13,8 @@ import AppLayout from '@/ui/layout/AppLayout';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import Login from '@/pages/Login';
 import PageNotFound from '@/pages/PageNotFound';
+import SetPassword from '@/pages/SetPassword';
+import RouteTitle from '@/ui/layout/RouteTitle';
 
 // Lazy load pages only when they are needed
 const Dashboard = lazy(() => import('./pages/Dashboard'));
@@ -42,6 +44,8 @@ export default function App() {
         <GlobalStyles />
 
         <BrowserRouter>
+          <RouteTitle />
+
           <Routes>
             <Route
               element={
@@ -85,6 +89,7 @@ export default function App() {
             </Route>
 
             <Route path="login" element={<Login />} />
+            <Route path="set-password" element={<SetPassword />} />
             <Route path="*" element={<PageNotFound />} />
           </Routes>
         </BrowserRouter>

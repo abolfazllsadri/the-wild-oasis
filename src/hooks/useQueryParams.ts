@@ -1,4 +1,4 @@
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router';
 
 /** Reads and writes single URL query params (filters, sorting, page). */
 export function useQueryParams() {

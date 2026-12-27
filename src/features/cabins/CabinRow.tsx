@@ -5,6 +5,7 @@ import {
 } from 'react-icons/hi2';
 import styled from 'styled-components';
 
+import { CABIN_CARD } from '@/features/cabins/cabinCard';
 import type { Cabin as CabinRecord } from '@/types';
 import Can from '@/ui/access/Can';
 import Menus from '@/ui/data/Menus';
@@ -19,15 +20,15 @@ import { useSaveCabin } from './useSaveCabin';
 const Img = styled.img`
   display: block;
   width: 6.4rem;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   object-position: center;
-  transform: scale(1.5) translateX(-7px);
+  border-radius: var(--border-radius-sm);
+  background-color: var(--color-grey-100);
+  box-shadow: inset 0 0 0 1px var(--color-grey-200);
 
-  @media (max-width: 768px) {
+  @container (max-width: ${CABIN_CARD.breakpoint}px) {
     width: 100%;
-    border-radius: var(--border-radius-sm);
-    transform: none;
   }
 `;
 
@@ -55,7 +56,7 @@ const MobileLabel = styled.span`
   color: var(--color-grey-500);
   font-weight: 400;
 
-  @media (max-width: 768px) {
+  @container (max-width: ${CABIN_CARD.breakpoint}px) {
     display: inline;
   }
 `;

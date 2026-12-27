@@ -7,6 +7,21 @@ import {
   useQuery,
   useQueryClient,
 } from '@tanstack/react-query';
+import { useEffect } from 'react';
+
+const toFilter = (value: string | null | undefined) =>
+  !value || value === 'all'
+    ? null
+    : { field: 'status' as const, value: value as BookingStatus };
+
+function toSort(raw: string) {
+  const [field, direction] = raw.split('-');
+
+  return {
+    field: field as 'startDate' | 'totalPrice',
+    direction: direction ?? 'desc',
+  };
+}
 
 export function useBookings() {
   const queryClient = useQueryClient();
@@ -14,18 +29,11 @@ export function useBookings() {
 
   // FILTER
   const filterValue = getParam('status');
-  const filter =
-    !filterValue || filterValue === 'all'
-      ? null
-      : { field: 'status' as const, value: filterValue as BookingStatus };
+  const filter = toFilter(filterValue);
 
   // SORT
   const sortByRaw = getParam('sortBy') || 'startDate-desc';
-  const [field, direction] = sortByRaw.split('-');
-  const sortBy = {
-    field: field as 'startDate' | 'totalPrice',
-    direction: direction ?? 'desc',
-  };
+  const sortBy = toSort(sortByRaw);
 
   // SEARCH
   const search = getParam('search') ?? '';
@@ -49,17 +57,22 @@ export function useBookings() {
   // PRE-FETCHING
   const pageCount = Math.ceil((count ?? 0) / PAGE_SIZE);
 
-  if (page < pageCount)
-    queryClient.query({
-      queryKey: ['bookings', filter, sortBy, page + 1, search],
-      queryFn: () => getBookings({ filter, sortBy, page: page + 1, search }),
-    });
+  useEffect(() => {
+    const noop = () => {};
+    const filter = toFilter(filterValue);
+    const sortBy = toSort(sortByRaw);
 
-  if (page > 1)
-    queryClient.query({
-      queryKey: ['bookings', filter, sortBy, page - 1, search],
-      queryFn: () => getBookings({ filter, sortBy, page: page - 1, search }),
-    });
+    const prefetch = (target: number) =>
+      queryClient
+        .query({
+          queryKey: ['bookings', filter, sortBy, target, search],
+          queryFn: () => getBookings({ filter, sortBy, page: target, search }),
+        })
+        .catch(noop);
+
+    if (page < pageCount) prefetch(page + 1);
+    if (page > 1) prefetch(page - 1);
+  }, [queryClient, page, pageCount, search, filterValue, sortByRaw]);
 
   return {
     isLoading,

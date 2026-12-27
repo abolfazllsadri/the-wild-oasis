@@ -1,6 +1,6 @@
 import { logout as logoutApi } from '@/services/apiAuth';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 
 export function useLogout() {
   const navigate = useNavigate();

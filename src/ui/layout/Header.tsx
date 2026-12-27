@@ -1,6 +1,6 @@
 import UserAvatar from '@/features/authentication/UserAvatar';
 import HeaderMenu from '@/ui/layout/HeaderMenu';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import styled from 'styled-components';
 
 const StyledHeader = styled.header`

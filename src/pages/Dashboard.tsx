@@ -1,18 +1,13 @@
 import DashboardFilter from '@/features/dashboard/DashboardFilter';
 import DashboardLayout from '@/features/dashboard/DashboardLayout';
-import PageTitle from '@/ui/layout/PageTitle';
-import Heading from '@/ui/primitives/Heading';
-import Row from '@/ui/primitives/Row';
+import PageHeader from '@/ui/layout/PageHeader';
 
 export default function Dashboard() {
   return (
     <>
-      <PageTitle title="Dashboard" />
-
-      <Row $type="horizontal">
-        <Heading as="h1">Dashboard</Heading>
+      <PageHeader title="Dashboard">
         <DashboardFilter />
-      </Row>
+      </PageHeader>
 
       <DashboardLayout />
     </>

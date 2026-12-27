@@ -86,7 +86,9 @@ export default function UserRow({ user }: { user: StaffUser }) {
       </div>
 
       <Muted>
-        {lastSignInAt ? formatDistanceFromNow(lastSignInAt) : 'Never signed in'}
+        {lastSignInAt
+          ? formatDistanceFromNow(lastSignInAt)
+          : 'Not signed in yet'}
       </Muted>
 
       <div>

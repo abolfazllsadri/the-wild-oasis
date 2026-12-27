@@ -1,6 +1,7 @@
 import { HiTrash as DeleteIcon, HiPencil as EditIcon } from 'react-icons/hi2';
 import styled from 'styled-components';
 
+import { GUEST_CARD } from '@/features/guests/guestCard';
 import type { Guest } from '@/types';
 import Can from '@/ui/access/Can';
 import Menus from '@/ui/data/Menus';
@@ -93,7 +94,7 @@ const MobileLabel = styled.span`
   display: none;
   color: var(--color-grey-500);
 
-  @media (max-width: 768px) {
+  @container (max-width: ${GUEST_CARD.breakpoint}px) {
     display: inline;
   }
 `;

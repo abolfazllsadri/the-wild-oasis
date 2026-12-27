@@ -88,3 +88,17 @@ export async function updateCurrentUser({
   if (error2) throw new Error(error2.message);
   return updatedUser;
 }
+
+/**
+ * Emails a link that signs the person in and opens /set-password.
+ * The address must be listed under Auth > URL Configuration > Redirect URLs.
+ * Errors are not shown on purpose: the page always says "if an account
+ * exists...", so nobody can use it to find out which emails are registered.
+ */
+export async function requestPasswordReset(email: string) {
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${window.location.origin}/set-password`,
+  });
+
+  if (error) throw new Error(error.message);
+}

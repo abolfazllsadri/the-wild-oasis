@@ -6,14 +6,7 @@ import { useDarkMode } from '@/context/DarkModeContext';
 import Empty from '@/ui/primitives/Empty';
 import Heading from '@/ui/primitives/Heading';
 import { Skeleton } from '@/ui/primitives/Skeleton';
-import {
-  Cell,
-  Legend,
-  Pie,
-  PieChart,
-  ResponsiveContainer,
-  Tooltip,
-} from 'recharts';
+import { Legend, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts';
 import type { RecentStay } from './dashboard.types';
 
 interface DurationSlice {
@@ -56,7 +49,11 @@ export default function DurationChart({ confirmedStays, isLoading }: Props) {
   const { isDarkMode } = useDarkMode();
 
   const startData = isDarkMode ? startDataDark : startDataLight;
-  const data = prepareData(startData, confirmedStays ?? []);
+  const data = prepareData(startData, confirmedStays ?? []).map((slice) => ({
+    ...slice,
+    fill: slice.color,
+    stroke: slice.color,
+  }));
 
   const isNarrow = useMediaQuery('(max-width: 576px)');
 
@@ -80,25 +77,15 @@ export default function DurationChart({ confirmedStays, isLoading }: Props) {
               cx={isNarrow ? '50%' : '40%'}
               cy="50%"
               paddingAngle={3}
-            >
-              {data.map((entry) => (
-                <Cell
-                  fill={entry.color}
-                  stroke={entry.color}
-                  key={entry.duration}
-                />
-              ))}
-            </Pie>
+            />
 
             <Tooltip />
             {/* Side legend on wide screens, below the chart on phones */}
             <Legend
-              verticalAlign={isNarrow ? 'bottom' : 'middle'}
-              align={isNarrow ? 'center' : 'right'}
+              position={isNarrow ? 'bottom' : 'right'}
               width={isNarrow ? undefined : '30%'}
               layout={isNarrow ? 'horizontal' : 'vertical'}
               iconSize={isNarrow ? 10 : 15}
-              iconType="circle"
             />
           </PieChart>
         </ResponsiveContainer>

@@ -7,8 +7,13 @@ const ButtonIcon = styled.button`
   border-radius: var(--border-radius-sm);
   transition: all 0.2s;
 
-  &:hover {
+  &:hover:not(:disabled) {
     background-color: var(--color-grey-100);
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
   }
 
   & svg {

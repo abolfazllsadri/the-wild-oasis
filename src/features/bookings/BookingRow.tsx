@@ -6,7 +6,7 @@ import {
   HiEye as DetailsIcon,
   HiPencil as EditIcon,
 } from 'react-icons/hi2';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import styled from 'styled-components';
 
 import { usePermissions } from '@/features/authentication/useRole';

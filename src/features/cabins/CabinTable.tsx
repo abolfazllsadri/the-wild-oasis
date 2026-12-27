@@ -1,20 +1,12 @@
+import { CABIN_CARD } from '@/features/cabins/cabinCard';
 import CabinRow from '@/features/cabins/CabinRow';
 import { useCabins } from '@/features/cabins/useCabins';
 import { useQueryParams } from '@/hooks/useQueryParams';
 import type { Cabin } from '@/types';
 import Menus from '@/ui/data/Menus';
-import type { MobileLayout } from '@/ui/data/Table';
 import Table from '@/ui/data/Table';
 import ErrorState from '@/ui/feedback/ErrorState';
 import Empty from '@/ui/primitives/Empty';
-
-// Phone layout: photo on the left, details on the right
-const CABIN_CARD: MobileLayout = {
-  columns: '9.6rem minmax(0, 1fr) auto',
-  slots: ['photo', 'name', 'capacity', 'price', 'discount', 'menu'],
-  areas: ['photo name menu', 'photo capacity capacity', 'photo price discount'],
-  breakpoint: 620,
-};
 
 export default function CabinTable() {
   const { isLoading, cabins, error, refetch } = useCabins();
