@@ -21,7 +21,7 @@ interface FormValues {
  */
 export default function SetPassword() {
   const navigate = useNavigate();
-  const { isLoading, isAuthenticated } = useUser();
+  const { user, isLoading, isAuthenticated } = useUser();
   const { updateUser, isUpdating } = useUpdateUser();
   const { register, handleSubmit, getValues, formState } =
     useForm<FormValues>();
@@ -64,6 +64,17 @@ export default function SetPassword() {
         onSubmit={handleSubmit(onSubmit)}
         style={{ padding: 0, background: 'none', border: 'none' }}
       >
+        {/* Hidden on purpose: lets password managers (and the browser) know
+    which account this new password belongs to */}
+        <input
+          type="text"
+          name="username"
+          autoComplete="username"
+          value={user?.email ?? ''}
+          readOnly
+          hidden
+        />
+
         <FormRowVertical label="New password" error={errors.password?.message}>
           <Input
             type="password"

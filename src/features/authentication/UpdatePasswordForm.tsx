@@ -1,6 +1,7 @@
 import { useUpdateUser } from '@/features/authentication/useUpdateUser';
 import { useForm } from 'react-hook-form';
 
+import { useUser } from '@/features/authentication/useUser';
 import { Form } from '@/ui/form/Form';
 import FormRow from '@/ui/form/FormRow';
 import { Input } from '@/ui/form/Input';
@@ -18,6 +19,7 @@ export default function UpdatePasswordForm() {
   const { password = '', passwordConfirm = '' } = watch();
 
   const { updateUser, isUpdating } = useUpdateUser();
+  const { user } = useUser();
 
   function onSubmit({ password }: FormValues) {
     updateUser({ password }, { onSuccess: () => reset() });
@@ -25,6 +27,17 @@ export default function UpdatePasswordForm() {
 
   return (
     <Form onSubmit={handleSubmit(onSubmit)}>
+      {/* Hidden on purpose: lets password managers (and the browser) know
+    which account this new password belongs to */}
+      <input
+        type="text"
+        name="username"
+        autoComplete="username"
+        value={user?.email ?? ''}
+        readOnly
+        hidden
+      />
+
       <FormRow
         label="New password (min 8 chars)"
         error={errors.password?.message}
